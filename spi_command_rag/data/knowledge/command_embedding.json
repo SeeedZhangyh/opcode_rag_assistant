@@ -1,0 +1,1435 @@
+{
+  "schema_version": "1.0",
+  "embedding_model": "zhipu:embedding-3",
+  "dimensions": 1024,
+  "records": [
+    {
+      "command_id": "LR1110_CMD_0100",
+      "embedding_text": "Command: GetStatus\n中文: 获取状态\nOpcode: 0x0100\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 返回LR1110中断的状态。\n输入参数: 无\n输出参数: Stat1, Stat2, IrqStatus\n关键词: 状态, 中断, Stat1, Stat2, IrqStatus, 系统配置",
+      "content_hash": "a88721b790e148db308e655cad4f314bb26c65ab6e77cbb91d1f458035e22ad1",
+      "metadata": {
+        "command": "GetStatus",
+        "command_name_cn": "获取状态",
+        "opcode": "0x0100",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 31,
+        "section": "4.1.2.1",
+        "content_hash": "a88721b790e148db308e655cad4f314bb26c65ab6e77cbb91d1f458035e22ad1",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0101",
+      "embedding_text": "Command: GetVersion\n中文: 获取版本\nOpcode: 0x0101\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 该命令返回LR1110的版本。\n输入参数: 无\n输出参数: Stat1, HW Version, Use Case, FW Major, FW Minor\n关键词: 版本, 硬件版本, 固件版本, 用例, 系统配置, 状态操作",
+      "content_hash": "6efff08d00956f653d9c3b82db4a748834633c5d4235180479a1f073334d8890",
+      "metadata": {
+        "command": "GetVersion",
+        "command_name_cn": "获取版本",
+        "opcode": "0x0101",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 21,
+        "section": "2.5",
+        "content_hash": "6efff08d00956f653d9c3b82db4a748834633c5d4235180479a1f073334d8890",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0105",
+      "embedding_text": "Command: WriteRegMem32\n中文: 写32位寄存器/内存\nOpcode: 0x0105\n芯片: LR1110\n分类: Register / Memory Access Operations\n功能: 该命令允许从特定地址开始，在寄存器/内存空间中写入一个32位字的数据块。地址在每个数据字节后自动递增，以便将数据存储在连续的寄存器/内存位置中。N的最大值为64。地址必须32位对齐，且数据长度必须是4的倍数。\n输入参数: Addr, Data\n输出参数: 无\n关键词: 写寄存器, 写内存, 32位, 地址自增, 连续存储, 数据块",
+      "content_hash": "be8f4b00cb53b7e43368b7e5e8ef6129e10bde34165fa56b2334df7806c9f684",
+      "metadata": {
+        "command": "WriteRegMem32",
+        "command_name_cn": "写32位寄存器/内存",
+        "opcode": "0x0105",
+        "chip_name": "LR1110",
+        "category": "Register / Memory Access Operations",
+        "page": 27,
+        "section": "3.6.1",
+        "content_hash": "be8f4b00cb53b7e43368b7e5e8ef6129e10bde34165fa56b2334df7806c9f684",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0106",
+      "embedding_text": "Command: ReadRegMem32\n中文: 读取32位寄存器/内存\nOpcode: 0x0106\n芯片: LR1110\n分类: Register / Memory Access Operations\n功能: 该命令允许从指定地址开始读取寄存器/内存空间中的32位字块。地址在每个数据字节后自动递增，从而从连续的寄存器位置读取数据。Len为要读取的字数，最大为64。\n输入参数: Addr, Len\n输出参数: Stat1, Data1, DataN\n关键词: 读取, 寄存器, 内存, 32位, 地址自增, 连续, 字块",
+      "content_hash": "98f17a59efd1dbdff240a47a28e32a33d8dd7961dc06478b3ba52ad51d2afd98",
+      "metadata": {
+        "command": "ReadRegMem32",
+        "command_name_cn": "读取32位寄存器/内存",
+        "opcode": "0x0106",
+        "chip_name": "LR1110",
+        "category": "Register / Memory Access Operations",
+        "page": 27,
+        "section": "3.6.2",
+        "content_hash": "98f17a59efd1dbdff240a47a28e32a33d8dd7961dc06478b3ba52ad51d2afd98",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0109",
+      "embedding_text": "Command: WriteBuffer8\n中文: 写入8位缓冲区\nOpcode: 0x0109\n芯片: LR1110\n分类: Register / Memory Access Operations\n功能: 该命令允许将一个字节块写入无线电TX缓冲区。N的最大值为255。\n输入参数: Data\n输出参数: 无\n关键词: 写入, 缓冲区, TX, 字节块, 无线电, 寄存器, 存储器",
+      "content_hash": "b552d1a4f438b611fd5518450593a2fb1a3f7a745adb4d3730ad66d9e09bebf0",
+      "metadata": {
+        "command": "WriteBuffer8",
+        "command_name_cn": "写入8位缓冲区",
+        "opcode": "0x0109",
+        "chip_name": "LR1110",
+        "category": "Register / Memory Access Operations",
+        "page": 28,
+        "section": "3.6.4",
+        "content_hash": "b552d1a4f438b611fd5518450593a2fb1a3f7a745adb4d3730ad66d9e09bebf0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_010A",
+      "embedding_text": "Command: ReadBuffer8\n中文: 读取RX缓冲区\nOpcode: 0x010A\n芯片: LR1110\n分类: Register / Memory Access Operations\n功能: 该命令允许从特定偏移量开始读取无线电RX缓冲区中长度为Len字节的数据块。RX缓冲区必须实现为环形缓冲区。\n输入参数: Offset, Len\n输出参数: Stat1, Data1, Data2, Data3, DataN\n关键词: 读取, RX缓冲区, 偏移量, 长度, 环形缓冲区, 数据块",
+      "content_hash": "a18f00b0de78861b6895eb8845fad6314803672ef9ab1819d227f60dc4b081e8",
+      "metadata": {
+        "command": "ReadBuffer8",
+        "command_name_cn": "读取RX缓冲区",
+        "opcode": "0x010A",
+        "chip_name": "LR1110",
+        "category": "Register / Memory Access Operations",
+        "page": 29,
+        "section": "3.6.5",
+        "content_hash": "a18f00b0de78861b6895eb8845fad6314803672ef9ab1819d227f60dc4b081e8",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_010B",
+      "embedding_text": "Command: ClearRxBuffer\n中文: 清除接收缓冲区\nOpcode: 0x010B\n芯片: LR1110\n分类: Register / Memory Access Operations\n功能: 该命令允许清除无线电RX缓冲区中的所有数据。它将在整个Rx缓冲区上写入'0'。它主要用于调试目的，以确保Rx缓冲区中的数据不是来自前一个数据包。\n输入参数: 无\n输出参数: Stat1, Stat2\n关键词: 清除, 接收缓冲区, RX, 清零, 调试, 无线电",
+      "content_hash": "84a7985e26994f41ec3ad4412851111a62e8a7a82220f17a03ea876a012e8e61",
+      "metadata": {
+        "command": "ClearRxBuffer",
+        "command_name_cn": "清除接收缓冲区",
+        "opcode": "0x010B",
+        "chip_name": "LR1110",
+        "category": "Register / Memory Access Operations",
+        "page": 29,
+        "section": "3.6.6",
+        "content_hash": "84a7985e26994f41ec3ad4412851111a62e8a7a82220f17a03ea876a012e8e61",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_010C",
+      "embedding_text": "Command: WriteRegMemMask32\n中文: 写寄存器内存掩码32位\nOpcode: 0x010C\n芯片: LR1110\n分类: Register / Memory Access Operations\n功能: 允许对指定地址处寄存器/内存空间中的单个32位字的掩码位（掩码位=1）进行读/修改/写操作。\n输入参数: dr, Mask, Data, Addr\n输出参数: 无\n关键词: 寄存器, 内存, 掩码, 读修改写, 32位, 地址",
+      "content_hash": "07ea4db124860069d793e7fc6ec56b8c67998a84ec6bf971996d6b42eb88c7cd",
+      "metadata": {
+        "command": "WriteRegMemMask32",
+        "command_name_cn": "写寄存器内存掩码32位",
+        "opcode": "0x010C",
+        "chip_name": "LR1110",
+        "category": "Register / Memory Access Operations",
+        "page": 28,
+        "section": "3.6.3",
+        "content_hash": "07ea4db124860069d793e7fc6ec56b8c67998a84ec6bf971996d6b42eb88c7cd",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_010D",
+      "embedding_text": "Command: GetErrors\n中文: 获取错误状态\nOpcode: 0x010D\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 该命令返回自上次 ClearErrors() 命令或电路上电启动以来发生的当前待处理错误。当发生错误时，可以在 DIO9 或 DIO11 上生成中断。错误无法被屏蔽。\n输入参数: 无\n输出参数: Stat1, ErrorStat(15:8), ErrorStat(7:0)\n关键词: 错误状态, 待处理错误, 中断, DIO9, DIO11, 错误屏蔽, ClearErrors",
+      "content_hash": "7ef8a72351929d8871a05af9634fe533012f02205a3a459be12c62b0eea8e310",
+      "metadata": {
+        "command": "GetErrors",
+        "command_name_cn": "获取错误状态",
+        "opcode": "0x010D",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 25,
+        "section": "3.5.1",
+        "content_hash": "7ef8a72351929d8871a05af9634fe533012f02205a3a459be12c62b0eea8e310",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_010E",
+      "embedding_text": "Command: ClearErrors\n中文: 清除错误标志\nOpcode: 0x010E\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 清除设备中所有挂起的错误标志。错误标志不能被单独清除。\n输入参数: 无\n输出参数: Stat1, Stat2\n关键词: 清除错误, 错误标志, 系统配置, 状态操作, 错误状态",
+      "content_hash": "b49f78536d6733f6ec6828aca3675bb9caaab7d5c8f8c406f391bcbfc48c97ba",
+      "metadata": {
+        "command": "ClearErrors",
+        "command_name_cn": "清除错误标志",
+        "opcode": "0x010E",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 26,
+        "section": "3.5.2",
+        "content_hash": "b49f78536d6733f6ec6828aca3675bb9caaab7d5c8f8c406f391bcbfc48c97ba",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_010F",
+      "embedding_text": "Command: Calibrate\n中文: 校准\nOpcode: 0x010F\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 校准由CalibParams参数定义的请求块。\n输入参数: CalibParams\n输出参数: Stat1, Stat2, IrqStatus\n关键词: 校准, CalibParams, 温度变化, RC振荡器, 系统配置, 状态操作",
+      "content_hash": "ccf5b8dbca4b12cc2e2c3c39eee41550a264eb9dc08355563206a18f5a8c73de",
+      "metadata": {
+        "command": "Calibrate",
+        "command_name_cn": "校准",
+        "opcode": "0x010F",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 20,
+        "section": "2.4.2",
+        "content_hash": "ccf5b8dbca4b12cc2e2c3c39eee41550a264eb9dc08355563206a18f5a8c73de",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0110",
+      "embedding_text": "Command: SetRegMode\n中文: 设置电源调节器模式\nOpcode: 0x0110\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 设置是否可以为XOSC、FS、RX或TX模式启用DC-DC\n输入参数: de, RegMode\n输出参数: Stat1, Stat2, IrqStatus (31:24)\n关键词: 电源模式, DC-DC, LDO, 调节器, XOSC, FS, RX, TX",
+      "content_hash": "9ee39d5256b6735d19b2cc645e80d86948a073c76155f74d3c22997263cd0001",
+      "metadata": {
+        "command": "SetRegMode",
+        "command_name_cn": "设置电源调节器模式",
+        "opcode": "0x0110",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 119,
+        "section": "",
+        "content_hash": "9ee39d5256b6735d19b2cc645e80d86948a073c76155f74d3c22997263cd0001",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0111",
+      "embedding_text": "Command: CalibImage\n中文: 镜像校准\nOpcode: 0x0111\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: CalibImage( ) 命令针对给定的频率范围 Freq1 和 Freq2 启动镜像校准。\n输入参数: Freq1, Freq2\n输出参数: 无\n关键词: 镜像校准, 频率范围, ISM频段, 校准, 4MHz步进, 系统配置",
+      "content_hash": "48a551c8d36850a7e6658448d5920fb89f23cf0fe495dd1380c5a9ec151c22e4",
+      "metadata": {
+        "command": "CalibImage",
+        "command_name_cn": "镜像校准",
+        "opcode": "0x0111",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 20,
+        "section": "2.4.1",
+        "content_hash": "48a551c8d36850a7e6658448d5920fb89f23cf0fe495dd1380c5a9ec151c22e4",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0112",
+      "embedding_text": "Command: SetDioAsRfSwitch\n中文: 设置DIO为射频开关\nOpcode: 0x0112\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: DIO5、DIO6、DIO7、DIO8和DIO10可用于控制Sub-GHz、GNSS和Wi-Fi射频路径上的外部射频开关或LNA。默认情况下，没有DIO被用作射频开关，所有RFSW输出均处于高阻态。该命令仅在Standby RC模式下有效，否则将在下一次GetStatus命令中返回CMD_FAIL。\n输入参数: le, RfswStbyCfg, Cfg, RfswTxCfg, RfswTxHFCfg, RfswWifiCfg, RfswEnable, RfswRxCfg, RfswTxHPCfg, RfswGnssCfg\n输出参数: 无\n关键词: 射频开关, DIO配置, LNA控制, Sub-GHz, GNSS, Wi-Fi, 高阻态",
+      "content_hash": "2294ef8957a4679ca9c0ec30010ae0b97f6bcd4390e9476992f25abd4f53537a",
+      "metadata": {
+        "command": "SetDioAsRfSwitch",
+        "command_name_cn": "设置DIO为射频开关",
+        "opcode": "0x0112",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 33,
+        "section": "4.2.1",
+        "content_hash": "2294ef8957a4679ca9c0ec30010ae0b97f6bcd4390e9476992f25abd4f53537a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0113",
+      "embedding_text": "Command: SetDioIrqParams\n中文: 设置DIO中断参数\nOpcode: 0x0113\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 配置应在DIO9和/或DIO11中断引脚（称为IRQ引脚1和/或2）上激活的中断信号。\n输入参数: Cfg, RfswWifiCfg, IrqToEn2, Irq1ToEnable, Irq2ToEnable\n输出参数: Stat1, Stat2\n关键词: 中断, DIO9, DIO11, IRQ引脚, 中断配置, 系统配置",
+      "content_hash": "425a2716eff4ffc5e1775285c3c18c739e362a115895a13845a51ad40638513e",
+      "metadata": {
+        "command": "SetDioIrqParams",
+        "command_name_cn": "设置DIO中断参数",
+        "opcode": "0x0113",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 32,
+        "section": "4.1.2.2",
+        "content_hash": "425a2716eff4ffc5e1775285c3c18c739e362a115895a13845a51ad40638513e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0114",
+      "embedding_text": "Command: ClearIrq\n中文: 清除中断\nOpcode: 0x0114\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 通过在相应位写入1来清除选定的中断信号。\n输入参数: IrqToClear\n输出参数: 无\n关键词: 中断, 清除, 中断信号, 系统配置, 状态操作",
+      "content_hash": "0713b9980beaad02bfa00a94d3e2e702125cfdee8fc3ab129cd645a1e87bd563",
+      "metadata": {
+        "command": "ClearIrq",
+        "command_name_cn": "清除中断",
+        "opcode": "0x0114",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 32,
+        "section": "4.1.2.3",
+        "content_hash": "0713b9980beaad02bfa00a94d3e2e702125cfdee8fc3ab129cd645a1e87bd563",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0116",
+      "embedding_text": "Command: ConfigLFclock\n中文: 配置LF时钟\nOpcode: 0x0116\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 配置所使用的LF时钟\n输入参数: fClockSetup, LfClockSetup\n输出参数: 无\n关键词: LF时钟, 时钟配置, 32kHz, 系统配置, 低频时钟, RTC",
+      "content_hash": "9724babe89008e1eb8ad5b52f3dd6e4d052441ea5df5c7d64da0af5719c323ea",
+      "metadata": {
+        "command": "ConfigLFclock",
+        "command_name_cn": "配置LF时钟",
+        "opcode": "0x0116",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "9724babe89008e1eb8ad5b52f3dd6e4d052441ea5df5c7d64da0af5719c323ea",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0117",
+      "embedding_text": "Command: SetTcxoMode\n中文: 设置TCXO模式\nOpcode: 0x0117\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: SetTcxoMode( ) 命令为连接的 TCXO 配置芯片。\n输入参数: Tune, Delay\n输出参数: 无\n关键词: TCXO, 模式配置, 振荡器, 供电电压, 启动延时, 32MHz",
+      "content_hash": "04819393f06c77fd3b862f511205615533aa6c22b9a35f487ab73f0b80a3e8f7",
+      "metadata": {
+        "command": "SetTcxoMode",
+        "command_name_cn": "设置TCXO模式",
+        "opcode": "0x0117",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 40,
+        "section": "6.2.3.2",
+        "content_hash": "04819393f06c77fd3b862f511205615533aa6c22b9a35f487ab73f0b80a3e8f7",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0118",
+      "embedding_text": "Command: Reboot\n中文: 重启\nOpcode: 0x0118\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 触发LR1110固件的重启（SW复位）\n输入参数: tayInBootloader, StayInBootloader\n输出参数: Stat1, Stat2, IrqStatus\n关键词: 重启, 复位, 固件重启, 启动序列, 引导加载程序, 系统配置",
+      "content_hash": "537e7f74c81cc3834990bc7ddc0d2f0d1e45b8ac6109c13a2feead54019cec16",
+      "metadata": {
+        "command": "Reboot",
+        "command_name_cn": "重启",
+        "opcode": "0x0118",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "537e7f74c81cc3834990bc7ddc0d2f0d1e45b8ac6109c13a2feead54019cec16",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0119",
+      "embedding_text": "Command: GetVbat\n中文: 获取VBAT电压\nOpcode: 0x0119\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 获取VBAT电压。该命令返回作为参考电压函数的Vbat电压。\n输入参数: 无\n输出参数: Stat1, Vbat\n关键词: VBAT, 电压, 电池, 测量, 电源, 配置",
+      "content_hash": "bfd134fcf54822d74d0de5faacf00e014ae450d3fb7d21c642826dae36860925",
+      "metadata": {
+        "command": "GetVbat",
+        "command_name_cn": "获取VBAT电压",
+        "opcode": "0x0119",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "bfd134fcf54822d74d0de5faacf00e014ae450d3fb7d21c642826dae36860925",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_011A",
+      "embedding_text": "Command: GetTemp\n中文: 获取温度\nOpcode: 0x011A\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 获取温度\n输入参数: 无\n输出参数: Stat1, Stat2, Temp\n关键词: 温度, 传感器, 内部温度, 系统配置, 状态操作",
+      "content_hash": "1ac5110d277151c5edf48d00f6c0bbbcf49b50a10bdce391999cccb54be316f9",
+      "metadata": {
+        "command": "GetTemp",
+        "command_name_cn": "获取温度",
+        "opcode": "0x011A",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "1ac5110d277151c5edf48d00f6c0bbbcf49b50a10bdce391999cccb54be316f9",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_011B",
+      "embedding_text": "Command: SetSleep\n中文: 设置睡眠模式\nOpcode: 0x011B\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 将芯片设置为睡眠模式，允许将设备置于掉电和睡眠模式，并配置自动唤醒的超时时间。\n输入参数: SleepConfig, SleepTime\n输出参数: Stat1, Stat2, IrqStatus\n关键词: 睡眠模式, 低功耗, 掉电, 自动唤醒, RTC, 配置寄存器保留",
+      "content_hash": "0070576c540d6a914b0f1461f414becf32f4f94b59556b9d540d8e7816de1813",
+      "metadata": {
+        "command": "SetSleep",
+        "command_name_cn": "设置睡眠模式",
+        "opcode": "0x011B",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "0070576c540d6a914b0f1461f414becf32f4f94b59556b9d540d8e7816de1813",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_011C",
+      "embedding_text": "Command: SetStandby\n中文: 设置待机模式\nOpcode: 0x011C\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 将芯片设置为 RC 或 XOSC 模式\n输入参数: onfig, StdbyConfig\n输出参数: Stat1, Stat2, IrqStatus(31:24)\n关键词: 待机模式, RC振荡器, XOSC模式, 系统配置, 状态操作, Standby",
+      "content_hash": "97e9c6bbec54e3b2b0c886df7434b0840e80616b52e51651ce65636e0f5000c0",
+      "metadata": {
+        "command": "SetStandby",
+        "command_name_cn": "设置待机模式",
+        "opcode": "0x011C",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "97e9c6bbec54e3b2b0c886df7434b0840e80616b52e51651ce65636e0f5000c0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_011D",
+      "embedding_text": "Command: SetFs\n中文: 设置FS模式\nOpcode: 0x011D\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 将芯片设置为FS模式\n输入参数: 无\n输出参数: 无\n关键词: 系统配置, 状态操作, FS模式, 射频频率合成器",
+      "content_hash": "92b2c4219fddc1dce041070c13a4135b69771567111c142c3f1047dedb2a48de",
+      "metadata": {
+        "command": "SetFs",
+        "command_name_cn": "设置FS模式",
+        "opcode": "0x011D",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "92b2c4219fddc1dce041070c13a4135b69771567111c142c3f1047dedb2a48de",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0125",
+      "embedding_text": "Command: GetDevEui\n中文: 获取设备EUI\nOpcode: 0x0125\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 该命令允许读回设备中预置的LR1110 LoRaWAN® DevEUI唯一标识符。\n输入参数: 无\n输出参数: Stat1, Stat2, DevEUI\n关键词: DevEUI, 设备标识符, 预置, LoRaWAN, 读取, 唯一标识",
+      "content_hash": "5eb822d59e9ca05e47d8ac32302dc9d8fcf3328698c5ecd3b6c65fb155518e38",
+      "metadata": {
+        "command": "GetDevEui",
+        "command_name_cn": "获取设备EUI",
+        "opcode": "0x0125",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 115,
+        "section": "13.2.1",
+        "content_hash": "5eb822d59e9ca05e47d8ac32302dc9d8fcf3328698c5ecd3b6c65fb155518e38",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0126",
+      "embedding_text": "Command: GetJoinEui\n中文: 获取JoinEUI\nOpcode: 0x0126\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 返回8字节的出厂JoinEUI\n输入参数: 无\n输出参数: 无\n关键词: 系统配置, 状态操作, 获取, JoinEUI, 出厂, 8字节",
+      "content_hash": "8259d6ff144b63141b6f6e29c153700c3a82f88cd3a171b0431d4ac2e222336e",
+      "metadata": {
+        "command": "GetJoinEui",
+        "command_name_cn": "获取JoinEUI",
+        "opcode": "0x0126",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "",
+        "content_hash": "8259d6ff144b63141b6f6e29c153700c3a82f88cd3a171b0431d4ac2e222336e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0127",
+      "embedding_text": "Command: ReadDevicePin\n中文: 读取设备PIN\nOpcode: 0x0127\n芯片: LR1110\n分类: System Configuration / Status Operations\n功能: 该命令允许读回用于LoRa Cloud™ Device Join服务的LR1110 PIN唯一编号。\n输入参数: R\n输出参数: PIN\n关键词: 读取, 设备PIN, 唯一编号, LoRa Cloud, Device Join, 注册, 小端序",
+      "content_hash": "2c5ee75eaac7041a5c449dc70e28013c56ee61f5cb7f05d04c4c5ec3b3d2b46a",
+      "metadata": {
+        "command": "ReadDevicePin",
+        "command_name_cn": "读取设备PIN",
+        "opcode": "0x0127",
+        "chip_name": "LR1110",
+        "category": "System Configuration / Status Operations",
+        "page": 116,
+        "section": "13.2.3",
+        "content_hash": "2c5ee75eaac7041a5c449dc70e28013c56ee61f5cb7f05d04c4c5ec3b3d2b46a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0200",
+      "embedding_text": "Command: ResetStats\n中文: 重置统计\nOpcode: 0x0200\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 重置接收到的RF数据包的内部统计信息。\n输入参数: 无\n输出参数: Stat1, Stat2\n关键词: 重置统计, 接收数据包, 内部统计, CRC错误, 射频",
+      "content_hash": "5b866c4d70c152bd842b3c7c13096b79754d6c252f2931c4e2eb05f03cbe8d82",
+      "metadata": {
+        "command": "ResetStats",
+        "command_name_cn": "重置统计",
+        "opcode": "0x0200",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 48,
+        "section": "7.2.10",
+        "content_hash": "5b866c4d70c152bd842b3c7c13096b79754d6c252f2931c4e2eb05f03cbe8d82",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0201",
+      "embedding_text": "Command: GetStats\n中文: 获取统计信息\nOpcode: 0x0201\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 返回接收到的RF数据包的内部统计信息\n输入参数: 无\n输出参数: Stat1, NbPktReceived, NbPktCrcError\n关键词: 获取统计, 接收统计, RF数据包, CRC错误, 接收包数, 状态操作",
+      "content_hash": "63efd929fe811c933a297e0d3c49ed34a763fef5bcb5305d2086dec5e663ed55",
+      "metadata": {
+        "command": "GetStats",
+        "command_name_cn": "获取统计信息",
+        "opcode": "0x0201",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 47,
+        "section": "7.2.9",
+        "content_hash": "63efd929fe811c933a297e0d3c49ed34a763fef5bcb5305d2086dec5e663ed55",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0202",
+      "embedding_text": "Command: GetPacketType\n中文: 获取数据包类型\nOpcode: 0x0202\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令返回射频当前的协议。\n输入参数: 无\n输出参数: Stat1, Stat2, PacketType\n关键词: 获取数据包类型, 当前协议, 射频, 调制解调器, FSK, LoRa, 状态操作",
+      "content_hash": "36d4b6ad0ddd310fadfc132643407c73824dce55969d8bc4e1321272cc929e5b",
+      "metadata": {
+        "command": "GetPacketType",
+        "command_name_cn": "获取数据包类型",
+        "opcode": "0x0202",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 51,
+        "section": "8.1.2",
+        "content_hash": "36d4b6ad0ddd310fadfc132643407c73824dce55969d8bc4e1321272cc929e5b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0203",
+      "embedding_text": "Command: GetRxBufferStatus\n中文: 获取接收缓冲区状态\nOpcode: 0x0203\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令返回最后接收的射频数据包的长度以及接收缓冲区中第一个接收字节的偏移量。\n输入参数: 无\n输出参数: Stat1, PayloadLengthRX, RxStartBufferPointer\n关键词: 接收缓冲区, 状态, 数据包长度, 偏移量, 射频, RX",
+      "content_hash": "30236c8217be2c2624a0d01219c815c1fe55f837f26ec033c9141570af0d1a2e",
+      "metadata": {
+        "command": "GetRxBufferStatus",
+        "command_name_cn": "获取接收缓冲区状态",
+        "opcode": "0x0203",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 48,
+        "section": "7.2.11",
+        "content_hash": "30236c8217be2c2624a0d01219c815c1fe55f837f26ec033c9141570af0d1a2e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0204",
+      "embedding_text": "Command: GetPacketStatus\n中文: 获取数据包状态\nOpcode: 0x0204\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 获取最近接收到的数据包的状态。由于返回值依赖于调制解调器，此处的描述仅适用于LoRa®调制解调器。\n输入参数: 无\n输出参数: Stat1, Stat2, RssiPkt, SnrPkt, SignalRssiPkt\n关键词: 数据包状态, 接收状态, RSSI, SNR, 信号RSSI, LoRa, 调制解调器",
+      "content_hash": "5dc4349d4cd17cbf81b72d97114fdaf56157ee1ecd8e4a411dd6c0e132d5f5b4",
+      "metadata": {
+        "command": "GetPacketStatus",
+        "command_name_cn": "获取数据包状态",
+        "opcode": "0x0204",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 59,
+        "section": "8.3.7",
+        "content_hash": "5dc4349d4cd17cbf81b72d97114fdaf56157ee1ecd8e4a411dd6c0e132d5f5b4",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0205",
+      "embedding_text": "Command: GetRssiInst\n中文: 获取瞬时RSSI\nOpcode: 0x0205\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令返回发送命令时的瞬时RSSI值。因此，如果不存在RF数据包，该命令返回的RSSI值将对应于RF噪声。\n输入参数: 无\n输出参数: Stat1, Rssi\n关键词: RSSI, 瞬时RSSI, 射频噪声, 信号强度, 无线电配置, 状态操作",
+      "content_hash": "82a11ccb1b5e5cacf39a92f3b86e14487e1c3b7cada5912d6951adce1b8a0ef9",
+      "metadata": {
+        "command": "GetRssiInst",
+        "command_name_cn": "获取瞬时RSSI",
+        "opcode": "0x0205",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 47,
+        "section": "7.2.8",
+        "content_hash": "82a11ccb1b5e5cacf39a92f3b86e14487e1c3b7cada5912d6951adce1b8a0ef9",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0206",
+      "embedding_text": "Command: SetGfskSyncWord\n中文: 设置GFSK同步字\nOpcode: 0x0206\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令允许配置(G)FSK数据包的同步字。\n输入参数: Syncword\n输出参数: 无\n关键词: GFSK, 同步字, 配置, 数据包, Syncword",
+      "content_hash": "ee28781f0089706146a21e8ab9e26b9ff275da44cb377e422ee014676a12e22b",
+      "metadata": {
+        "command": "SetGfskSyncWord",
+        "command_name_cn": "设置GFSK同步字",
+        "opcode": "0x0206",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 66,
+        "section": "8.5.3",
+        "content_hash": "ee28781f0089706146a21e8ab9e26b9ff275da44cb377e422ee014676a12e22b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0208",
+      "embedding_text": "Command: SetLoRaPublicNetwork\n中文: 设置LoRa公共网络\nOpcode: 0x0208\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令将LoRa调制解调器的同步字设置为公共或私有。\n输入参数: PublicNetwork\n输出参数: 无\n关键词: LoRa, 调制解调器, 同步字, 公共网络, 私有网络, 配置",
+      "content_hash": "272917faec6eebab58bb8300bd4de3aa175b810fdc2cb7b2267ae4185fd088c0",
+      "metadata": {
+        "command": "SetLoRaPublicNetwork",
+        "command_name_cn": "设置LoRa公共网络",
+        "opcode": "0x0208",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 58,
+        "section": "8.3.6",
+        "content_hash": "272917faec6eebab58bb8300bd4de3aa175b810fdc2cb7b2267ae4185fd088c0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0209",
+      "embedding_text": "Command: SetRx\n中文: 设置接收模式\nOpcode: 0x0209\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令将 sub-GHz 射频设置为 RX 模式。如果在定义的 RxTimeout 之后未收到数据包，设备将返回到 Standby RC 模式。\n输入参数: Timeout\n输出参数: 无\n关键词: 接收模式, RX, 超时, Standby RC, 射频, sub-GHz",
+      "content_hash": "35387bb6bde60a6c9bd219db4eb17e69a28f4b3f3ba0227a5def2b689bfdeb73",
+      "metadata": {
+        "command": "SetRx",
+        "command_name_cn": "设置接收模式",
+        "opcode": "0x0209",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 42,
+        "section": "7.2.2",
+        "content_hash": "35387bb6bde60a6c9bd219db4eb17e69a28f4b3f3ba0227a5def2b689bfdeb73",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_020A",
+      "embedding_text": "Command: SetTx\n中文: 设置发送模式\nOpcode: 0x020A\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令将sub-GHz无线电设置为TX模式，触发RF数据包传输，并使用给定的TxTimeout值启动RTC。如果RTC事件在传输结束前触发，将触发TIMEOUT IRQ并停止设备传输。否则，在数据包传输结束时，会生成TX_DONE中断。默认情况下，在TIMEOUT IRQ或TX_DONE IRQ之后，设备返回STBY_RC模式，或者根据FallBackMode配置返回STBY_XOSC或FS模式。\n输入参数: Timeout, TxTimeout\n输出参数: Stat1, Stat2, IrqStatus\n关键词: 发送模式, TX, RTC, 超时, TX_DONE, 中断, STBY_RC, FallBackMode",
+      "content_hash": "07be9b30d2ce84b27d8fe40a13e3764cf23baae7a35d6516209695a2a8c2e5bb",
+      "metadata": {
+        "command": "SetTx",
+        "command_name_cn": "设置发送模式",
+        "opcode": "0x020A",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 43,
+        "section": "7.2.3",
+        "content_hash": "07be9b30d2ce84b27d8fe40a13e3764cf23baae7a35d6516209695a2a8c2e5bb",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_020B",
+      "embedding_text": "Command: SetRfFrequency\n中文: 设置射频频率\nOpcode: 0x020B\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令设置sub-GHz射频的RF频率。在RX模式下，频率被内部下变频为中频（IF）频率。sub-GHz射频的RF频率以Hz为单位给出。处理此命令时，所有依赖于频率的参数均由LR1110固件自动重新计算。\n输入参数: RfFreq\n输出参数: 无\n关键词: 射频频率, sub-GHz, 中频, 下变频, Radio, PLL",
+      "content_hash": "e34cb150ee527387aac07ababaf2685d541b3026105099513e9a0be0647650fa",
+      "metadata": {
+        "command": "SetRfFrequency",
+        "command_name_cn": "设置射频频率",
+        "opcode": "0x020B",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 42,
+        "section": "7.2.1",
+        "content_hash": "e34cb150ee527387aac07ababaf2685d541b3026105099513e9a0be0647650fa",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_020C",
+      "embedding_text": "Command: AutoTxRx\n中文: 自动收发切换\nOpcode: 0x020C\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令在发送数据包后自动执行向RX模式的转换，或在接收数据包后自动执行向TX模式的转换。在第二种模式之后，设备返回Standby RC模式。\n输入参数: Delay, Timeout2, IntermediaryMode\n输出参数: 无\n关键词: 自动收发, 收发切换, 发送转接收, 接收转发送, Standby RC, 过渡模式, 超时",
+      "content_hash": "6e4d861ab4b71850910f2eb91271e000bf68c2a1e81b6a70c8e753413a2d789e",
+      "metadata": {
+        "command": "AutoTxRx",
+        "command_name_cn": "自动收发切换",
+        "opcode": "0x020C",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 43,
+        "section": "7.2.4",
+        "content_hash": "6e4d861ab4b71850910f2eb91271e000bf68c2a1e81b6a70c8e753413a2d789e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_020D",
+      "embedding_text": "Command: SetCadParams\n中文: 设置CAD参数\nOpcode: 0x020D\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令定义LoRa® CAD参数。\n输入参数: SymbolNum, DetPeak, DetMin, ExitMode, Timeout\n输出参数: 无\n关键词: LoRa, CAD, 信道活动检测, 参数配置, 符号数, 检测灵敏度, 退出模式, 超时",
+      "content_hash": "5815c2b69e0ae4cccb257af620280004c29e023d514c0609442f53609599d515",
+      "metadata": {
+        "command": "SetCadParams",
+        "command_name_cn": "设置CAD参数",
+        "opcode": "0x020D",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 57,
+        "section": "8.3.4",
+        "content_hash": "5815c2b69e0ae4cccb257af620280004c29e023d514c0609442f53609599d515",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_020E",
+      "embedding_text": "Command: SetPacketType\n中文: 设置包类型\nOpcode: 0x020E\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: SetPacketType( ) 命令定义要使用的调制解调器。\n输入参数: PacketType\n输出参数: 无\n关键词: 调制解调器, 包类型, 无线电协议, GFSK, LoRa, 配置",
+      "content_hash": "8f6f793b2f6fa03ab69ebaae2ada54f0ab5084472287d077faab9c0908712539",
+      "metadata": {
+        "command": "SetPacketType",
+        "command_name_cn": "设置包类型",
+        "opcode": "0x020E",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 50,
+        "section": "8.1.1",
+        "content_hash": "8f6f793b2f6fa03ab69ebaae2ada54f0ab5084472287d077faab9c0908712539",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_020F",
+      "embedding_text": "Command: SetModulationParam\n中文: 设置调制参数\nOpcode: 0x020F\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令为所选调制解调器配置调制参数。由于参数依赖于调制解调器，此处的描述仅适用于LoRa®调制解调器。\n输入参数: Params, SF, BWL, CR, LowDataRateOptimize\n输出参数: Stat1, Stat2, Stat3, Stat4\n关键词: 调制参数, LoRa, 扩频因子, 带宽, 编码率, 低数据速率优化",
+      "content_hash": "177bce8bc1cce968b7ced8da9b598c6e0d73b63eaf3fdac9933297436cb5b61a",
+      "metadata": {
+        "command": "SetModulationParam",
+        "command_name_cn": "设置调制参数",
+        "opcode": "0x020F",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 55,
+        "section": "8.3.1",
+        "content_hash": "177bce8bc1cce968b7ced8da9b598c6e0d73b63eaf3fdac9933297436cb5b61a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0210",
+      "embedding_text": "Command: SetPacketParam\n中文: 设置包参数\nOpcode: 0x0210\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令为所选调制解调器配置射频包的参数。由于参数依赖于调制解调器，此处的描述仅适用于LoRa®调制解调器。\n输入参数: Params, PbLengthTX, HeaderType, PayloadLen, CRC, InvertIQ\n输出参数: Stat1, Stat2, IrqStatus\n关键词: 射频包, 参数配置, LoRa调制解调器, 前导码长度, 头部类型, 负载长度, CRC, IQ反转",
+      "content_hash": "15107b7e3f34392a944f083695f81343c2242eea1f73585b62e8249985e84628",
+      "metadata": {
+        "command": "SetPacketParam",
+        "command_name_cn": "设置包参数",
+        "opcode": "0x0210",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 56,
+        "section": "8.3.2",
+        "content_hash": "15107b7e3f34392a944f083695f81343c2242eea1f73585b62e8249985e84628",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0211",
+      "embedding_text": "Command: SetTxParams\n中文: 设置发送参数\nOpcode: 0x0211\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令允许设置所选PA的发送功率和斜坡时间。在此命令之前必须发送SetPaConfig()。\n输入参数: Power, TxPower, RampTime\n输出参数: Stat1, Stat2, IrqStatus(31:24), IrqStatus(23:16)\n关键词: 发送功率, 斜坡时间, 功率放大器, 射频配置, 发送参数, PA配置",
+      "content_hash": "f37c8efc2b802d7bf96a8de0ac6e67339fea98f586607fdbf6ea20ea0bd9961d",
+      "metadata": {
+        "command": "SetTxParams",
+        "command_name_cn": "设置发送参数",
+        "opcode": "0x0211",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 82,
+        "section": "9.5.2",
+        "content_hash": "f37c8efc2b802d7bf96a8de0ac6e67339fea98f586607fdbf6ea20ea0bd9961d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0212",
+      "embedding_text": "Command: SetPacketAdrs\n中文: 设置数据包地址\nOpcode: 0x0212\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令允许设置用于(G)FSK数据包接收/发送的节点地址和广播地址，仅在启用过滤时（AddrComp为0x01或0x02）有效。\n输入参数: NodeAddr, BroadcastAddr\n输出参数: 无\n关键词: 数据包地址, 节点地址, 广播地址, GFSK, 地址过滤, 接收发送",
+      "content_hash": "9b8ff8fca261f2c8cd60c105752fdeedb96255a86665b635708d1552030872bf",
+      "metadata": {
+        "command": "SetPacketAdrs",
+        "command_name_cn": "设置数据包地址",
+        "opcode": "0x0212",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 66,
+        "section": "8.5.4",
+        "content_hash": "9b8ff8fca261f2c8cd60c105752fdeedb96255a86665b635708d1552030872bf",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0213",
+      "embedding_text": "Command: SetRxTxFallbackMode\n中文: 设置接收发送回退模式\nOpcode: 0x0213\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 定义设备在完成数据包发送或接收后进入的模式。\n输入参数: D, FallbackMode\n输出参数: Stat1, Stat2, IrqStatus (31:24)\n关键词: 回退模式, 发送完成, 接收完成, Standby RC, Standby Xosc, FS模式, RxDutyCycle, AutoRxTx",
+      "content_hash": "4d7505d2fdc8715f59e4a3cb1860fc87a43b2a0e7df094b7278a6e33ae273773",
+      "metadata": {
+        "command": "SetRxTxFallbackMode",
+        "command_name_cn": "设置接收发送回退模式",
+        "opcode": "0x0213",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 44,
+        "section": "7.2.5",
+        "content_hash": "4d7505d2fdc8715f59e4a3cb1860fc87a43b2a0e7df094b7278a6e33ae273773",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0214",
+      "embedding_text": "Command: SetRxDutyCycle\n中文: 设置接收占空比模式\nOpcode: 0x0214\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令周期性地打开接收窗口。在接收窗口之间，设备进入睡眠模式（带保持）。\n输入参数: RxPeriod, SleepPeriod\n输出参数: 无\n关键词: 接收占空比, 周期接收, 睡眠模式, RX窗口, 无线电配置",
+      "content_hash": "3d0ae215581b70360a7876873fce6bdc8734c81044c5f3b857d42fda84b2066c",
+      "metadata": {
+        "command": "SetRxDutyCycle",
+        "command_name_cn": "设置接收占空比模式",
+        "opcode": "0x0214",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 44,
+        "section": "7.2.6",
+        "content_hash": "3d0ae215581b70360a7876873fce6bdc8734c81044c5f3b857d42fda84b2066c",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0215",
+      "embedding_text": "Command: SetPaConfig\n中文: 设置PA配置\nOpcode: 0x0215\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令选择要使用的PA并配置该PA的供电。\n输入参数: PaSel, RegPaSupply, PaDutyCycle, PaHPSel\n输出参数: 无\n关键词: PA配置, 功率放大器, 供电选择, 占空比, 高功率PA, 低功率PA",
+      "content_hash": "e4ce67905400fe1fa1f51db0748f42c48ab3af789866e480b9d9d910d32a8069",
+      "metadata": {
+        "command": "SetPaConfig",
+        "command_name_cn": "设置PA配置",
+        "opcode": "0x0215",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 82,
+        "section": "9.5.1",
+        "content_hash": "e4ce67905400fe1fa1f51db0748f42c48ab3af789866e480b9d9d910d32a8069",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0217",
+      "embedding_text": "Command: StopTimeoutOnPreamble\n中文: 前导码停止超时设置\nOpcode: 0x0217\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 定义RX超时应在同步字/报头检测时停止，还是在 preamble 检测时停止。\n输入参数: nPreamble, StopOnPreamble\n输出参数: Stat1, Stat2, IrqStatus (31:24)\n关键词: RX超时, 前导码检测, 同步字, 报头检测, 停止超时, 射频配置",
+      "content_hash": "ac77648d3109f55f4e9f2860b245b7f52d830d1a7d3c727a6565c8887c90a897",
+      "metadata": {
+        "command": "StopTimeoutOnPreamble",
+        "command_name_cn": "前导码停止超时设置",
+        "opcode": "0x0217",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 46,
+        "section": "7.2.7",
+        "content_hash": "ac77648d3109f55f4e9f2860b245b7f52d830d1a7d3c727a6565c8887c90a897",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0218",
+      "embedding_text": "Command: SetCad\n中文: 设置CAD\nOpcode: 0x0218\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 激活CAD功能。\n输入参数: 无\n输出参数: Stat1, Stat2\n关键词: CAD, 信道活动检测, LoRa, 前导码检测, 接收模式, 无线电配置",
+      "content_hash": "af837f53febe14487c67e915b5f1bd65b914331bb196fc474db13f6de1daafab",
+      "metadata": {
+        "command": "SetCad",
+        "command_name_cn": "设置CAD",
+        "opcode": "0x0218",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 57,
+        "section": "8.3.3",
+        "content_hash": "af837f53febe14487c67e915b5f1bd65b914331bb196fc474db13f6de1daafab",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0219",
+      "embedding_text": "Command: SetTxCw\n中文: 设置连续波发送\nOpcode: 0x0219\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令将设备设置为TX连续波模式（未调制载波）。该命令立即将设备设置为TX CW模式。因此，在此命令之前必须调用工作频率和PA配置命令（包括射频输出功率）。\n输入参数: 无\n输出参数: Stat1, Stat2\n关键词: 连续波, 未调制载波, 发送模式, TX CW, 射频测试, ETSI, FCC",
+      "content_hash": "d012c744bc59071b71d923fa509ea353b7d882160fb034c205d2d4baca529cd4",
+      "metadata": {
+        "command": "SetTxCw",
+        "command_name_cn": "设置连续波发送",
+        "opcode": "0x0219",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 118,
+        "section": "14.2.1",
+        "content_hash": "d012c744bc59071b71d923fa509ea353b7d882160fb034c205d2d4baca529cd4",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_021A",
+      "embedding_text": "Command: SetTxInfinitePreamble\n中文: 设置发送无限前导码\nOpcode: 0x021A\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令发送一个无限的前导码序列。该命令立即开始发送无限前导码序列。因此，在此命令之前必须先调用工作频率和PA配置命令（包括射频输出功率）。\n输入参数: 无\n输出参数: Stat1, Stat2\n关键词: 发送, 无限前导码, 连续调制, 射频测试, ETSI, 前导码序列",
+      "content_hash": "a5c1d302e1f47f5cd3f7cb98d9a09b6baac3ffad1def8c1d7554ec3a86b498cd",
+      "metadata": {
+        "command": "SetTxInfinitePreamble",
+        "command_name_cn": "设置发送无限前导码",
+        "opcode": "0x021A",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 118,
+        "section": "14.2.2",
+        "content_hash": "a5c1d302e1f47f5cd3f7cb98d9a09b6baac3ffad1def8c1d7554ec3a86b498cd",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_021B",
+      "embedding_text": "Command: LoRaSynchTimeout\n中文: LoRa同步超时\nOpcode: 0x021B\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 配置LoRa调制解调器在恰好SymbolNum个符号后发出RX超时，前提是届时未检测到数据包。\n输入参数: NbSymbols, SymbolNum\n输出参数: 无\n关键词: LoRa, 同步超时, 接收超时, 符号数, 调制解调器, 配置",
+      "content_hash": "ccad0b0ac906b944c3ef02186bc09e5283a9f0fadc0e8deac678849905525932",
+      "metadata": {
+        "command": "LoRaSynchTimeout",
+        "command_name_cn": "LoRa同步超时",
+        "opcode": "0x021B",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 58,
+        "section": "8.3.5",
+        "content_hash": "ccad0b0ac906b944c3ef02186bc09e5283a9f0fadc0e8deac678849905525932",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0224",
+      "embedding_text": "Command: SetGfskCrcParams\n中文: 设置GFSK CRC参数\nOpcode: 0x0224\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令允许配置CRC多项式和初始值。\n输入参数: edValue, PolyValue, InitValue, Poly\n输出参数: 无\n关键词: GFSK, CRC, 多项式, 初始值, 配置, 校验",
+      "content_hash": "dc24393fb96645e635499124bff3857da32a64e9f302390f2bf74cc91ee8ef8b",
+      "metadata": {
+        "command": "SetGfskCrcParams",
+        "command_name_cn": "设置GFSK CRC参数",
+        "opcode": "0x0224",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 66,
+        "section": "8.5.5",
+        "content_hash": "dc24393fb96645e635499124bff3857da32a64e9f302390f2bf74cc91ee8ef8b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0225",
+      "embedding_text": "Command: SetGfskWhitParams\n中文: 设置GFSK白化参数\nOpcode: 0x0225\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令允许设置白化种子\n输入参数: SeedValue\n输出参数: 无\n关键词: GFSK, 白化, 种子, 参数设置, 无线电配置",
+      "content_hash": "1a0b439bd355c7eb787271d1c02acf4b9f9aa17af60a03378f4a3d2d69156784",
+      "metadata": {
+        "command": "SetGfskWhitParams",
+        "command_name_cn": "设置GFSK白化参数",
+        "opcode": "0x0225",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 67,
+        "section": "8.5.6",
+        "content_hash": "1a0b439bd355c7eb787271d1c02acf4b9f9aa17af60a03378f4a3d2d69156784",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0227",
+      "embedding_text": "Command: SetRxBoosted\n中文: 设置增强接收模式\nOpcode: 0x0227\n芯片: LR1110\n分类: Radio Configuration / Status Operations\n功能: 该命令将设备设置为RX Boosted模式，允许约2 dB的灵敏度提升，代价是RX模式下增加约2 mA的电流消耗。\n输入参数: BoostedGain, RxBoosted\n输出参数: Stat1, Stat2, IrqStatus (31:24)\n关键词: 增强接收, 灵敏度提升, 功耗增加, 接收模式, 射频配置",
+      "content_hash": "f1625e1f41e1fa5ecf561d6a8672acb6c9ffe75470c6c334ef06baa3e3383917",
+      "metadata": {
+        "command": "SetRxBoosted",
+        "command_name_cn": "设置增强接收模式",
+        "opcode": "0x0227",
+        "chip_name": "LR1110",
+        "category": "Radio Configuration / Status Operations",
+        "page": 49,
+        "section": "7.2.12",
+        "content_hash": "f1625e1f41e1fa5ecf561d6a8672acb6c9ffe75470c6c334ef06baa3e3383917",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0300",
+      "embedding_text": "Command: WifiScan\n中文: Wi-Fi被动扫描\nOpcode: 0x0300\n芯片: LR1110\n分类: Wi-Fi Configuration / Status Operations\n功能: 该命令允许在RFIO_HF引脚上捕获Wi-Fi数据包。\n输入参数: WifiType, ChanMask, AcqMode, NbMaxRes, NbScanPerChan, Timeout, AbortOnTimeout\n输出参数: 无\n关键词: Wi-Fi, 被动扫描, MAC地址, 信标搜索, 数据包捕获, RFIO_HF",
+      "content_hash": "102c8cca185844488726b5c676aab2c41e61f9e99315f4303673387c8ee64626",
+      "metadata": {
+        "command": "WifiScan",
+        "command_name_cn": "Wi-Fi被动扫描",
+        "opcode": "0x0300",
+        "chip_name": "LR1110",
+        "category": "Wi-Fi Configuration / Status Operations",
+        "page": 85,
+        "section": "10.2",
+        "content_hash": "102c8cca185844488726b5c676aab2c41e61f9e99315f4303673387c8ee64626",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0305",
+      "embedding_text": "Command: WifiGetNbResults\n中文: 获取Wi-Fi扫描结果数量\nOpcode: 0x0305\n芯片: LR1110\n分类: Wi-Fi Configuration / Status Operations\n功能: 可通过WifiGetNbResults命令获知Wi-Fi扫描结果的数量。结果数量以8位返回，可在下一次SPI事务中读取。\n输入参数: 无\n输出参数: NbResults\n关键词: Wi-Fi, 扫描结果, 数量, 被动扫描, SPI",
+      "content_hash": "7db9068b4c1e728996f85ed5654212632bf42839a0315d380371775e4dc1eea4",
+      "metadata": {
+        "command": "WifiGetNbResults",
+        "command_name_cn": "获取Wi-Fi扫描结果数量",
+        "opcode": "0x0305",
+        "chip_name": "LR1110",
+        "category": "Wi-Fi Configuration / Status Operations",
+        "page": 91,
+        "section": "10.3.4",
+        "content_hash": "7db9068b4c1e728996f85ed5654212632bf42839a0315d380371775e4dc1eea4",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0306",
+      "embedding_text": "Command: WifiReadResults\n中文: 读取Wi-Fi扫描结果\nOpcode: 0x0306\n芯片: LR1110\n分类: Wi-Fi Configuration / Status Operations\n功能: 允许读取包含给定索引处指定数量的Wi-Fi被动扫描结果的字节流，格式可按需指定。在此命令之前必须先发送WifiGetNbResults()命令。应发送NOP字节(0x00)以读回结果。\n输入参数: Index, NbResults, Format\n输出参数: Stat1, ResultsByte0, ResultsByte1, ResultsByteN\n关键词: Wi-Fi, 被动扫描, 读取结果, 索引, 结果数量, 格式, NOP字节",
+      "content_hash": "8a1aec9447d7b08c5dd50d0c4cba130fcc566b574898a1cce02c95861d2e9603",
+      "metadata": {
+        "command": "WifiReadResults",
+        "command_name_cn": "读取Wi-Fi扫描结果",
+        "opcode": "0x0306",
+        "chip_name": "LR1110",
+        "category": "Wi-Fi Configuration / Status Operations",
+        "page": 91,
+        "section": "10.3.5",
+        "content_hash": "8a1aec9447d7b08c5dd50d0c4cba130fcc566b574898a1cce02c95861d2e9603",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0307",
+      "embedding_text": "Command: WifiResetCumulTime\n中文: Wi-Fi累计时间复位\nOpcode: 0x0307\n芯片: LR1110\n分类: Wi-Fi Configuration / Status Operations\n功能: 初始化各阶段的累计时间，用于功耗测量\n输入参数: I\n输出参数: 无\n关键词: Wi-Fi, 累计时间, 复位, 初始化, 功耗测量, 阶段",
+      "content_hash": "4af7735cc8c00e519f74d7ce6bff4c8f3a5d1cca3875eb8567d2ef0162063735",
+      "metadata": {
+        "command": "WifiResetCumulTime",
+        "command_name_cn": "Wi-Fi累计时间复位",
+        "opcode": "0x0307",
+        "chip_name": "LR1110",
+        "category": "Wi-Fi Configuration / Status Operations",
+        "page": 123,
+        "section": "",
+        "content_hash": "4af7735cc8c00e519f74d7ce6bff4c8f3a5d1cca3875eb8567d2ef0162063735",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0308",
+      "embedding_text": "Command: WifiReadCumulTime\n中文: 读取Wi-Fi累计时间\nOpcode: 0x0308\n芯片: LR1110\n分类: Wi-Fi Configuration / Status Operations\n功能: 返回用于功耗测量的各阶段累计时间\n输入参数: 无\n输出参数: 无\n关键词: Wi-Fi, 累计时间, 功耗测量, 阶段, 读取, 状态操作",
+      "content_hash": "68067b91032f7bbdf0c98d91f11735baf0341731a65879ee113eb02b7cba0d9e",
+      "metadata": {
+        "command": "WifiReadCumulTime",
+        "command_name_cn": "读取Wi-Fi累计时间",
+        "opcode": "0x0308",
+        "chip_name": "LR1110",
+        "category": "Wi-Fi Configuration / Status Operations",
+        "page": 123,
+        "section": "",
+        "content_hash": "68067b91032f7bbdf0c98d91f11735baf0341731a65879ee113eb02b7cba0d9e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0400",
+      "embedding_text": "Command: GnssSetConstellationToUse\n中文: 设置GNSS使用星座\nOpcode: 0x0400\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 设置用于GNSS扫描的GNSS星座\n输入参数: S, ConstellationBitMask\n输出参数: Stat1, Stat2, IrqStatus\n关键词: GNSS, 星座配置, GPS, BeiDou, 扫描, 位掩码",
+      "content_hash": "e80733d9b3470f76d4884e25a3b736e1b849b6e9daf2095e40ce794789b5884a",
+      "metadata": {
+        "command": "GnssSetConstellationToUse",
+        "command_name_cn": "设置GNSS使用星座",
+        "opcode": "0x0400",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 96,
+        "section": "11.3.1",
+        "content_hash": "e80733d9b3470f76d4884e25a3b736e1b849b6e9daf2095e40ce794789b5884a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0408",
+      "embedding_text": "Command: GnssSetMode\n中文: GNSS模式设置\nOpcode: 0x0408\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 允许为选定的星座（GPS和/或BeiDou）配置GNSS进行单次或双次扫描。\n输入参数: C, GnssMode\n输出参数: Stat1, Stat2, IrqStatus\n关键词: GNSS, 模式设置, 单次扫描, 双次扫描, GPS, BeiDou, 星座配置",
+      "content_hash": "1364482574331ffdcd8b31d73b09f41985399e8c03ae91d384ed15dd7d1b9c5e",
+      "metadata": {
+        "command": "GnssSetMode",
+        "command_name_cn": "GNSS模式设置",
+        "opcode": "0x0408",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 96,
+        "section": "11.3.2",
+        "content_hash": "1364482574331ffdcd8b31d73b09f41985399e8c03ae91d384ed15dd7d1b9c5e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0409",
+      "embedding_text": "Command: GnssAutonomous\n中文: GNSS自主扫描\nOpcode: 0x0409\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 该命令允许在自主模式下捕获GNSS信号，例如在没有辅助信息可用的情况下，或用于快速的室内/室外检测。\n输入参数: EffortMode, Time, ResultMask, NbSvMax\n输出参数: Stat1, Stat2, IrqStatus\n关键词: GNSS, 自主模式, 信号捕获, 室内外检测, 无辅助信息, 扫描",
+      "content_hash": "fe74179bfa323c0c47fa1535b2dfab78ff2125be6194894316205063acd5ae3e",
+      "metadata": {
+        "command": "GnssAutonomous",
+        "command_name_cn": "GNSS自主扫描",
+        "opcode": "0x0409",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 97,
+        "section": "11.3.3",
+        "content_hash": "fe74179bfa323c0c47fa1535b2dfab78ff2125be6194894316205063acd5ae3e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_040A",
+      "embedding_text": "Command: GnssAssisted\n中文: GNSS辅助扫描\nOpcode: 0x040A\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 该命令允许使用辅助数据（当前时间、大致位置和星历信息）捕获GNSS信号。\n输入参数: Time, EffortMode, ResultMask, NbSvMax\n输出参数: Stat1, Stat2, IrqStatus\n关键词: GNSS, 辅助扫描, 捕获信号, 辅助数据, 当前时间, 大致位置, 星历信息",
+      "content_hash": "de816190b048bce34542481b308b9b0c8e2b20fecc5b58ff40922f2373669d18",
+      "metadata": {
+        "command": "GnssAssisted",
+        "command_name_cn": "GNSS辅助扫描",
+        "opcode": "0x040A",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 97,
+        "section": "11.3.4",
+        "content_hash": "de816190b048bce34542481b308b9b0c8e2b20fecc5b58ff40922f2373669d18",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_040C",
+      "embedding_text": "Command: GnssGetResultSize\n中文: 获取GNSS结果大小\nOpcode: 0x040C\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 返回结果负载大小\n输入参数: 无\n输出参数: 无\n关键词: GNSS, 结果大小, 负载大小, 读取结果, NAV消息, 扫描结果",
+      "content_hash": "a2b1a932038507004032754eb1888a80ca3e804d67c4dc4c48cc5631d1fa6806",
+      "metadata": {
+        "command": "GnssGetResultSize",
+        "command_name_cn": "获取GNSS结果大小",
+        "opcode": "0x040C",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 99,
+        "section": "11.4.2",
+        "content_hash": "a2b1a932038507004032754eb1888a80ca3e804d67c4dc4c48cc5631d1fa6806",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_040D",
+      "embedding_text": "Command: GnssReadResults\n中文: 读取GNSS结果\nOpcode: 0x040D\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 该命令允许检索最后的GNSS结果。\n输入参数: 无\n输出参数: Stat1, ResultsByte1, ResultsByte2, ResultsByte3, ResultsByteN\n关键词: GNSS, 读取结果, 结果载荷, 字节流, GNSS扫描",
+      "content_hash": "0ea1401f71a71d11c41403723569b32943e8e1f907ed7b8c0f347c608da391db",
+      "metadata": {
+        "command": "GnssReadResults",
+        "command_name_cn": "读取GNSS结果",
+        "opcode": "0x040D",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 100,
+        "section": "11.4.3",
+        "content_hash": "0ea1401f71a71d11c41403723569b32943e8e1f907ed7b8c0f347c608da391db",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_040E",
+      "embedding_text": "Command: GnssAlmanacFullUpdate\n中文: GNSS历书全量更新\nOpcode: 0x040E\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 更新所有历书数据\n输入参数: nacFullUpdatePayload, AlmanacFullUpdatePayload\n输出参数: Stat1, Stat2, IrqStatus(31:24)\n关键词: GNSS, 历书, 全量更新, 卫星, 星历, SPI事务",
+      "content_hash": "7289e11128943d3dd1a070e89a39f336f322a4616f4e022b9db179d301c82ffd",
+      "metadata": {
+        "command": "GnssAlmanacFullUpdate",
+        "command_name_cn": "GNSS历书全量更新",
+        "opcode": "0x040E",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 103,
+        "section": "11.5.1",
+        "content_hash": "7289e11128943d3dd1a070e89a39f336f322a4616f4e022b9db179d301c82ffd",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0410",
+      "embedding_text": "Command: GnssSetAssistancePosition\n中文: GNSS设置辅助位置\nOpcode: 0x0410\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 该命令允许配置GNSS辅助模式下的近似位置。\n输入参数: Latitude, Longitude\n输出参数: 无\n关键词: GNSS, 辅助模式, 位置配置, 纬度, 经度, GNSS Configuration",
+      "content_hash": "ed48b4b1c74a73723a0aabee1bd5c50725be2166f062ad7c3bde3965831bd278",
+      "metadata": {
+        "command": "GnssSetAssistancePosition",
+        "command_name_cn": "GNSS设置辅助位置",
+        "opcode": "0x0410",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 98,
+        "section": "11.3.5",
+        "content_hash": "ed48b4b1c74a73723a0aabee1bd5c50725be2166f062ad7c3bde3965831bd278",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0417",
+      "embedding_text": "Command: GnssGetNbSvDetected\n中文: 获取检测到的卫星数量\nOpcode: 0x0417\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 该命令允许获取上次GNSS扫描期间检测到的卫星数量。\n输入参数: R\n输出参数: Stat1, NbSv\n关键词: GNSS, 卫星, 扫描, 检测, 数量, 获取, SV",
+      "content_hash": "d74de91058e2c1e070ca7b03f070ad562827b48c1b822e239df371fb288cc602",
+      "metadata": {
+        "command": "GnssGetNbSvDetected",
+        "command_name_cn": "获取检测到的卫星数量",
+        "opcode": "0x0417",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 101,
+        "section": "11.4.4",
+        "content_hash": "d74de91058e2c1e070ca7b03f070ad562827b48c1b822e239df371fb288cc602",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0418",
+      "embedding_text": "Command: GnssGetSvDetected\n中文: 获取检测到的卫星\nOpcode: 0x0418\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 该命令允许获取在上次GNSS扫描期间检测到的卫星的ID和C/N0。\n输入参数: R\n输出参数: Stat1, SvId1, C/N0, SvId2\n关键词: GNSS, 卫星, 检测, C/N0, 扫描, SV, ID",
+      "content_hash": "318e97b5d81b24c00dd6b2acf3fbf7aae17aaf03f2908648a5bc195a39004c13",
+      "metadata": {
+        "command": "GnssGetSvDetected",
+        "command_name_cn": "获取检测到的卫星",
+        "opcode": "0x0418",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 101,
+        "section": "11.4.5",
+        "content_hash": "318e97b5d81b24c00dd6b2acf3fbf7aae17aaf03f2908648a5bc195a39004c13",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0419",
+      "embedding_text": "Command: GnssGetConsumption\n中文: GNSS获取功耗\nOpcode: 0x0419\n芯片: LR1110\n分类: GNSS Configuration / Status Operations\n功能: 该命令允许读取GNSS扫描捕获的无线电捕获阶段和CPU处理阶段的持续时间。这些时间以微秒表示。可用于确定GNSS扫描的功耗。\n输入参数: 无\n输出参数: Stat1, CPU Time (31:24), CPU Time (23:16), CPU Time (15:8), CPU Time (7:0), Radio Time (31:24), Radio Time (23:16), Radio Time (15:8), Radio Time (7:0)\n关键词: GNSS, 功耗, 无线电捕获, CPU处理, 持续时间, 微秒, 扫描",
+      "content_hash": "2cfe2c17c39717e44f1f26428807f07f48e3d7658c51050daf20c95652989dc2",
+      "metadata": {
+        "command": "GnssGetConsumption",
+        "command_name_cn": "GNSS获取功耗",
+        "opcode": "0x0419",
+        "chip_name": "LR1110",
+        "category": "GNSS Configuration / Status Operations",
+        "page": 102,
+        "section": "11.4.6",
+        "content_hash": "2cfe2c17c39717e44f1f26428807f07f48e3d7658c51050daf20c95652989dc2",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0502",
+      "embedding_text": "Command: CryptoSetKey\n中文: 设置密钥\nOpcode: 0x0502\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 将KeyID标识的特定密钥设置到加密引擎中\n输入参数: KeyID, Key\n输出参数: Stat1, CEStatus\n关键词: 加密引擎, 密钥设置, KeyID, AES, CEStatus, 加密配置",
+      "content_hash": "b9f6e6c329176d1710d1ec0e09fe87dbf0cfb86bbe4e65d48e6143426a7c2628",
+      "metadata": {
+        "command": "CryptoSetKey",
+        "command_name_cn": "设置密钥",
+        "opcode": "0x0502",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 107,
+        "section": "12.3.2",
+        "content_hash": "b9f6e6c329176d1710d1ec0e09fe87dbf0cfb86bbe4e65d48e6143426a7c2628",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0503",
+      "embedding_text": "Command: CryptoDeriveAndStoreKey\n中文: 派生并存储密钥\nOpcode: 0x0503\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 该命令将使用由 SrcKeyID 标识的源密钥，将提供的 Nonce 值派生（加密）到由 DstKeyID 标识的特定密钥中。\n输入参数: SrcKeyID, DstKeyID, Nonce\n输出参数: Stat1, CEStatus\n关键词: 密钥派生, 密钥存储, 加密, 源密钥, 目标密钥, Nonce, 密码引擎",
+      "content_hash": "7847a50664445764443a4dcdecbe15291157c9a4d76487db8b93a8c6e27b07a9",
+      "metadata": {
+        "command": "CryptoDeriveAndStoreKey",
+        "command_name_cn": "派生并存储密钥",
+        "opcode": "0x0503",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 108,
+        "section": "12.3.3",
+        "content_hash": "7847a50664445764443a4dcdecbe15291157c9a4d76487db8b93a8c6e27b07a9",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0504",
+      "embedding_text": "Command: CryptoProcessJoinAccept\n中文: 加密处理入网请求\nOpcode: 0x0504\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 该命令将对数据和头部执行ECB解密（AES加密），然后验证解密消息的MIC。如果MIC验证成功，则将解密后的数据返回。\n输入参数: yID, VerKeyID, Header, Data, DecKeyID, LoRaWANVer\n输出参数: Stat1, Stat2, IrqStatus\n关键词: 加密引擎, ECB解密, AES加密, MIC验证, 入网请求, 解密数据, LoRaWAN",
+      "content_hash": "f1a141ca9a8f813bc6739d682913c9ee734549177ff36ef81405b4028db36b34",
+      "metadata": {
+        "command": "CryptoProcessJoinAccept",
+        "command_name_cn": "加密处理入网请求",
+        "opcode": "0x0504",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 108,
+        "section": "12.3.4",
+        "content_hash": "f1a141ca9a8f813bc6739d682913c9ee734549177ff36ef81405b4028db36b34",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0505",
+      "embedding_text": "Command: CryptoComputeAesCmac\n中文: 计算AES CMAC\nOpcode: 0x0505\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 该命令将使用指定的密钥计算所提供数据的AES CMAC，并返回MIC。\n输入参数: KeyID, Data\n输出参数: Stat1, CEStatus, MIC\n关键词: AES, CMAC, MIC, 密钥, 计算, 加密, 哈希",
+      "content_hash": "f6e8908df232d1abbf2f9c93e5804a8af23198c9e7d349e55f7af56bbdf0ebd8",
+      "metadata": {
+        "command": "CryptoComputeAesCmac",
+        "command_name_cn": "计算AES CMAC",
+        "opcode": "0x0505",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 109,
+        "section": "12.3.5",
+        "content_hash": "f6e8908df232d1abbf2f9c93e5804a8af23198c9e7d349e55f7af56bbdf0ebd8",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0506",
+      "embedding_text": "Command: CryptoVerifyAesCmac\n中文: 验证AES CMAC\nOpcode: 0x0506\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 该命令将使用指定的密钥计算所提供数据的AES CMAC，并将提供的MIC与实际计算出的MIC（CMAC的前4个字节）进行比较。\n输入参数: KeyID, Data, ExpectedMIC\n输出参数: Stat1, CEStatus\n关键词: AES, CMAC, 验证, MIC, 密钥, 比较, 加密",
+      "content_hash": "b9d74d765ac5be94a4b4e98eb8e6845f6252f27b1bf08357ca1c9fdf8f2fe8a7",
+      "metadata": {
+        "command": "CryptoVerifyAesCmac",
+        "command_name_cn": "验证AES CMAC",
+        "opcode": "0x0506",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 110,
+        "section": "12.3.6",
+        "content_hash": "b9d74d765ac5be94a4b4e98eb8e6845f6252f27b1bf08357ca1c9fdf8f2fe8a7",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0507",
+      "embedding_text": "Command: CryptoAesEncrypt01\n中文: AES加密01\nOpcode: 0x0507\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 使用指定的密钥加密提供的数据并返回。\n输入参数: KeyID, Data\n输出参数: Stat1, CEStatus, EncryptedData\n关键词: AES加密, 密钥, 数据加密, 加密引擎, 密码学",
+      "content_hash": "7bb487a4972d15016fafcabc0ebaa376a091c163abf4d53995d8dae4223f91cc",
+      "metadata": {
+        "command": "CryptoAesEncrypt01",
+        "command_name_cn": "AES加密01",
+        "opcode": "0x0507",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 111,
+        "section": "12.3.7",
+        "content_hash": "7bb487a4972d15016fafcabc0ebaa376a091c163abf4d53995d8dae4223f91cc",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0508",
+      "embedding_text": "Command: CryptoAesEncrypt\n中文: AES加密\nOpcode: 0x0508\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 使用指定的密钥加密提供的数据并返回。\n输入参数: KeyID, Data\n输出参数: 无\n关键词: AES加密, 密钥, 数据加密, 加密引擎, 密码学",
+      "content_hash": "5b3b407f85e85e9a7641893e05279c5721d041a19b0b7bd0bd716eef1d038b71",
+      "metadata": {
+        "command": "CryptoAesEncrypt",
+        "command_name_cn": "AES加密",
+        "opcode": "0x0508",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 111,
+        "section": "12.3.8",
+        "content_hash": "5b3b407f85e85e9a7641893e05279c5721d041a19b0b7bd0bd716eef1d038b71",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_0509",
+      "embedding_text": "Command: CryptoAesDecrypt\n中文: AES解密\nOpcode: 0x0509\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 使用指定的密钥解密提供的数据并返回。\n输入参数: KeyID, Data\n输出参数: Stat1, CEStatus, DecryptedData\n关键词: AES解密, 密钥, 数据解密, 密码引擎, CEStatus, KeyID",
+      "content_hash": "60a7b0b8980b6f9e70a0bebca672a7b87467ba65db675f5c3c259286291ce8a4",
+      "metadata": {
+        "command": "CryptoAesDecrypt",
+        "command_name_cn": "AES解密",
+        "opcode": "0x0509",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 112,
+        "section": "12.3.9",
+        "content_hash": "60a7b0b8980b6f9e70a0bebca672a7b87467ba65db675f5c3c259286291ce8a4",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_050A",
+      "embedding_text": "Command: CryptoStoreToFlash\n中文: 存储至Flash\nOpcode: 0x050A\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 该命令使加密引擎将数据（密钥和参数）从RAM存储到flash存储器中。\n输入参数: 无\n输出参数: Stat1, Stat2\n关键词: 加密引擎, 存储, Flash, RAM, 密钥, 参数, CryptoElement",
+      "content_hash": "1f7ba424d8b9ffc7341d5ce1f95cf05f8438cd85d4d6e393b2fa811a354f2ff2",
+      "metadata": {
+        "command": "CryptoStoreToFlash",
+        "command_name_cn": "存储至Flash",
+        "opcode": "0x050A",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 113,
+        "section": "12.3.10",
+        "content_hash": "1f7ba424d8b9ffc7341d5ce1f95cf05f8438cd85d4d6e393b2fa811a354f2ff2",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_050B",
+      "embedding_text": "Command: CryptoRestoreFromFlash\n中文: 从闪存恢复加密数据\nOpcode: 0x050B\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 使加密引擎将数据（密钥和参数）从闪存恢复到RAM中。\n输入参数: 无\n输出参数: Stat1, Stat2, CEStatus\n关键词: 加密引擎, 闪存, 恢复, 密钥, 参数, RAM, CryptoElement",
+      "content_hash": "b6d1b36e0e3d577afb69fca414db7f6c643851236f08ff2f9aa43b18f542caf3",
+      "metadata": {
+        "command": "CryptoRestoreFromFlash",
+        "command_name_cn": "从闪存恢复加密数据",
+        "opcode": "0x050B",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 113,
+        "section": "12.3.11",
+        "content_hash": "b6d1b36e0e3d577afb69fca414db7f6c643851236f08ff2f9aa43b18f542caf3",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_050D",
+      "embedding_text": "Command: CryptoSetParam\n中文: 设置加密引擎参数\nOpcode: 0x050D\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 该命令将特定参数设置到加密引擎RAM中。\n输入参数: ParamID, Data\n输出参数: Stat1, CEStatus\n关键词: 加密引擎, 参数设置, RAM, CryptoElement, 配置",
+      "content_hash": "d6d8e4642560033402ce2b05e87a7b2f45279afb73fb4d5dd1690a91b63e604e",
+      "metadata": {
+        "command": "CryptoSetParam",
+        "command_name_cn": "设置加密引擎参数",
+        "opcode": "0x050D",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 114,
+        "section": "12.3.12",
+        "content_hash": "d6d8e4642560033402ce2b05e87a7b2f45279afb73fb4d5dd1690a91b63e604e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR1110_CMD_050E",
+      "embedding_text": "Command: CryptoGetParam\n中文: 获取加密引擎参数\nOpcode: 0x050E\n芯片: LR1110\n分类: CryptoElement Configuration / Status Operations\n功能: 该命令从RAM中获取一个特定的参数到加密引擎RAM中。\n输入参数: ParamID\n输出参数: Stat1, CEStatus, Data\n关键词: 加密引擎, 参数获取, RAM, CryptoElement, 配置, 状态操作",
+      "content_hash": "a92b3e0e2988f0b66259cb14d75719b01249005b412790dd7f929c540b28aa20",
+      "metadata": {
+        "command": "CryptoGetParam",
+        "command_name_cn": "获取加密引擎参数",
+        "opcode": "0x050E",
+        "chip_name": "LR1110",
+        "category": "CryptoElement Configuration / Status Operations",
+        "page": 114,
+        "section": "12.3.13",
+        "content_hash": "a92b3e0e2988f0b66259cb14d75719b01249005b412790dd7f929c540b28aa20",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    }
+  ]
+}

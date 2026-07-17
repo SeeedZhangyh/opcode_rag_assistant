@@ -1,0 +1,4208 @@
+{
+  "schema_version": "1.0",
+  "phase": "phase1_pdf_extraction",
+  "commands": [
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0100",
+      "command_name": "GetStatus",
+      "opcode": "0x0100",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetStatus( ) returns the status of the LR1110 interrupts.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "4.1.2.1",
+        "detail_page_start": 31,
+        "detail_page_end": 31,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0100",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0101",
+      "command_name": "GetVersion",
+      "opcode": "0x0101",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetVersion() returns the version of the LR1110.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "2.5",
+        "detail_page_start": 21,
+        "detail_page_end": 21,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0101",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0105",
+      "command_name": "WriteRegMem32",
+      "opcode": "0x0105",
+      "category": "Register / Memory Access Operations",
+      "command_name_cn": "",
+      "description_en": "The command WriteRegMem32( ) allows writing a block of 32bit words in register/memory space starting at a specific address. The address is auto incremented after each data byte so that data is stored in contiguous register/memory locations.The value of N is maximum 64.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.6.1",
+        "detail_page_start": 27,
+        "detail_page_end": 27,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Addr",
+            "raw": "Addr(31:0) a"
+          },
+          {
+            "name": "Data",
+            "raw": "Data[1..256]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0105 Addr(31:0) a Data[1..256]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0106",
+      "command_name": "ReadRegMem32",
+      "opcode": "0x0106",
+      "category": "Register / Memory Access Operations",
+      "command_name_cn": "",
+      "description_en": "The command ReadRegMem32( ) allows reading a block of 32bit words in register/memory space starting at a specific address. The address is auto incremented after each data byte so that data is read from contiguous register locations. Len is the number of words to read, and is maximum 64.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.6.2",
+        "detail_page_start": 27,
+        "detail_page_end": 27,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Addr",
+            "raw": "Addr(31:0) a"
+          },
+          {
+            "name": "Len",
+            "raw": "Len(7:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0106 Addr(31:0) a Len(7:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0109",
+      "command_name": "WriteBuffer8",
+      "opcode": "0x0109",
+      "category": "Register / Memory Access Operations",
+      "command_name_cn": "",
+      "description_en": "The command WriteBuffer8( ) allows writing a block of bytes into the radio TX buffer. The value of N is maximum 255..",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.6.4",
+        "detail_page_start": 28,
+        "detail_page_end": 28,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Data",
+            "raw": "Data[1..256]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0109 Data[1..256]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_010A",
+      "command_name": "ReadBuffer8",
+      "opcode": "0x010A",
+      "category": "Register / Memory Access Operations",
+      "command_name_cn": "",
+      "description_en": "The command ReadBuffer8( ) allows reading a block of Len Bytes in the radio RX buffer starting at a specific offset. RX buffer has to be implemented as a ring buffer.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.6.5",
+        "detail_page_start": 29,
+        "detail_page_end": 29,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Offset",
+            "raw": "Offset(7..0)"
+          },
+          {
+            "name": "Len",
+            "raw": "Len(7:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x010A Offset(7..0) Len(7:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_010B",
+      "command_name": "ClearRxBuffer",
+      "opcode": "0x010B",
+      "category": "Register / Memory Access Operations",
+      "command_name_cn": "",
+      "description_en": "The command ClearRxBuffer( ) allows clearing all data in the radio RX buffer. It will write ‘0’ on the whole Rx buffer. It is mainly used for debug purpose to ensure the data in the Rx buffer is not from the previous packet..",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.6.6",
+        "detail_page_start": 29,
+        "detail_page_end": 29,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x010B",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_010C",
+      "command_name": "WriteRegMemMask32",
+      "opcode": "0x010C",
+      "category": "Register / Memory Access Operations",
+      "command_name_cn": "",
+      "description_en": "The command WriteRegMemMask32( ) allows a read/modify/write of the masked bits (Mask bits = 1) of a single 32bit word in register/memory space at the specified address.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.6.3",
+        "detail_page_start": 28,
+        "detail_page_end": 28,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "dr",
+            "raw": "dr(31:0)"
+          },
+          {
+            "name": "Mask",
+            "raw": "Mask(31:0)"
+          },
+          {
+            "name": "Data",
+            "raw": "Data(31:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x010C dr(31:0) Mask(31:0) Data(31:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_010D",
+      "command_name": "GetErrors",
+      "opcode": "0x010D",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetErrors( ) returns the current pending errors that occurred since the last ClearErrors( ) command, or the startup of the circuit. It is possible to generate an interrupt on DIO9 or DIO11 when an error occurs. There is no masking of error possible. LR1110 www.semtech.com 25 of 130 User Manual Rev.1.0 Semtech UM.LR1110.W.APP March 2020",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.5.1",
+        "detail_page_start": 25,
+        "detail_page_end": 25,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x010D",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_010E",
+      "command_name": "ClearErrors",
+      "opcode": "0x010E",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command ClearErrors( ) clears all errors flags pending in the device. The error flags cannot be cleared individually.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "3.5.2",
+        "detail_page_start": 26,
+        "detail_page_end": 26,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x010E",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_010F",
+      "command_name": "Calibrate",
+      "opcode": "0x010F",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The Calibrate( ) command calibrates the requested blocks defined by the CalibParams parameter.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "2.4.2",
+        "detail_page_start": 20,
+        "detail_page_end": 20,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "CalibParams",
+            "raw": "CalibParams(7:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x010F CalibParams(7:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0110",
+      "command_name": "SetRegMode",
+      "opcode": "0x0110",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Sets if DC-DC may be enabled for XOSC, FS, RX or TX mode",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "de",
+            "raw": "de (0 = LDO"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0110 de (0 = LDO",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0111",
+      "command_name": "CalibImage",
+      "opcode": "0x0111",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The CalibImage( ) command launches an image calibration for the given range of frequencies Freq1 and Freq2.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "2.4.1",
+        "detail_page_start": 20,
+        "detail_page_end": 20,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Freq1",
+            "raw": "Freq1(7:0)"
+          },
+          {
+            "name": "Freq2",
+            "raw": "Freq2(7:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0111 Freq1(7:0) Freq2(7:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0112",
+      "command_name": "SetDioAsRfSwitch",
+      "opcode": "0x0112",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "DIO5, DIO6, DIO7, DIO8 and DIO10 can be used to control external RF switches or LNAs on the Sub-GHz, GNSS, and Wi-Fi RF paths using the SetDioAsRfSwitch( ) command:",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "4.2.1",
+        "detail_page_start": 33,
+        "detail_page_end": 33,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "le",
+            "raw": "le(7:0)"
+          },
+          {
+            "name": "RfswStbyCfg",
+            "raw": "RfswStbyCfg(7:0)"
+          },
+          {
+            "name": "Cfg",
+            "raw": "Cfg(7:0)"
+          },
+          {
+            "name": "RfswTxCfg",
+            "raw": "RfswTxCfg(7:0)"
+          },
+          {
+            "name": "RfswTxHFCfg",
+            "raw": "RfswTxHFCfg(7:0)"
+          },
+          {
+            "name": "RfswWifiCfg",
+            "raw": "RfswWifiCfg(7:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0112 le(7:0) RfswStbyCfg(7:0) Cfg(7:0) RfswTxCfg(7:0) RfswTxHFCfg(7:0) RfswWifiCfg(7:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0113",
+      "command_name": "SetDioIrqParams",
+      "opcode": "0x0113",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetDioIrqParams( ) configures which interrupt signal should be activated on the DIO9 and/or DIO11 interrupt pin (referred to as IRQ pin 1 and/or 2).",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 119,
+        "detail_section": "4.1.2.2",
+        "detail_page_start": 32,
+        "detail_page_end": 32,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Cfg",
+            "raw": "Cfg(7:0)"
+          },
+          {
+            "name": "RfswWifiCfg",
+            "raw": "RfswWifiCfg(7:0) n(31:0)"
+          },
+          {
+            "name": "IrqToEn2",
+            "raw": "IrqToEn2(31:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0113 Cfg(7:0) RfswWifiCfg(7:0) n(31:0) IrqToEn2(31:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0114",
+      "command_name": "ClearIrq",
+      "opcode": "0x0114",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The ClearIrq( ) command clears the selected interrupt signals by writing a 1 in the respective bit.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "4.1.2.3",
+        "detail_page_start": 32,
+        "detail_page_end": 32,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "IrqToClear",
+            "raw": "IrqToClear(31:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0114 IrqToClear(31:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0116",
+      "command_name": "ConfigLFclock",
+      "opcode": "0x0116",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Configures the used LF clock",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "fClockSetup",
+            "raw": "fClockSetup (7:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0116 fClockSetup (7:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0117",
+      "command_name": "SetTcxoMode",
+      "opcode": "0x0117",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The SetTcxoMode( ) command configures the chip for a connected TCXO.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "6.2.3.2",
+        "detail_page_start": 40,
+        "detail_page_end": 40,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Tune",
+            "raw": "Tune(7:0)"
+          },
+          {
+            "name": "Delay",
+            "raw": "Delay(24:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0117 Tune(7:0) Delay(24:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0118",
+      "command_name": "Reboot",
+      "opcode": "0x0118",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Reboots (SW reset) the device",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "tayInBootloader",
+            "raw": "tayInBootloader"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0118 tayInBootloader",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0119",
+      "command_name": "GetVbat",
+      "opcode": "0x0119",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Gets VBAT voltage",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0119",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_011A",
+      "command_name": "GetTemp",
+      "opcode": "0x011A",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Gets temperature",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x011A",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_011B",
+      "command_name": "SetSleep",
+      "opcode": "0x011B",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Set chip into SLEEP mode",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "SleepConfig",
+            "raw": "SleepConfig"
+          },
+          {
+            "name": "SleepTime",
+            "raw": "SleepTime(31:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x011B SleepConfig SleepTime(31:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_011C",
+      "command_name": "SetStandby",
+      "opcode": "0x011C",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Set chip into RC or XOSC mode",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "onfig",
+            "raw": "onfig (0 = RC"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x011C onfig (0 = RC",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_011D",
+      "command_name": "SetFs",
+      "opcode": "0x011D",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Set chip into FS mode",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x011D",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0125",
+      "command_name": "GetDevEui",
+      "opcode": "0x0125",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetDevEUI( ) allows reading back the LR1110 LoRaWAN® DevEUI unique Identifier pre-provisioned in the device.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "13.2.1",
+        "detail_page_start": 115,
+        "detail_page_end": 115,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0125",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0126",
+      "command_name": "GetJoinEui",
+      "opcode": "0x0126",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Returns the 8-byte factory JoinEUI",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0126",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0127",
+      "command_name": "ReadDevicePin",
+      "opcode": "0x0127",
+      "category": "System Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command ReadDevicePin( ) allows reading back the LR1110 PIN unique number for the LoRa Cloud™ Device Join service.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 120,
+        "detail_section": "13.2.3",
+        "detail_page_start": 116,
+        "detail_page_end": 116,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "R",
+            "raw": "R ---"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0127 R ---",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0200",
+      "command_name": "ResetStats",
+      "opcode": "0x0200",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command ResetStats( ) resets the internal statistics of the received RF packets:",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.10",
+        "detail_page_start": 48,
+        "detail_page_end": 48,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0200",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0201",
+      "command_name": "GetStats",
+      "opcode": "0x0201",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetStats( ) returns the internal statistics of the received RF packets:",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.9",
+        "detail_page_start": 47,
+        "detail_page_end": 47,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0201",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0202",
+      "command_name": "GetPacketType",
+      "opcode": "0x0202",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetPacketType( ) returns the current protocol of the radio.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.1.2",
+        "detail_page_start": 51,
+        "detail_page_end": 51,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0202",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0203",
+      "command_name": "GetRxBufferStatus",
+      "opcode": "0x0203",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetRxBufferStatus( ) returns the length of the last RF packet received and the offset in the RX buffer of the first byte received:",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.11",
+        "detail_page_start": 48,
+        "detail_page_end": 48,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0203",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0204",
+      "command_name": "GetPacketStatus",
+      "opcode": "0x0204",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetPacketStatus( ) gets the status of the last received packet. Since the returned values are modem dependent, the description hereafter is valid only for the LoRa® modem.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.3.7",
+        "detail_page_start": 59,
+        "detail_page_end": 59,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0204",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0205",
+      "command_name": "GetRssiInst",
+      "opcode": "0x0205",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GetRssiInst( ) returns the instantaneous RSSI value at the precise time when the command is sent. Therefore if no RF packet is present, the RSSI value returned by the command GetRssiInst( ) will correspond to the RF noise.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.8",
+        "detail_page_start": 47,
+        "detail_page_end": 47,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0205",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0206",
+      "command_name": "SetGfskSyncWord",
+      "opcode": "0x0206",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetGfskSyncWord( ) allows to configure the Syncword of the (G)FSK packet.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.5.3",
+        "detail_page_start": 66,
+        "detail_page_end": 66,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Syncword",
+            "raw": "Syncword"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0206 Syncword",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0208",
+      "command_name": "SetLoRaPublicNetwork",
+      "opcode": "0x0208",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetLoRaPublicNetwork( ) sets the LoRa® modem syncword to public or private.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.3.6",
+        "detail_page_start": 58,
+        "detail_page_end": 58,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "PublicNetwork",
+            "raw": "PublicNetwork"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0208 PublicNetwork",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0209",
+      "command_name": "SetRx",
+      "opcode": "0x0209",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetRx( ) sets the sub-GHz radio in RX mode. If no packet is received after the defined RxTimeout, the device will go back to Standby RC mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.2",
+        "detail_page_start": 42,
+        "detail_page_end": 42,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Timeout",
+            "raw": "Timeout(23:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0209 Timeout(23:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_020A",
+      "command_name": "SetTx",
+      "opcode": "0x020A",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetTx( ) sets the sub-GHz radio in TX mode, triggering the RF packet transmission, and starting the RTC with the given TxTimeout value. If the RTC event fires before the end of transmission, it will trigger a TIMEOUT IRQ, and stop the device transmission. Otherwise, at the end of the packet transmission, a TX_DONE interrupt is generated. By default, the device goes back to STBY_RC mode after a TIMEOUT IRQ or a TX_DONE IRQ, or to STBY_XOSC or FS depending on the FallBackMode configuration.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.3",
+        "detail_page_start": 43,
+        "detail_page_end": 43,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Timeout",
+            "raw": "Timeout(23:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x020A Timeout(23:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_020B",
+      "command_name": "SetRfFrequency",
+      "opcode": "0x020B",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetRfFrequency( ) sets the RF frequency of the sub-GHz radio. In RX mode, the frequency is internally down-converted to IF Frequency.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.1",
+        "detail_page_start": 42,
+        "detail_page_end": 42,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "RfFreq",
+            "raw": "RfFreq (31:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x020B RfFreq (31:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_020C",
+      "command_name": "AutoTxRx",
+      "opcode": "0x020C",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command AutoTxRx( ) automatically performs the transition to RX mode after a packet transmission, or to TX mode after a packet reception. After the second mode, the device goes back to Standby RC mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.4",
+        "detail_page_start": 43,
+        "detail_page_end": 43,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Delay",
+            "raw": "Delay(23:0) rmediaryMode(7:0)"
+          },
+          {
+            "name": "Timeout2",
+            "raw": "Timeout2(23:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x020C Delay(23:0) rmediaryMode(7:0) Timeout2(23:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_020D",
+      "command_name": "SetCadParams",
+      "opcode": "0x020D",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetCadParams( ) defines the LoRa® CAD parameters.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.3.4",
+        "detail_page_start": 57,
+        "detail_page_end": 57,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "SymbolNum",
+            "raw": "SymbolNum(7:0)"
+          },
+          {
+            "name": "DetPeak",
+            "raw": "DetPeak(7:0)"
+          },
+          {
+            "name": "DetMin",
+            "raw": "DetMin(7:0) PeakSumEn"
+          },
+          {
+            "name": "ExitMode",
+            "raw": "ExitMode(7:0)"
+          },
+          {
+            "name": "Timeout",
+            "raw": "Timeout(23:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x020D SymbolNum(7:0) DetPeak(7:0) DetMin(7:0) PeakSumEn ExitMode(7:0) Timeout(23:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_020E",
+      "command_name": "SetPacketType",
+      "opcode": "0x020E",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The SetPacketType( ) command defines which modem is to be used.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.1.1",
+        "detail_page_start": 50,
+        "detail_page_end": 50,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "PacketType",
+            "raw": "PacketType"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x020E PacketType",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_020F",
+      "command_name": "SetModulationParam",
+      "opcode": "0x020F",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetModulationParam( ) configures the modulation parameters for the selected modem. Since the parameters are modem dependent, the description hereafter is valid only for the LoRa® modem.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.3.1",
+        "detail_page_start": 55,
+        "detail_page_end": 55,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Params",
+            "raw": "Params[7..0]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x020F Params[7..0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0210",
+      "command_name": "SetPacketParam",
+      "opcode": "0x0210",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetPacketParam( ) configures the parameters of the RF packet for the selected modem. Since the parameters are modem dependent, the description hereafter is valid only for the LoRa® modem.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.3.2",
+        "detail_page_start": 56,
+        "detail_page_end": 56,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Params",
+            "raw": "Params[8..0]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0210 Params[8..0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0211",
+      "command_name": "SetTxParams",
+      "opcode": "0x0211",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetTxParams( ) allows setting the Tx Power and the Ramp Time of the selected PA. SetPaConfig( ) must be sent prior to this command.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "9.5.2",
+        "detail_page_start": 82,
+        "detail_page_end": 82,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Power",
+            "raw": "Power RampTime"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0211 Power RampTime",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0212",
+      "command_name": "SetPacketAdrs",
+      "opcode": "0x0212",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetPacketAdrs( ) allows to set the Node address and Broadcast address used for (G)FSK packet reception/transmission when filtering is enabled (AddrComp 0x01, or 0x02).",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "8.5.4",
+        "detail_page_start": 66,
+        "detail_page_end": 66,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "NodeAddr",
+            "raw": "NodeAddr BroadcastAddr"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0212 NodeAddr BroadcastAddr",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0213",
+      "command_name": "SetRxTxFallbackMode",
+      "opcode": "0x0213",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetRxTxFallbackMode( ) defines in which mode the device goes after a packet transmission or a packet reception.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.5",
+        "detail_page_start": 44,
+        "detail_page_end": 44,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "D",
+            "raw": "D Fall-back mode"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0213 D Fall-back mode",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0214",
+      "command_name": "SetRxDutyCycle",
+      "opcode": "0x0214",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetRxDutyCycle( ) periodically opens RX windows. Between RX windows, the device goes in Sleep mode (with retention).",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 121,
+        "detail_section": "7.2.6",
+        "detail_page_start": 44,
+        "detail_page_end": 44,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "RxPeriod",
+            "raw": "RxPeriod(23:0) leepPeriod(23:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0214 RxPeriod(23:0) leepPeriod(23:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0215",
+      "command_name": "SetPaConfig",
+      "opcode": "0x0215",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetPaConfig( ) selects which PA to use and configures the supply of this PA.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "9.5.1",
+        "detail_page_start": 82,
+        "detail_page_end": 82,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "PaSel",
+            "raw": "PaSel RegPaSupply PaDutyCycle PaHpSel"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0215 PaSel RegPaSupply PaDutyCycle PaHpSel",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0217",
+      "command_name": "StopTimeoutOnPreamble",
+      "opcode": "0x0217",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command StopTimeoutOnPreamble( ) defines if the RX timeout should be stopped on Syncword / Header detection or on PreambleDetection.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "7.2.7",
+        "detail_page_start": 46,
+        "detail_page_end": 46,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "nPreamble",
+            "raw": "nPreamble (0 = stop on d"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0217 nPreamble (0 = stop on d",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0218",
+      "command_name": "SetCad",
+      "opcode": "0x0218",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetCad( ) activates the CAD feature.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "8.3.3",
+        "detail_page_start": 57,
+        "detail_page_end": 57,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0218",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0219",
+      "command_name": "SetTxCw",
+      "opcode": "0x0219",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetTxCw ( ) sets the device in TX continuous wave mode (unmodulated carrier).",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "14.2.1",
+        "detail_page_start": 118,
+        "detail_page_end": 118,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0219",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_021A",
+      "command_name": "SetTxInfinitePreamble",
+      "opcode": "0x021A",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetTxInfinitePreamble( ) transmits an infinite preamble sequence.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "14.2.2",
+        "detail_page_start": 118,
+        "detail_page_end": 118,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x021A",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_021B",
+      "command_name": "LoRaSynchTimeout",
+      "opcode": "0x021B",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command LoRaSynchTimeout( ) configures the LoRa® modem to issue an RX timeout after exactly SymbolNum symbols in case no packet was detected by then.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "8.3.5",
+        "detail_page_start": 58,
+        "detail_page_end": 58,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "NbSymbols",
+            "raw": "NbSymbols"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x021B NbSymbols",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0224",
+      "command_name": "SetGfskCrcParams",
+      "opcode": "0x0224",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetGfskCrcParams( ) allows configuring the CRC polynomial and initial value.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "8.5.5",
+        "detail_page_start": 66,
+        "detail_page_end": 66,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "edValue",
+            "raw": "edValue"
+          },
+          {
+            "name": "PolyValue",
+            "raw": "PolyValue"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0224 edValue PolyValue",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0225",
+      "command_name": "SetGfskWhitParams",
+      "opcode": "0x0225",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetGfskWhitParams( ) allows setting the whitening Seed:",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "8.5.6",
+        "detail_page_start": 67,
+        "detail_page_end": 67,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "SeedValue",
+            "raw": "SeedValue"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0225 SeedValue",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0227",
+      "command_name": "SetRxBoosted",
+      "opcode": "0x0227",
+      "category": "Radio Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command SetRxBoosted( ) sets the device in RX Boosted mode, allowing a ~2 dB increased sensitivity, at the expense of a ~2 mA higher current consumption in RX mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 122,
+        "detail_section": "7.2.12",
+        "detail_page_start": 49,
+        "detail_page_end": 49,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "BoostedGain",
+            "raw": "BoostedGain"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0227 BoostedGain",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0300",
+      "command_name": "WifiScan",
+      "opcode": "0x0300",
+      "category": "Wi-Fi Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command WifiScan( ) allows capturing the Wi-Fi packets on the RFIO_HF pin:",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 123,
+        "detail_section": "10.2",
+        "detail_page_start": 85,
+        "detail_page_end": 85,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "WifiType",
+            "raw": "WifiType ChanMask AcqMode NbMaxRes NbScanPerChan Timeout AbortOnTimeout"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0300 WifiType ChanMask AcqMode NbMaxRes NbScanPerChan Timeout AbortOnTimeout",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0305",
+      "command_name": "WifiGetNbResults",
+      "opcode": "0x0305",
+      "category": "Wi-Fi Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The number of Wi-Fi Scanning results can be known with the command WifiGetNbResults( ). The number of results is returned on 8 bits and can be read at the next SPI transaction.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 123,
+        "detail_section": "10.3.4",
+        "detail_page_start": 91,
+        "detail_page_end": 91,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0305",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0306",
+      "command_name": "WifiReadResults",
+      "opcode": "0x0306",
+      "category": "Wi-Fi Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "WifiReadResults( ) allows reading out the byte stream containing a defined number of Wi-Fi Passive Scanning results from a given index, in the requested format. It is necessary to issue the command WifiGetNbResults( ) before this command. NOP Bytes (0x00) shall be issued to read back the results.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 123,
+        "detail_section": "10.3.5",
+        "detail_page_start": 91,
+        "detail_page_end": 91,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Index",
+            "raw": "Index NbResults Format"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0306 Index NbResults Format",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0307",
+      "command_name": "WifiResetCumulTime",
+      "opcode": "0x0307",
+      "category": "Wi-Fi Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Initialize cumulative times per phases for power consumption measurements",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 123,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "I",
+            "raw": "I ---"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0307 I ---",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0308",
+      "command_name": "WifiReadCumulTime",
+      "opcode": "0x0308",
+      "category": "Wi-Fi Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Returns cumulative time per phase for power consumption measurements",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 123,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0308",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0400",
+      "command_name": "GnssSetConstellationToUse",
+      "opcode": "0x0400",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Sets the GNSS constellation to use for the GNSS Scanning",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "S",
+            "raw": "S nstellationBitMask"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0400 S nstellationBitMask",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0408",
+      "command_name": "GnssSetMode",
+      "opcode": "0x0408",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssSetMode( ) allows configuring the GNSS for a single or dual scanning for the selected constellation (GPS and/or BeiDou).",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.3.2",
+        "detail_page_start": 96,
+        "detail_page_end": 96,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "C",
+            "raw": "C GnssMode"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0408 C GnssMode",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0409",
+      "command_name": "GnssAutonomous",
+      "opcode": "0x0409",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssAutonomous( ) allows capturing the GNSS signals in autonomous mode, for example in case no assistance information is available, or for fast indoor/outdoor detection.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.3.3",
+        "detail_page_start": 97,
+        "detail_page_end": 97,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "EffortMode",
+            "raw": "EffortMode ResultMask T NbSvMax"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0409 EffortMode ResultMask T NbSvMax",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_040A",
+      "command_name": "GnssAssisted",
+      "opcode": "0x040A",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssAssisted( ) allows capturing the GNSS signals using assistance data (current time, approximate position, and Almanac information)..",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.3.4",
+        "detail_page_start": 97,
+        "detail_page_end": 97,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Time",
+            "raw": "Time EffortMode ResultMask NbSvMax"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x040A Time EffortMode ResultMask NbSvMax",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_040C",
+      "command_name": "GnssGetResultSize",
+      "opcode": "0x040C",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Returns the results payload size",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x040C",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_040D",
+      "command_name": "GnssReadResults",
+      "opcode": "0x040D",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssReadResults( ) allows to retrieve the last GNSS results.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.4.3",
+        "detail_page_start": 100,
+        "detail_page_end": 100,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x040D",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_040E",
+      "command_name": "GnssAlmanacFullUpdate",
+      "opcode": "0x040E",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "Updates all the Almanac Data",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "",
+        "detail_page_start": 0,
+        "detail_page_end": 0,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "nacFullUpdatePayload",
+            "raw": "nacFullUpdatePayload"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x040E nacFullUpdatePayload",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0410",
+      "command_name": "GnssSetAssistancePosition",
+      "opcode": "0x0410",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssSetAssistancePosition( ) allows configuring the approximate position for the GNSS assisted mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.3.5",
+        "detail_page_start": 98,
+        "detail_page_end": 98,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Latitude",
+            "raw": "Latitude Co Longitude"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0410 Latitude Co Longitude",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0417",
+      "command_name": "GnssGetNbSvDetected",
+      "opcode": "0x0417",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssGetNbSvDetected( ) allows to retrieve the number of Satellites Vehicles detected during the last GNSS Scanning.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.4.4",
+        "detail_page_start": 101,
+        "detail_page_end": 101,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "R",
+            "raw": "R -"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0417 R -",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0418",
+      "command_name": "GnssGetSvDetected",
+      "opcode": "0x0418",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssGetSvDetected( ) allows to retrieve the ID and the C/N0 of the Satellites Vehicles detected during the last GNSS Scanning.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.4.5",
+        "detail_page_start": 101,
+        "detail_page_end": 101,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "R",
+            "raw": "R -"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0418 R -",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0419",
+      "command_name": "GnssGetConsumption",
+      "opcode": "0x0419",
+      "category": "GNSS Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command GnssGetConsumption( ) allows to read out the duration of the Radio capture and the CPU processing phases of the GNSS Scanning capture. These timings are expressed in microseconds. This can be used in order to determine the GNSS Scanning power consumption.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "11.4.6",
+        "detail_page_start": 102,
+        "detail_page_end": 102,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0419",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0502",
+      "command_name": "CryptoSetKey",
+      "opcode": "0x0502",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoSetKey( ) sets a specific Key identified by KeyID into the Crypto Engine:",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "12.3.2",
+        "detail_page_start": 107,
+        "detail_page_end": 107,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "KeyID",
+            "raw": "KeyID(7:0)"
+          },
+          {
+            "name": "Key",
+            "raw": "Key[1..16]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0502 KeyID(7:0) Key[1..16]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0503",
+      "command_name": "CryptoDeriveAndStoreKey",
+      "opcode": "0x0503",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoDeriveAndStoreKey( ) will derive (encrypt) into a specific Key identified by DstKeyID, the Nonce value provided, using a source Key identified by SrcKeyID.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 124,
+        "detail_section": "12.3.3",
+        "detail_page_start": 108,
+        "detail_page_end": 108,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "SrcKeyID",
+            "raw": "SrcKeyID(7:0)"
+          },
+          {
+            "name": "DstKeyID",
+            "raw": "DstKeyID(7:0)"
+          },
+          {
+            "name": "Nonce",
+            "raw": "Nonce[1..16]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0503 SrcKeyID(7:0) DstKeyID(7:0) Nonce[1..16]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0504",
+      "command_name": "CryptoProcessJoinAccept",
+      "opcode": "0x0504",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoProcessJoinAccept( ) will do an ECB decryption (AES encrypt) on the Data and Header, and then verify the MIC of the decrypted message. The decrypted data is then provided back if the MIC verification is successful.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.4",
+        "detail_page_start": 108,
+        "detail_page_end": 108,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "yID",
+            "raw": "yID(7:0)"
+          },
+          {
+            "name": "VerKeyID",
+            "raw": "VerKeyID(7:0) P fu WAN®Ver"
+          },
+          {
+            "name": "Header",
+            "raw": "Header[1..M]"
+          },
+          {
+            "name": "Data",
+            "raw": "Data[1..N]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0504 yID(7:0) VerKeyID(7:0) P fu WAN®Ver Header[1..M] Data[1..N]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0505",
+      "command_name": "CryptoComputeAesCmac",
+      "opcode": "0x0505",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoComputeAesCmac( ) will compute the AES CMAC of the provided data using the specified Key and return the MIC.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.5",
+        "detail_page_start": 109,
+        "detail_page_end": 109,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "KeyID",
+            "raw": "KeyID(7:0) Co"
+          },
+          {
+            "name": "Data",
+            "raw": "Data[1..256]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0505 KeyID(7:0) Co Data[1..256]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0506",
+      "command_name": "CryptoVerifyAesCmac",
+      "opcode": "0x0506",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoVerifyAesCmac( ) will compute the AES CMAC of the provided data using the specified Key, and compare the provided MIC with the actual calculated MIC (first 4 bytes of the CMAC).",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.6",
+        "detail_page_start": 110,
+        "detail_page_end": 110,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "KeyID",
+            "raw": "KeyID(7:0) xpectedMIC[1..4]"
+          },
+          {
+            "name": "Data",
+            "raw": "Data[1..256]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0506 KeyID(7:0) xpectedMIC[1..4] Data[1..256]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0507",
+      "command_name": "CryptoAesEncrypt01",
+      "opcode": "0x0507",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoAesEncrypt01( ) encrypts the provided data using the specified Key and return it.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.7",
+        "detail_page_start": 111,
+        "detail_page_end": 111,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "KeyID",
+            "raw": "KeyID E"
+          },
+          {
+            "name": "Data",
+            "raw": "Data[1..256]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0507 KeyID E Data[1..256]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0508",
+      "command_name": "CryptoAesEncrypt",
+      "opcode": "0x0508",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoAesEncrypt( ) encrypts the provided data using the specified Key and return it.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.8",
+        "detail_page_start": 111,
+        "detail_page_end": 111,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "KeyID",
+            "raw": "KeyID E"
+          },
+          {
+            "name": "Data",
+            "raw": "Data[1..256]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0508 KeyID E Data[1..256]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_0509",
+      "command_name": "CryptoAesDecrypt",
+      "opcode": "0x0509",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoAesDecrypt( ) will decrypt the provided data using the specified Key and return it.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.9",
+        "detail_page_start": 112,
+        "detail_page_end": 112,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "KeyID",
+            "raw": "KeyID D"
+          },
+          {
+            "name": "Data",
+            "raw": "Data[1..256]"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0509 KeyID D Data[1..256]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_050A",
+      "command_name": "CryptoStoreToFlash",
+      "opcode": "0x050A",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoStoreToFlash( ) makes the Crypto Engine store the data (Keys and Parameters) from RAM into flash memory.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.10",
+        "detail_page_start": 113,
+        "detail_page_end": 113,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x050A",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_050B",
+      "command_name": "CryptoRestoreFromFlash",
+      "opcode": "0x050B",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoRestoreFromFlash( ) makes the Crypto Engine restore the data (Keys and Parameters) from flash memory into RAM.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.11",
+        "detail_page_start": 113,
+        "detail_page_end": 113,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x050B",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_050D",
+      "command_name": "CryptoSetParam",
+      "opcode": "0x050D",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoSetParam( ) sets a specific Parameter into the Crypto Engine RAM.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.12",
+        "detail_page_start": 114,
+        "detail_page_end": 114,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "ParamID",
+            "raw": "ParamID(7:0)"
+          },
+          {
+            "name": "Data",
+            "raw": "Data(31:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x050D ParamID(7:0) Data(31:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "LR1110",
+      "vendor": "Semtech",
+      "command_id": "LR1110_CMD_050E",
+      "command_name": "CryptoGetParam",
+      "opcode": "0x050E",
+      "category": "CryptoElement Configuration / Status Operations",
+      "command_name_cn": "",
+      "description_en": "The command CryptoGetParam( ) gets a specific Parameter into the Crypto Engine RAM.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 125,
+        "detail_section": "12.3.13",
+        "detail_page_start": 114,
+        "detail_page_end": 114,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "LR1110.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "ParamID",
+            "raw": "ParamID(7:0)"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x050E ParamID(7:0)",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "LR1110.pdf",
+        "pdf_sha256": "4c32d9057f38f8329bdc5614593275140cd69fe1a7c6ab9bba339d78149b7db3"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    }
+  ]
+}

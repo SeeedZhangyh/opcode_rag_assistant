@@ -1,0 +1,46 @@
+project:
+  name: SPI Command RAG Knowledge Assistant
+  phase: 4
+
+chip:
+  name: LR1110
+  vendor: Semtech
+
+paths:
+  pdf: data/pdf/LR1110.pdf
+  raw_output: data/raw/extracted.json
+  knowledge_output: data/knowledge/commands.json
+  embedding_manifest: data/knowledge/command_embedding.json
+
+parser:
+  profile: lr1110
+  merge_existing_knowledge: true
+  page_numbering: pdf_1_based
+
+glm:
+  enabled: true
+  api_key_env: ZHIPUAI_API_KEY
+  base_url: https://open.bigmodel.cn/api/paas/v4
+  model: glm-5.2
+  timeout_seconds: 90
+  max_retries: 3
+  temperature: 0.2
+  max_tokens: 4096
+  thinking: disabled
+
+embedding:
+  enabled: true
+  provider: zhipu
+  model: embedding-3
+  dimensions: 1024
+  batch_size: 64
+  allow_test_provider: false
+
+vector_database:
+  enabled: true
+  persist_path: vector/chroma_db
+  collection_name: spi_commands_embedding3_1024
+
+query:
+  top_k: 5
+  max_distance: null
