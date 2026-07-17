@@ -3,9 +3,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
+import unicodedata
 from dataclasses import asdict
 from pathlib import Path
+from threading import Event, Lock, Thread
 from typing import Any, Callable
 
 try:
@@ -32,6 +35,7 @@ from spi_command_rag.query.rag_query import RAGQueryEngine
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
+ASSISTANT_NAME = "Opcode RAG Assistant"
 
 
 def _load_config(path: Path) -> dict[str, Any]:
@@ -87,6 +91,46 @@ def _project_path(value: str | Path) -> Path:
     return path if path.is_absolute() else PROJECT_DIR / path
 
 
+def _chip_slug(chip_name: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", chip_name.casefold()).strip("-")
+    if not slug:
+        raise ValueError(f"Invalid chip name: {chip_name!r}")
+    return slug
+
+
+def _canonical_chip_name(chip_name: str) -> str:
+    compact = re.sub(r"[^a-z0-9]", "", chip_name.casefold())
+    match = re.fullmatch(r"(?:lr|lora)(\d{3,5})", compact)
+    if match:
+        return f"LR{match.group(1)}"
+    return chip_name.strip().upper()
+
+
+def _chip_artifact_paths(
+    config: dict[str, Any], chip_name: str
+) -> dict[str, Path]:
+    paths = config.get("paths", {})
+    chips_root = _project_path(paths.get("chips_root", "data/chips"))
+    chip_root = chips_root / _chip_slug(chip_name)
+    return {
+        "raw_output": chip_root / "raw" / "extracted.json",
+        "knowledge_output": chip_root / "knowledge" / "commands.json",
+        "embedding_manifest": (
+            chip_root / "knowledge" / "command_embedding.json"
+        ),
+    }
+
+
+def _knowledge_paths(config: dict[str, Any]) -> list[Path]:
+    paths = config.get("paths", {})
+    chips_root = _project_path(paths.get("chips_root", "data/chips"))
+    discovered = sorted(chips_root.glob("*/knowledge/commands.json"))
+    if discovered:
+        return discovered
+    legacy = paths.get("knowledge_output")
+    return [_project_path(legacy)] if legacy else []
+
+
 def _add_phase1_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--pdf", type=Path, help="Override input PDF")
     parser.add_argument("--chip-name", help="Override chip name")
@@ -121,12 +165,14 @@ def build_parser() -> argparse.ArgumentParser:
     enrich.add_argument("--limit", type=int)
     enrich.add_argument("--force", action="store_true")
     enrich.add_argument("--continue-on-error", action="store_true")
+    enrich.add_argument("--chip-name", help="Chip knowledge database to enrich")
     build = subparsers.add_parser(
         "build-index", help="Build embeddings and ChromaDB"
     )
     build.add_argument(
         "--provider", choices=["zhipu", "local_bge", "hash_test"]
     )
+    build.add_argument("--chip-name", help="Chip knowledge database to index")
     query = subparsers.add_parser("query", help="Query the command knowledge base")
     query.add_argument("question")
     query.add_argument("--top-k", type=int)
@@ -167,16 +213,20 @@ def run_phase1(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, An
     chip = config.get("chip", {})
     paths = config.get("paths", {})
     parser_config = config.get("parser", {})
+    chip_name = _canonical_chip_name(
+        args.chip_name or chip.get("name", "")
+    )
+    chip_paths = _chip_artifact_paths(config, chip_name)
     pdf_path = (args.pdf or _project_path(paths["pdf"])).resolve()
     raw_output = (
-        args.raw_output or _project_path(paths["raw_output"])
+        args.raw_output or chip_paths["raw_output"]
     ).resolve()
     knowledge_output = (
-        args.knowledge_output or _project_path(paths["knowledge_output"])
+        args.knowledge_output or chip_paths["knowledge_output"]
     ).resolve()
     result = LR1110PDFParser(
         pdf_path=pdf_path,
-        chip_name=args.chip_name or chip.get("name", ""),
+        chip_name=chip_name,
         vendor=args.vendor or chip.get("vendor", ""),
     ).parse()
     result.save_raw(raw_output)
@@ -197,11 +247,14 @@ def run_phase1(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, An
 
 
 def run_enrich(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, Any]:
-    paths = config["paths"]
+    chip_name = _canonical_chip_name(
+        args.chip_name or config.get("chip", {}).get("name", "")
+    )
+    paths = _chip_artifact_paths(config, chip_name)
     enricher = CommandEnricher(
         client=_glm_client(config),
-        knowledge_path=_project_path(paths["knowledge_output"]),
-        raw_document_path=_project_path(paths["raw_output"]),
+        knowledge_path=paths["knowledge_output"],
+        raw_document_path=paths["raw_output"],
     )
     summary = enricher.enrich_all(
         command_names=args.commands,
@@ -243,12 +296,16 @@ def run_build_index(
     args: argparse.Namespace, config: dict[str, Any]
 ) -> dict[str, Any]:
     provider, store = _embedding_components(config, args.provider)
-    paths = config["paths"]
+    chip_name = _canonical_chip_name(
+        args.chip_name or config.get("chip", {}).get("name", "")
+    )
+    paths = _chip_artifact_paths(config, chip_name)
     builder = EmbeddingIndexBuilder(
-        knowledge_path=_project_path(paths["knowledge_output"]),
-        manifest_path=_project_path(paths["embedding_manifest"]),
+        knowledge_path=paths["knowledge_output"],
+        manifest_path=paths["embedding_manifest"],
         provider=provider,
         store=store,
+        scope_chip=chip_name,
     )
     return {"phase": 3, **asdict(builder.build())}
 
@@ -272,20 +329,125 @@ def run_query(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, Any
 
 
 def _query_engine(
-    config: dict[str, Any], top_k: int | None = None
+    config: dict[str, Any],
+    top_k: int | None = None,
+    progress: Callable[[str], None] | None = None,
 ) -> RAGQueryEngine:
+    if progress:
+        progress("正在加载模型配置")
     glm_client = _glm_client(config)
     glm_client.require_api_key()
+    if progress:
+        progress("正在连接向量数据库")
     provider, store = _embedding_components(config, glm_client=glm_client)
     query_config = config.get("query", {})
+    if progress:
+        progress("正在读取芯片知识库")
     return RAGQueryEngine(
-        knowledge_path=_project_path(config["paths"]["knowledge_output"]),
+        knowledge_path=_knowledge_paths(config),
         embedding_provider=provider,
         store=store,
         glm_client=glm_client,
         top_k=top_k or int(query_config.get("top_k", 5)),
         max_distance=query_config.get("max_distance"),
     )
+
+
+class _ProgressIndicator:
+    """Animate dots for the current real pipeline stage."""
+
+    def __init__(
+        self,
+        enabled: bool,
+        initial_message: str,
+    ) -> None:
+        self.enabled = enabled
+        self._message = initial_message
+        self._stop = Event()
+        self._lock = Lock()
+        self._thread: Thread | None = None
+
+    def __enter__(self) -> "_ProgressIndicator":
+        if self.enabled:
+            self._render(1)
+            self._thread = Thread(target=self._animate, daemon=True)
+            self._thread.start()
+        return self
+
+    def __exit__(self, exc_type, exc, traceback) -> None:
+        if not self.enabled:
+            return
+        self._stop.set()
+        if self._thread:
+            self._thread.join(timeout=1)
+        self._clear_line()
+
+    def update(self, message: str) -> None:
+        with self._lock:
+            self._message = message
+            if self.enabled:
+                self._render(1, lock_held=True)
+
+    def _animate(self) -> None:
+        tick = 0
+        while not self._stop.is_set():
+            dots = "." * ((tick % 3) + 1)
+            self._render(len(dots))
+            tick += 1
+            self._stop.wait(0.3)
+
+    def _render(self, dot_count: int, lock_held: bool = False) -> None:
+        if not lock_held:
+            self._lock.acquire()
+        try:
+            dots = "." * dot_count
+            columns = max(
+                shutil.get_terminal_size(fallback=(80, 24)).columns,
+                20,
+            )
+            line = self._fit_display_width(
+                f"{ASSISTANT_NAME} | {self._message}{dots}",
+                columns - 1,
+            )
+            sys.stdout.write("\r" + " " * (columns - 1) + "\r" + line)
+            sys.stdout.flush()
+        finally:
+            if not lock_held:
+                self._lock.release()
+
+    def _clear_line(self) -> None:
+        columns = max(
+            shutil.get_terminal_size(fallback=(80, 24)).columns,
+            20,
+        )
+        sys.stdout.write("\r" + " " * (columns - 1) + "\r")
+        sys.stdout.flush()
+
+    @classmethod
+    def _fit_display_width(cls, text: str, max_width: int) -> str:
+        if cls._display_width(text) <= max_width:
+            return text
+        suffix = "..."
+        target = max(max_width - len(suffix), 0)
+        result: list[str] = []
+        width = 0
+        for character in text:
+            character_width = cls._character_width(character)
+            if width + character_width > target:
+                break
+            result.append(character)
+            width += character_width
+        return "".join(result) + suffix
+
+    @classmethod
+    def _display_width(cls, text: str) -> int:
+        return sum(cls._character_width(character) for character in text)
+
+    @staticmethod
+    def _character_width(character: str) -> int:
+        if unicodedata.combining(character):
+            return 0
+        return 2 if unicodedata.east_asian_width(character) in {"W", "F"} else 1
 
 
 def run_chat(
@@ -298,37 +460,55 @@ def run_chat(
 ) -> int:
     """Run a reusable command-line conversation until the user exits."""
     if engine is None:
-        engine = _query_engine(config, getattr(args, "top_k", None))
+        output_func(f"{ASSISTANT_NAME} 正在启动，请稍候...")
+        with _ProgressIndicator(
+            enabled=(output_func is print and sys.stdout.isatty()),
+            initial_message="正在准备启动",
+        ) as status:
+            engine = _query_engine(
+                config,
+                getattr(args, "top_k", None),
+                progress=status.update,
+            )
 
     output_func(
-        "助手已启动，请提问。输入 exit、quit 或“退出”结束，"
+        f"{ASSISTANT_NAME} 已启动，嗨，我已经准备好啦！\n"
+        "你可以查询命令功能、Command、Opcode、参数和 PDF 位置。\n"
+        "输入 help 查看能力，输入 exit、quit 或“退出”结束，"
         "按 Ctrl+C 也可退出。"
     )
     exit_words = {"exit", "quit", "q", "退出"}
 
     while True:
         try:
-            question = input_func("\n你> ").strip()
+            question = input_func("\nYou> ").strip()
         except (EOFError, KeyboardInterrupt):
-            output_func("\n助手已退出。")
+            output_func(f"\n{ASSISTANT_NAME} 已退出，下次见！")
             return 0
 
         if question.casefold() in exit_words:
-            output_func("助手已退出。")
+            output_func(f"{ASSISTANT_NAME} 已退出，下次见！")
             return 0
         if not question:
             continue
 
         try:
-            result = engine.ask(question)
+            with _ProgressIndicator(
+                enabled=(output_func is print and sys.stdout.isatty()),
+                initial_message="正在理解你的问题",
+            ) as status:
+                result = engine.ask(question, progress=status.update)
         except KeyboardInterrupt:
-            output_func("\n助手已退出。")
+            output_func(f"\n{ASSISTANT_NAME} 已退出，下次见！")
             return 0
         except (RuntimeError, ValueError) as exc:
-            output_func(f"\n请求失败：{exc}")
+            output_func(
+                f"\n{ASSISTANT_NAME}> 这次查询遇到了一点问题：{exc}\n"
+                "你可以稍后再试，我会继续在这里等你。"
+            )
             continue
 
-        output_func(f"\n助手>\n{result.answer}")
+        output_func(f"\n{ASSISTANT_NAME}>\n{result.answer}")
 
 
 def main() -> int:
@@ -354,7 +534,7 @@ def main() -> int:
         print(f"Configuration required: {exc}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
-        print("\n助手已退出。")
+        print(f"\n{ASSISTANT_NAME} 已退出，下次见！")
         return 0
     except (FileNotFoundError, KeyError, ValueError, RuntimeError) as exc:
         print(f"{action} failed: {exc}", file=sys.stderr)

@@ -8,6 +8,9 @@ chip:
 
 paths:
   pdf: data/pdf/LR1110.pdf
+  chips_root: data/chips
+  # Legacy paths are kept for backward compatibility. New imports are stored
+  # under data/chips/<chip>/ so identical opcodes from different chips coexist.
   raw_output: data/raw/extracted.json
   knowledge_output: data/knowledge/commands.json
   embedding_manifest: data/knowledge/command_embedding.json

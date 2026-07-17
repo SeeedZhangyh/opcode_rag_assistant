@@ -109,11 +109,13 @@ class EmbeddingIndexBuilder:
         manifest_path: str | Path,
         provider: EmbeddingProvider,
         store: CommandStore,
+        scope_chip: str | None = None,
     ) -> None:
         self.knowledge_path = Path(knowledge_path)
         self.manifest_path = Path(manifest_path)
         self.provider = provider
         self.store = store
+        self.scope_chip = scope_chip.upper() if scope_chip else None
 
     def build(self) -> IndexBuildSummary:
         database = CommandKnowledgeDatabase.load(self.knowledge_path)
@@ -126,7 +128,18 @@ class EmbeddingIndexBuilder:
             if existing.get(record["command_id"], {}).get("content_hash")
             != record["content_hash"]
         ]
-        stale = sorted(set(existing) - current_ids)
+        stale_candidates = set(existing) - current_ids
+        if self.scope_chip:
+            stale = sorted(
+                command_id
+                for command_id in stale_candidates
+                if str(
+                    existing.get(command_id, {}).get("chip_name", "")
+                ).upper()
+                == self.scope_chip
+            )
+        else:
+            stale = sorted(stale_candidates)
 
         if changed:
             embeddings = self.provider.embed_documents(

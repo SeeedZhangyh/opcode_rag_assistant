@@ -89,11 +89,21 @@ class ChromaCommandStore:
         if ids:
             self.collection.delete(ids=ids)
 
-    def query(self, embedding: list[float], top_k: int) -> list[SearchHit]:
+    def query(
+        self,
+        embedding: list[float],
+        top_k: int,
+        chip_name: str | None = None,
+    ) -> list[SearchHit]:
+        query_arguments: dict[str, Any] = {
+            "query_embeddings": [embedding],
+            "n_results": max(top_k, 1),
+            "include": ["documents", "metadatas", "distances"],
+        }
+        if chip_name:
+            query_arguments["where"] = {"chip_name": chip_name}
         result = self.collection.query(
-            query_embeddings=[embedding],
-            n_results=max(top_k, 1),
-            include=["documents", "metadatas", "distances"],
+            **query_arguments
         )
         ids = (result.get("ids") or [[]])[0]
         documents = (result.get("documents") or [[]])[0]

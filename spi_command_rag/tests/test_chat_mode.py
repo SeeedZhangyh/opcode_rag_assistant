@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import io
+import os
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
-from spi_command_rag.main import run_chat
+from spi_command_rag.main import _ProgressIndicator, run_chat
 
 
 class FakeChatEngine:
@@ -12,8 +15,10 @@ class FakeChatEngine:
         self.answers = answers or {}
         self.questions: list[str] = []
 
-    def ask(self, question: str) -> SimpleNamespace:
+    def ask(self, question: str, progress=None) -> SimpleNamespace:
         self.questions.append(question)
+        if progress:
+            progress("mock progress")
         return SimpleNamespace(answer=self.answers.get(question, "mock answer"))
 
 
@@ -33,9 +38,9 @@ class ChatModeTests(unittest.TestCase):
 
         self.assertEqual(result, 0)
         self.assertEqual(engine.questions, ["读取接收缓存"])
-        self.assertIn("助手已启动，请提问", outputs[0])
+        self.assertIn("Opcode RAG Assistant 已启动", outputs[0])
         self.assertTrue(any("ReadBuffer8" in output for output in outputs))
-        self.assertEqual(outputs[-1], "助手已退出。")
+        self.assertIn("Opcode RAG Assistant 已退出", outputs[-1])
 
     def test_chat_accepts_chinese_exit_word(self) -> None:
         outputs: list[str] = []
@@ -50,7 +55,7 @@ class ChatModeTests(unittest.TestCase):
         )
 
         self.assertEqual(engine.questions, [])
-        self.assertEqual(outputs[-1], "助手已退出。")
+        self.assertIn("Opcode RAG Assistant 已退出", outputs[-1])
 
     def test_chat_handles_ctrl_c(self) -> None:
         outputs: list[str] = []
@@ -67,7 +72,34 @@ class ChatModeTests(unittest.TestCase):
         )
 
         self.assertEqual(result, 0)
-        self.assertIn("助手已退出", outputs[-1])
+        self.assertIn("Opcode RAG Assistant 已退出", outputs[-1])
+
+    def test_progress_indicator_clears_the_entire_terminal_line(self) -> None:
+        terminal = io.StringIO()
+        indicator = _ProgressIndicator(
+            enabled=True,
+            initial_message="这是一条明显超过旧清理宽度的中文进度提示",
+        )
+
+        with (
+            patch("spi_command_rag.main.sys.stdout", terminal),
+            patch(
+                "spi_command_rag.main.shutil.get_terminal_size",
+                return_value=os.terminal_size((40, 20)),
+            ),
+        ):
+            indicator.update("短状态")
+            indicator.__exit__(None, None, None)
+
+        output = terminal.getvalue()
+        self.assertNotIn("\x1b", output)
+        self.assertIn("Opcode RAG Assistant | 短状态.", output)
+        self.assertTrue(output.endswith("\r" + " " * 39 + "\r"))
+        for rendered in output.split("\r"):
+            self.assertLessEqual(
+                _ProgressIndicator._display_width(rendered),
+                39,
+            )
 
 
 if __name__ == "__main__":

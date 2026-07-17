@@ -43,6 +43,28 @@ class FakeGLM:
         return dict(self.response)
 
 
+class SequenceGLM:
+    def __init__(self, responses: list[dict[str, Any]]) -> None:
+        self.responses = iter(responses)
+        self.calls = 0
+
+    def complete_json(self, system_prompt: str, user_prompt: str) -> dict[str, Any]:
+        self.calls += 1
+        return dict(next(self.responses))
+
+
+class RecordingProvider:
+    model_id = "recording-test"
+    dimensions = 8
+
+    def __init__(self) -> None:
+        self.queries: list[str] = []
+
+    def embed_query(self, text: str) -> list[float]:
+        self.queries.append(text)
+        return [0.0] * self.dimensions
+
+
 class FakeStore:
     def __init__(self) -> None:
         self.metadata: dict[str, dict[str, Any]] = {}
@@ -67,8 +89,18 @@ class FakeStore:
             self.documents.pop(command_id, None)
             self.vectors.pop(command_id, None)
 
-    def query(self, embedding, top_k) -> list[SearchHit]:
-        return self.hits[:top_k]
+    def query(
+        self, embedding, top_k, chip_name=None
+    ) -> list[SearchHit]:
+        hits = self.hits
+        if chip_name:
+            hits = [
+                hit
+                for hit in hits
+                if str(hit.metadata.get("chip_name", "")).upper()
+                == chip_name.upper()
+            ]
+        return hits[:top_k]
 
 
 @unittest.skipUnless(
@@ -186,6 +218,28 @@ class LaterPhaseTests(unittest.TestCase):
             self.assertIn("Opcode:", text)
             self.assertNotIn("User Manual Rev", text)
 
+    def test_chip_scoped_index_does_not_delete_other_chip(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            knowledge = self._temporary_database(["ReadBuffer8"], directory)
+            store = FakeStore()
+            store.metadata["LR2021_CMD_010A"] = {
+                "chip_name": "LR2021",
+                "content_hash": "other-chip",
+            }
+            builder = EmbeddingIndexBuilder(
+                knowledge_path=knowledge,
+                manifest_path=directory / "manifest.json",
+                provider=HashTestEmbeddingProvider(dimensions=32),
+                store=store,
+                scope_chip="LR1110",
+            )
+
+            result = builder.build()
+
+            self.assertEqual(result.deleted, 0)
+            self.assertIn("LR2021_CMD_010A", store.metadata)
+
     def test_embedding_text_contains_search_fields(self) -> None:
         command = type(self.by_name["ReadBuffer8"]).from_dict(
             self.by_name["ReadBuffer8"].to_dict()
@@ -241,7 +295,7 @@ class LaterPhaseTests(unittest.TestCase):
                 self.assertIn(name, result.answer)
                 self.assertIn(opcode, result.answer)
                 self.assertIn("PDF章节:", result.answer)
-                self.assertEqual(glm.calls, 1)
+                self.assertEqual(glm.calls, 2)
 
     def test_rag_rejects_candidate_outside_knowledge(self) -> None:
         command = self.by_name["ReadBuffer8"]
@@ -270,6 +324,133 @@ class LaterPhaseTests(unittest.TestCase):
         )
         with self.assertRaises(GLMResponseError):
             engine.ask("不存在的命令")
+
+    def test_rag_answers_capabilities_chip_stats_and_exact_opcode(self) -> None:
+        glm = FakeGLM({})
+        engine = RAGQueryEngine(
+            knowledge_path=KNOWLEDGE_PATH,
+            embedding_provider=HashTestEmbeddingProvider(32),
+            store=FakeStore(),
+            glm_client=glm,
+        )
+
+        capabilities = engine.ask("你能做些什么？")
+        greeting = engine.ask("你好")
+        casual_greeting = engine.ask("你好呀！")
+        stats = engine.ask("lora1110 你有多少条命令？")
+        first_scope_wording = engine.ask("你现在支持哪些芯片查询？")
+        second_scope_wording = engine.ask("支持什么芯片命令查询？")
+        typo_scope_wording = engine.ask("你支持那些芯片查询啊？")
+        quantity_scope_wording = engine.ask("你支持几种芯片查询？")
+        unsupported = engine.ask("你支持 LR2021 命令查询吗？")
+        opcode = engine.ask("LR1110 中，0x020E 是什么命令？")
+        command = engine.ask("SetPacketType 这个命令是做什么的？")
+
+        self.assertIn("根据 Opcode 反查命令", capabilities.answer)
+        self.assertIn("我在呢", greeting.answer)
+        self.assertEqual(greeting.answer, casual_greeting.answer)
+        self.assertIn("LR1110", stats.answer)
+        self.assertIn("84 条命令", stats.answer)
+        self.assertEqual(first_scope_wording.answer, second_scope_wording.answer)
+        self.assertEqual(first_scope_wording.answer, typo_scope_wording.answer)
+        self.assertEqual(first_scope_wording.answer, quantity_scope_wording.answer)
+        self.assertIn("LR1110（84 条命令）", first_scope_wording.answer)
+        self.assertIn("还没有学习到 LR2021", unsupported.answer)
+        self.assertIn("SetPacketType", opcode.answer)
+        self.assertIn("0x020E", opcode.answer)
+        self.assertIn("芯片:\nLR1110", command.answer)
+        self.assertEqual(glm.calls, 0)
+
+    def test_glm_rewrites_colloquial_search_and_reports_real_progress(self) -> None:
+        command = self.by_name["SetTxCw"]
+        store = FakeStore()
+        store.hits = [
+            SearchHit(
+                command_id=command.command_id,
+                document=build_embedding_text(command),
+                metadata={
+                    "command": command.command_name,
+                    "chip_name": "LR1110",
+                    "opcode": command.opcode,
+                },
+                distance=0.1,
+            )
+        ]
+        glm = SequenceGLM(
+            [
+                {
+                    "normalized_query": "设置 LoRa 连续波发射 CW",
+                    "keywords": ["连续波", "CW", "发射测试"],
+                },
+                {
+                    "answer_found": True,
+                    "command_id": command.command_id,
+                    "command_name": command.command_name,
+                    "opcode": command.opcode,
+                },
+            ]
+        )
+        provider = RecordingProvider()
+        progress: list[str] = []
+        engine = RAGQueryEngine(
+            knowledge_path=KNOWLEDGE_PATH,
+            embedding_provider=provider,
+            store=store,
+            glm_client=glm,
+        )
+
+        result = engine.ask(
+            "我想让 lora1110 一直发载波做测试，用哪个命令？",
+            progress=progress.append,
+        )
+
+        self.assertIn("SetTxCw", result.answer)
+        self.assertIn("归一化意图: 设置 LoRa 连续波发射 CW", provider.queries[0])
+        self.assertEqual(
+            progress,
+            [
+                "正在理解你的问题",
+                "正在提炼检索关键词",
+                "正在检索 LR1110 命令知识库",
+                "已找到候选命令，正在核对手册依据",
+                "命令已确认，正在整理回答",
+            ],
+        )
+
+    def test_same_opcode_can_coexist_across_chip_databases(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            lr1110 = type(self.by_name["SetPacketType"]).from_dict(
+                self.by_name["SetPacketType"].to_dict()
+            )
+            lr2021 = type(lr1110).from_dict(lr1110.to_dict())
+            lr2021.chip_name = "LR2021"
+            lr2021.command_id = "LR2021_CMD_020E"
+            lr2021.command_name = "OtherPacketType"
+
+            path_1110 = directory / "lr1110.json"
+            path_2021 = directory / "lr2021.json"
+            CommandKnowledgeDatabase(commands=[lr1110]).save(
+                path_1110, merge=False
+            )
+            CommandKnowledgeDatabase(commands=[lr2021]).save(
+                path_2021, merge=False
+            )
+            engine = RAGQueryEngine(
+                knowledge_path=[path_1110, path_2021],
+                embedding_provider=HashTestEmbeddingProvider(32),
+                store=FakeStore(),
+                glm_client=FakeGLM({}),
+            )
+
+            ambiguous = engine.ask("0x020E 是什么命令？")
+            scoped = engine.ask("LR2021 的 0x020E 是什么命令？")
+
+            self.assertIn("多个芯片", ambiguous.answer)
+            self.assertIn("LR1110: SetPacketType", ambiguous.answer)
+            self.assertIn("LR2021: OtherPacketType", ambiguous.answer)
+            self.assertIn("芯片:\nLR2021", scoped.answer)
+            self.assertIn("OtherPacketType", scoped.answer)
 
 
 if __name__ == "__main__":
