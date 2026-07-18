@@ -436,10 +436,11 @@ class LaterPhaseTests(unittest.TestCase):
             CommandKnowledgeDatabase(commands=[lr2021]).save(
                 path_2021, merge=False
             )
+            store = FakeStore()
             engine = RAGQueryEngine(
                 knowledge_path=[path_1110, path_2021],
                 embedding_provider=HashTestEmbeddingProvider(32),
-                store=FakeStore(),
+                store=store,
                 glm_client=FakeGLM({}),
             )
 
@@ -451,6 +452,25 @@ class LaterPhaseTests(unittest.TestCase):
             self.assertIn("LR2021: OtherPacketType", ambiguous.answer)
             self.assertIn("芯片:\nLR2021", scoped.answer)
             self.assertIn("OtherPacketType", scoped.answer)
+
+            store.hits = [
+                SearchHit(
+                    command_id=lr1110.command_id,
+                    document="",
+                    metadata={"chip_name": "LR1110"},
+                    distance=0.10,
+                ),
+                SearchHit(
+                    command_id=lr2021.command_id,
+                    document="",
+                    metadata={"chip_name": "LR2021"},
+                    distance=0.12,
+                ),
+            ]
+            semantic = engine.ask("配置数据包类型")
+            self.assertIn("多个芯片手册", semantic.answer)
+            self.assertIn("LR1110: SetPacketType", semantic.answer)
+            self.assertIn("LR2021: OtherPacketType", semantic.answer)
 
 
 if __name__ == "__main__":

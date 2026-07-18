@@ -135,6 +135,11 @@ def _add_phase1_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--pdf", type=Path, help="Override input PDF")
     parser.add_argument("--chip-name", help="Override chip name")
     parser.add_argument("--vendor", help="Override vendor")
+    parser.add_argument(
+        "--parser-profile",
+        choices=["auto", "lr1110", "lr20xx"],
+        help="PDF parser profile; auto selects from the chip name",
+    )
     parser.add_argument("--raw-output", type=Path, help="Override raw JSON output")
     parser.add_argument(
         "--knowledge-output", type=Path, help="Override commands JSON output"
@@ -208,7 +213,10 @@ def _glm_client(config: dict[str, Any]) -> GLMClient:
 
 
 def run_phase1(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, Any]:
-    from spi_command_rag.parser.pdf_parser import LR1110PDFParser
+    from spi_command_rag.parser.pdf_parser import (
+        LR1110PDFParser,
+        LR20xxPDFParser,
+    )
 
     chip = config.get("chip", {})
     paths = config.get("paths", {})
@@ -224,7 +232,21 @@ def run_phase1(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, An
     knowledge_output = (
         args.knowledge_output or chip_paths["knowledge_output"]
     ).resolve()
-    result = LR1110PDFParser(
+    profile = (
+        args.parser_profile
+        or parser_config.get("profile", "auto")
+    ).casefold()
+    if profile == "auto":
+        profile = (
+            "lr20xx"
+            if re.fullmatch(r"LR(?:20(?:12|21|22))", chip_name)
+            else "lr1110"
+        )
+    parser_class = {
+        "lr1110": LR1110PDFParser,
+        "lr20xx": LR20xxPDFParser,
+    }[profile]
+    result = parser_class(
         pdf_path=pdf_path,
         chip_name=chip_name,
         vendor=args.vendor or chip.get("vendor", ""),
@@ -239,6 +261,7 @@ def run_phase1(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, An
     )
     return {
         "phase": 1,
+        "parser_profile": profile,
         "pages": result.raw_document["source"]["page_count"],
         "commands": len(result.commands),
         "raw_output": str(raw_output),
@@ -350,6 +373,9 @@ def _query_engine(
         glm_client=glm_client,
         top_k=top_k or int(query_config.get("top_k", 5)),
         max_distance=query_config.get("max_distance"),
+        ambiguity_distance_margin=float(
+            query_config.get("ambiguity_distance_margin", 0.06)
+        ),
     )
 
 

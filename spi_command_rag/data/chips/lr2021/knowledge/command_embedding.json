@@ -1,0 +1,2370 @@
+{
+  "schema_version": "1.0",
+  "embedding_model": "zhipu:embedding-3",
+  "dimensions": 1024,
+  "records": [
+    {
+      "command_id": "LR2021_CMD_0001",
+      "embedding_text": "Command: ReadRadioRxFifo\n中文: 读取射频接收FIFO\nOpcode: 0x0001\n芯片: LR2021\n分类: Direct Radio FIFO Read/Write Commands\n功能: ReadRadioRxFifo命令允许直接从射频Rx FIFO中检索数据。当Opcode为0x0001时运行，确保高效且低延迟的数据传输。可读取的最大数据量取决于FIFO级别（可通过GetRxFifoLevel命令读取），FIFO最多可包含256字节。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0), Data(7:0)\n关键词: 射频, 接收FIFO, 数据读取, 低延迟, GetRxFifoLevel, 256字节",
+      "content_hash": "bcfcbe470ca775fc6564efd95228fdf1846e7f8ec207e72829923aa1ecd5e9d9",
+      "metadata": {
+        "command": "ReadRadioRxFifo",
+        "command_name_cn": "读取射频接收FIFO",
+        "opcode": "0x0001",
+        "chip_name": "LR2021",
+        "category": "Direct Radio FIFO Read/Write Commands",
+        "page": 97,
+        "section": "6.1.1",
+        "content_hash": "bcfcbe470ca775fc6564efd95228fdf1846e7f8ec207e72829923aa1ecd5e9d9",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0002",
+      "embedding_text": "Command: WriteRadioTxFifo\n中文: 写无线电发送FIFO\nOpcode: 0x0002\n芯片: LR2021\n分类: Direct Radio FIFO Read/Write Commands\n功能: WriteRadioTxFifo命令允许直接向无线电Tx FIFO写入数据。一旦识别到操作码0x0002，该传输即发生。可读取的最大数据量取决于FIFO级别（可通过GetTxFifoLevel命令读取），FIFO最多可包含256字节。\n输入参数: Data\n输出参数: 无\n关键词: 写, 发送, FIFO, Tx, 数据传输, 操作码, 256字节",
+      "content_hash": "b3fd99fcffdc9b08d53c40f0f2c73f784ef13dcac5f163b0d23e3363a396931d",
+      "metadata": {
+        "command": "WriteRadioTxFifo",
+        "command_name_cn": "写无线电发送FIFO",
+        "opcode": "0x0002",
+        "chip_name": "LR2021",
+        "category": "Direct Radio FIFO Read/Write Commands",
+        "page": 97,
+        "section": "6.1.2",
+        "content_hash": "b3fd99fcffdc9b08d53c40f0f2c73f784ef13dcac5f163b0d23e3363a396931d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0100",
+      "embedding_text": "Command: GetStatus\n中文: 获取状态\nOpcode: 0x0100\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetStatus命令有两个用途，基于先前执行的命令：如果前一个命令不是读取命令，发出GetStatus返回状态寄存器，类似于任何其他命令。在这种情况下，不需要在GetStatus命令之后发送带有0x00的第二个SPI帧来读取状态寄存器。如果前一个事务是读取命令，GetStatus返回读取命令的结果。它的行为类似于在读取命令之后发送0x00。GetStatus还清除Stat中返回的复位状态，允许开发人员识别可能发生的任何不需要的复位。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0), IrqStatus(31:24), IrqStatus(23:16), IrqStatus(15:8), IrqStatus(7:0)\n关键词: 状态寄存器, 读取命令, 复位状态, Stat, IrqStatus, ChipMode, CommandStatus",
+      "content_hash": "49b196cd6f9f55d527bc14af5375712b0995d926ae16983ec601624b8bd0bea4",
+      "metadata": {
+        "command": "GetStatus",
+        "command_name_cn": "获取状态",
+        "opcode": "0x0100",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 116,
+        "section": "6.7.1",
+        "content_hash": "49b196cd6f9f55d527bc14af5375712b0995d926ae16983ec601624b8bd0bea4",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0101",
+      "embedding_text": "Command: GetVersion\n中文: 获取版本\nOpcode: 0x0101\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetVersion命令检索设备的版本信息。LR2012和LR2022共享相同的版本。\n输入参数: 无\n输出参数: Stat, FWMajor, FWMinor\n关键词: 版本信息, 固件版本, FWMajor, FWMinor, 系统配置, 状态操作",
+      "content_hash": "e2283ab7e305a82d90d6bc0048af7ed853c6618ea73512a03b7c96c8c39caff5",
+      "metadata": {
+        "command": "GetVersion",
+        "command_name_cn": "获取版本",
+        "opcode": "0x0101",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 117,
+        "section": "6.7.2",
+        "content_hash": "e2283ab7e305a82d90d6bc0048af7ed853c6618ea73512a03b7c96c8c39caff5",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0104",
+      "embedding_text": "Command: WriteRegMem32\n中文: 写32位寄存器/存储器\nOpcode: 0x0104\n芯片: LR2021\n分类: Register / Memory Access Operations\n功能: WriteRegMem32命令向寄存器/存储器空间写入一个32位字的数据块，从指定地址开始。该命令在每写入一个数据字后利用地址自动递增，确保数据在寄存器/存储器位置中连续存储。N的最大值为32，表示单个数据块中可写入的数据字数量上限为32。\n输入参数: Addr, Data\n输出参数: 无\n关键词: 写寄存器, 写存储器, 32位字, 地址自动递增, 连续存储, 数据块写入",
+      "content_hash": "1a147e65c2f4ec69223b9c117c8f4f1debaaee773d6819bf2b0e045686eb2daa",
+      "metadata": {
+        "command": "WriteRegMem32",
+        "command_name_cn": "写32位寄存器/存储器",
+        "opcode": "0x0104",
+        "chip_name": "LR2021",
+        "category": "Register / Memory Access Operations",
+        "page": 98,
+        "section": "6.2.1",
+        "content_hash": "1a147e65c2f4ec69223b9c117c8f4f1debaaee773d6819bf2b0e045686eb2daa",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0105",
+      "embedding_text": "Command: WriteRegMemMask32\n中文: 寄存器/存储器掩码写32位\nOpcode: 0x0105\n芯片: LR2021\n分类: Register / Memory Access Operations\n功能: WriteRegMemMask32命令对寄存器/存储器空间中的单个32位字进行读、修改和写操作，专门针对掩码位（Mask bits = 1）。该命令仅修改字中选定的位，而保持其他位不变。该操作发生在寄存器/存储器空间中的指定地址处。\n输入参数: Addr, Mask, Data\n输出参数: 无\n关键词: 寄存器, 存储器, 掩码, 读改写, 32位, 位修改, 指定地址",
+      "content_hash": "da13bfc3ecf624ca9d79555c3386717581143dc9e5a1c5558509191c4ca4a413",
+      "metadata": {
+        "command": "WriteRegMemMask32",
+        "command_name_cn": "寄存器/存储器掩码写32位",
+        "opcode": "0x0105",
+        "chip_name": "LR2021",
+        "category": "Register / Memory Access Operations",
+        "page": 98,
+        "section": "6.2.2",
+        "content_hash": "da13bfc3ecf624ca9d79555c3386717581143dc9e5a1c5558509191c4ca4a413",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0106",
+      "embedding_text": "Command: ReadRegMem32\n中文: 读取32位寄存器/内存\nOpcode: 0x0106\n芯片: LR2021\n分类: Register / Memory Access Operations\n功能: ReadRegMem32命令从指定的地址开始，读取寄存器/内存空间中的一块32位字。该命令在每次读取数据字后自动递增地址，确保从连续的寄存器位置顺序检索数据。N的值代表要读取的字数，最大限制为32。\n输入参数: Addr, Len\n输出参数: Stat, Data1, Data2, DataN\n关键词: 读取, 寄存器, 内存, 32位, 地址自增, 连续读取",
+      "content_hash": "f1b548771c2d0ab0ca84eb2f3b88989c25eb1d8b380c90bc3535275082a63105",
+      "metadata": {
+        "command": "ReadRegMem32",
+        "command_name_cn": "读取32位寄存器/内存",
+        "opcode": "0x0106",
+        "chip_name": "LR2021",
+        "category": "Register / Memory Access Operations",
+        "page": 99,
+        "section": "6.2.3",
+        "content_hash": "f1b548771c2d0ab0ca84eb2f3b88989c25eb1d8b380c90bc3535275082a63105",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0110",
+      "embedding_text": "Command: GetErrors\n中文: 获取错误状态\nOpcode: 0x0110\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetErrors命令提供自上次ClearError调用或电路启动以来发生的当前待处理错误。该命令可用于检索错误信息并诊断设备操作期间可能出现的问题。当错误发生时，也可以在DIO（数字输入/输出）上产生IRQ，从而及时通知任何错误情况。重要的是，无法对错误进行屏蔽，这意味着所有错误都会被报告，且不能被选择性地抑制。\n输入参数: 无\n输出参数: Stat, ErrorStat\n关键词: 错误状态, 待处理错误, 错误诊断, DIO中断, 错误屏蔽, ErrorStat, 错误标志",
+      "content_hash": "6154c0b1cebe5ed64ef7af6daba1b4b5aa7f537949d58300ac2f29385daaee69",
+      "metadata": {
+        "command": "GetErrors",
+        "command_name_cn": "获取错误状态",
+        "opcode": "0x0110",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 118,
+        "section": "6.7.4",
+        "content_hash": "6154c0b1cebe5ed64ef7af6daba1b4b5aa7f537949d58300ac2f29385daaee69",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0111",
+      "embedding_text": "Command: ClearErrors\n中文: 清除错误标志\nOpcode: 0x0111\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: ClearErrors命令清除设备中所有待处理的错误标志。该命令一次清除所有错误条件，不允许单独清除个别错误标志。调用ClearErrors不会清除错误中断（Error IRQ）。该中断必须使用ClearIrq命令显式清除。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0)\n关键词: 清除错误, 错误标志, 错误条件, 中断清除, 系统状态, 错误状态",
+      "content_hash": "de4dc26d3c7142692c096670431d45f7fdfd537a8e55f63aa33d7a8d77231079",
+      "metadata": {
+        "command": "ClearErrors",
+        "command_name_cn": "清除错误标志",
+        "opcode": "0x0111",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 117,
+        "section": "6.7.3",
+        "content_hash": "de4dc26d3c7142692c096670431d45f7fdfd537a8e55f63aa33d7a8d77231079",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0112",
+      "embedding_text": "Command: SetDioFunction\n中文: 设置DIO功能\nOpcode: 0x0112\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetDioFunction命令配置自由可配置的数字输入/输出（DIO引脚）的功能，并可设置睡眠模式下的上拉/下拉配置。\n输入参数: Dio, Func, pull_drive\n输出参数: Stat, IrqStatus\n关键词: DIO配置, 引脚功能, 上拉下拉, 睡眠模式, 数字输入输出, 系统配置",
+      "content_hash": "43f5f7526f1eaef956eb703d5199d4973a2bd60c2841b9d43ed1d5f05edbd176",
+      "metadata": {
+        "command": "SetDioFunction",
+        "command_name_cn": "设置DIO功能",
+        "opcode": "0x0112",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 119,
+        "section": "6.8.1",
+        "content_hash": "43f5f7526f1eaef956eb703d5199d4973a2bd60c2841b9d43ed1d5f05edbd176",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0113",
+      "embedding_text": "Command: SetDioRfSwitchConfig\n中文: 设置DIO射频开关配置\nOpcode: 0x0113\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetDioRfSwitchConfig命令配置指定DIO引脚在使用SetDioFunction命令设置为射频开关时的值。配置中的每个位指定了DIO引脚在对应芯片模式下的状态。通过此命令，开发者可以设置DIO引脚在各种芯片模式下作为射频开关的行为。\n输入参数: Dio, tx_hf, rx_hf, tx_lf, rx_lf, standby\n输出参数: 无\n关键词: DIO, 射频开关, 配置, 芯片模式, 开关状态",
+      "content_hash": "f06de2feef481b303a7d2b3051e8a51cf4c5d729ba7859ee0c1056bcb7227c70",
+      "metadata": {
+        "command": "SetDioRfSwitchConfig",
+        "command_name_cn": "设置DIO射频开关配置",
+        "opcode": "0x0113",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "6.8.2",
+        "content_hash": "f06de2feef481b303a7d2b3051e8a51cf4c5d729ba7859ee0c1056bcb7227c70",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0114",
+      "embedding_text": "Command: ClearFifoIrqFlags\n中文: 清除FIFO中断标志\nOpcode: 0x0114\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: ClearFifoIrqFlags命令清除特定的FIFO IRQ标志。清除标志不会清除RxFifo/TxFifo IRQ。\n输入参数: RxFifoFlagsToClear, TxFifoFlagsToClear\n输出参数: Stat, IrqStatus\n关键词: 清除, FIFO, 中断标志, IRQ, RxFifo, TxFifo, 系统配置",
+      "content_hash": "3b40a872f8d5cb602eff51be95dc9b9c30f1049516c6d4db0e03851221a5b190",
+      "metadata": {
+        "command": "ClearFifoIrqFlags",
+        "command_name_cn": "清除FIFO中断标志",
+        "opcode": "0x0114",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 123,
+        "section": "6.10.3",
+        "content_hash": "3b40a872f8d5cb602eff51be95dc9b9c30f1049516c6d4db0e03851221a5b190",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0115",
+      "embedding_text": "Command: SetDioIrqConfig\n中文: 设置DIO中断配置\nOpcode: 0x0115\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetDioIrqConfig命令将特定的IRQ（中断请求）映射到指定的DIO引脚（当该引脚通过SetDioFunction命令被设置为IRQ时）。无法将同一个IRQ输出到2个不同的DIO上（每个IRQ以最后一次映射为准）。\n输入参数: Dio, Irq\n输出参数: 无\n关键词: 中断请求, DIO映射, IRQ配置, 引脚配置, 中断控制",
+      "content_hash": "496a5ad208f37a2c8a022c8f6ab86c30b1e576d1f338ba9e3f64b8cdb7b9bbb5",
+      "metadata": {
+        "command": "SetDioIrqConfig",
+        "command_name_cn": "设置DIO中断配置",
+        "opcode": "0x0115",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 120,
+        "section": "6.8.3",
+        "content_hash": "496a5ad208f37a2c8a022c8f6ab86c30b1e576d1f338ba9e3f64b8cdb7b9bbb5",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0116",
+      "embedding_text": "Command: ClearIrq\n中文: 清除中断\nOpcode: 0x0116\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: ClearIrq 命令清除芯片管理的内部挂起 IRQ（中断请求）寄存器中的特定位。通过发出 ClearIrq 命令，开发者可以有选择地清除 IRQ 标志，从而精确管理中断事件，并确保仅重置相关的 IRQ。\n输入参数: irqs_to_clear\n输出参数: Stat, IrqStatus\n关键词: 清除中断, IRQ寄存器, 中断标志, 中断管理, 系统配置, 状态操作",
+      "content_hash": "0ad1907f44d20d95ae529f64f432b9afeb46fbf5f3f37994af24086d4f535be7",
+      "metadata": {
+        "command": "ClearIrq",
+        "command_name_cn": "清除中断",
+        "opcode": "0x0116",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 121,
+        "section": "6.9.1",
+        "content_hash": "0ad1907f44d20d95ae529f64f432b9afeb46fbf5f3f37994af24086d4f535be7",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0117",
+      "embedding_text": "Command: GetAndClearIrqStatus\n中文: 获取并清除中断状态\nOpcode: 0x0117\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: 该命令有两个用途：读取挂起的中断，允许检索设备中挂起的活动中断事件的信息；清除所有挂起的中断，有效地重置内部中断寄存器并为其准备新的中断事件。\n输入参数: 无\n输出参数: Stat, irqs\n关键词: 中断控制, 中断状态, 清除中断, 挂起中断, 读取中断, IRQ状态, 系统配置",
+      "content_hash": "e01f7dbb9983d111a21f0d204a4c4adca07d6d94f8f2e54431c753aecf3c8c2d",
+      "metadata": {
+        "command": "GetAndClearIrqStatus",
+        "command_name_cn": "获取并清除中断状态",
+        "opcode": "0x0117",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 121,
+        "section": "6.9.2",
+        "content_hash": "e01f7dbb9983d111a21f0d204a4c4adca07d6d94f8f2e54431c753aecf3c8c2d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0118",
+      "embedding_text": "Command: ConfigLfClock\n中文: 配置低频时钟\nOpcode: 0x0118\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: ConfigLfClock命令配置32kHz时钟源。\n输入参数: lf_clock\n输出参数: 无\n关键词: 低频时钟, 32kHz, 时钟源, RC振荡器, 外部时钟, DIO11, 时钟控制",
+      "content_hash": "066d58007e53f82263d00ad27aa5a865ada05473f0599047e835af1c5dca2333",
+      "metadata": {
+        "command": "ConfigLfClock",
+        "command_name_cn": "配置低频时钟",
+        "opcode": "0x0118",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 126,
+        "section": "6.11.1",
+        "content_hash": "066d58007e53f82263d00ad27aa5a865ada05473f0599047e835af1c5dca2333",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0119",
+      "embedding_text": "Command: ConfigClkOutputs\n中文: 配置时钟输出\nOpcode: 0x0119\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: ConfigClkOutputs命令配置用于在DIO（数字输入/输出）引脚上输出的HF（高频）时钟。\n输入参数: hf_clk_out_scaling\n输出参数: 无\n关键词: 高频时钟, 时钟输出, DIO引脚, 时钟分频, 系统配置, 时钟控制",
+      "content_hash": "d1b944d6e868db792f3117181b9e985aa1246a62b016c05927a0f59df037f380",
+      "metadata": {
+        "command": "ConfigClkOutputs",
+        "command_name_cn": "配置时钟输出",
+        "opcode": "0x0119",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 126,
+        "section": "6.11.2",
+        "content_hash": "d1b944d6e868db792f3117181b9e985aa1246a62b016c05927a0f59df037f380",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_011A",
+      "embedding_text": "Command: ConfigFifoIrq\n中文: 配置FIFO中断\nOpcode: 0x011A\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: 配置哪些FIFO电平状态标志触发RxFifo或TxFifo IRQ（中断请求），以及触发这些标志的阈值电平。\n输入参数: rx_fifo_irq_enable, tx_fifo_irq_enable, rx_high_threshold, tx_low_threshold, rx_low_threshold, tx_high_threshold\n输出参数: 无\n关键词: FIFO中断, RxFifo, TxFifo, 阈值电平, 状态标志, 中断请求",
+      "content_hash": "0014f0ea1a854fcb6375e20ac0d3334123b7a737fa55f01d3642a73b168d41ce",
+      "metadata": {
+        "command": "ConfigFifoIrq",
+        "command_name_cn": "配置FIFO中断",
+        "opcode": "0x011A",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 122,
+        "section": "6.10.1",
+        "content_hash": "0014f0ea1a854fcb6375e20ac0d3334123b7a737fa55f01d3642a73b168d41ce",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_011B",
+      "embedding_text": "Command: GetFifoIrqFlags\n中文: 获取FIFO中断标志\nOpcode: 0x011B\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetFifoIrqFlags命令检索自上次清除操作以来已触发的所有FIFO标志。此命令独立于相应的IRQ是否启用。需要注意的重要事项：清除RxFifo/TxFifo IRQ不会清除标志。因此，标志不受影响，但如果标志再次被激活，IRQ仍可被触发。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0), RxFifoFlags(7:0), TxFifoFlags(7:0)\n关键词: FIFO标志, 中断标志, RxFifoFlags, TxFifoFlags, 触发, 清除, 状态读取",
+      "content_hash": "b5d934dc19dc676aa1225b9c444d6e5ac713a904cdf1fe9e68bc7959ca163d18",
+      "metadata": {
+        "command": "GetFifoIrqFlags",
+        "command_name_cn": "获取FIFO中断标志",
+        "opcode": "0x011B",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 123,
+        "section": "6.10.2",
+        "content_hash": "b5d934dc19dc676aa1225b9c444d6e5ac713a904cdf1fe9e68bc7959ca163d18",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_011C",
+      "embedding_text": "Command: GetRxFifoLevel\n中文: 获取Rx FIFO填充等级\nOpcode: 0x011C\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetRxFifoLevel命令获取Rx radio FIFO的填充等级（以字节为单位）。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0), Level(15:8), Level(7:0)\n关键词: Rx FIFO, 填充等级, 字节, 数据缓冲区, FIFO状态, 接收数据",
+      "content_hash": "489cc0f31c1100d80981db94ddacdaecc8b93cbd25a79484fff1f6ca172aaa4f",
+      "metadata": {
+        "command": "GetRxFifoLevel",
+        "command_name_cn": "获取Rx FIFO填充等级",
+        "opcode": "0x011C",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 124,
+        "section": "6.10.5",
+        "content_hash": "489cc0f31c1100d80981db94ddacdaecc8b93cbd25a79484fff1f6ca172aaa4f",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_011D",
+      "embedding_text": "Command: GetTxFifoLevel\n中文: 获取发送FIFO填充等级\nOpcode: 0x011D\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetTxFifoLevel命令获取Tx radio FIFO的填充等级（以字节为单位）。\n输入参数: 无\n输出参数: Stat, Level\n关键词: Tx FIFO, 填充等级, FIFO状态, 数据缓冲, 发送FIFO",
+      "content_hash": "7918a42922ec3bbcf7b9c69d5164de683233474e7a4c3a7d3cd74047c4e66685",
+      "metadata": {
+        "command": "GetTxFifoLevel",
+        "command_name_cn": "获取发送FIFO填充等级",
+        "opcode": "0x011D",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 125,
+        "section": "6.10.6",
+        "content_hash": "7918a42922ec3bbcf7b9c69d5164de683233474e7a4c3a7d3cd74047c4e66685",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_011E",
+      "embedding_text": "Command: ClearRxFifo\n中文: 清除接收FIFO\nOpcode: 0x011E\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: ClearRxFifo命令清除Rx FIFO。\n输入参数: 无\n输出参数: Stat\n关键词: 清除, 接收, FIFO, Rx, 数据缓冲区, 丢弃数据",
+      "content_hash": "7617167c80fe9f94bac8123bd7066d1cc02b42e3bffac144e052ddf96e36763c",
+      "metadata": {
+        "command": "ClearRxFifo",
+        "command_name_cn": "清除接收FIFO",
+        "opcode": "0x011E",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 125,
+        "section": "6.10.7",
+        "content_hash": "7617167c80fe9f94bac8123bd7066d1cc02b42e3bffac144e052ddf96e36763c",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_011F",
+      "embedding_text": "Command: ClearTxFifo\n中文: 清除发送FIFO\nOpcode: 0x011F\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: ClearTxFifo命令清除Tx FIFO。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0)\n关键词: 清除, 发送FIFO, Tx FIFO, 数据缓冲",
+      "content_hash": "bd01544cb09f12b9ac5a73e37488c12e2eeadf047f52bafa6aa2100d78b8d5e0",
+      "metadata": {
+        "command": "ClearTxFifo",
+        "command_name_cn": "清除发送FIFO",
+        "opcode": "0x011F",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 125,
+        "section": "6.10.8",
+        "content_hash": "bd01544cb09f12b9ac5a73e37488c12e2eeadf047f52bafa6aa2100d78b8d5e0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0120",
+      "embedding_text": "Command: SetTcxoMode\n中文: 设置TCXO模式\nOpcode: 0x0120\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetTcxoMode命令配置芯片以连接TCXO（温度补偿晶体振荡器）。该命令仅在芯片处于Standby RC模式时才能正常工作。如果在任何其他模式下尝试使用，该命令会在随后的GetStatus命令中返回CMD_FAIL。需要注意的是，使用TCXO模式后，需要对芯片进行完全复位才能恢复正常的XOSC（晶体振荡器）操作。\n输入参数: tune, start_time\n输出参数: Stat, IrqStatus\n关键词: TCXO模式, 温度补偿晶体振荡器, Standby RC模式, VTCXO电压, XOSC, CMD_FAIL, 时钟控制",
+      "content_hash": "0ed237ceff205c105ecd69f46858b16b8f4d61422126c5039a58c768c065e8f5",
+      "metadata": {
+        "command": "SetTcxoMode",
+        "command_name_cn": "设置TCXO模式",
+        "opcode": "0x0120",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 127,
+        "section": "6.11.3",
+        "content_hash": "0ed237ceff205c105ecd69f46858b16b8f4d61422126c5039a58c768c065e8f5",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0121",
+      "embedding_text": "Command: SetRegMode\n中文: 设置稳压器模式\nOpcode: 0x0121\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetRegMode 命令设置 SIMO 的使用方式。该命令只能在 Standby RC 模式下发出，否则在下一次 GetStatus 命令中返回 CMD_FAIL。\n输入参数: simo_usage\n输出参数: Stat, IrqStatus\n关键词: SIMO, 稳压器, DC-DC, LDO, VDCC, VPAX, Standby RC, 调节器模式",
+      "content_hash": "ca0fcd4f198e7ba3f58709b09a72d3011a8576bc2b1bb01e420443005c15876b",
+      "metadata": {
+        "command": "SetRegMode",
+        "command_name_cn": "设置稳压器模式",
+        "opcode": "0x0121",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 109,
+        "section": "6.3.18",
+        "content_hash": "ca0fcd4f198e7ba3f58709b09a72d3011a8576bc2b1bb01e420443005c15876b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0122",
+      "embedding_text": "Command: Calibrate\n中文: 校准\nOpcode: 0x0122\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: Calibrate命令对blocks_to_calibrate参数指定的请求模块执行校准。该校准过程在芯片的任何模式下均保持有效。校准完成后，芯片自动进入Standby RC模式。该命令不能在Rx或Tx模式下发出。\n输入参数: blocks_to_calibrate\n输出参数: Stat, IrqStatus\n关键词: 校准, 模块校准, Standby RC模式, 图像校准, PLL校准, AAF校准, 温度变化",
+      "content_hash": "40aa6fcadf296571026d271c66e118eae1d9ce7334281b8499383985f80eaf3a",
+      "metadata": {
+        "command": "Calibrate",
+        "command_name_cn": "校准",
+        "opcode": "0x0122",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 110,
+        "section": "6.4.1",
+        "content_hash": "40aa6fcadf296571026d271c66e118eae1d9ce7334281b8499383985f80eaf3a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0123",
+      "embedding_text": "Command: CalibFE\n中文: 前端校准\nOpcode: 0x0123\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: CalibFE在给定频率下启动所有接收器前端（Rx + PLL）校准。如果设备处于Rx或Tx模式，该命令不起作用，并在下一次GetStatus命令时返回CMD_FAIL。退出时，芯片返回到启动该命令时的模式。\n输入参数: Freq1, Freq2, Freq3\n输出参数: 无\n关键词: 前端校准, 接收器, PLL, 频率, Rx路径, LF, HF, CMD_FAIL",
+      "content_hash": "744e84e900f9c82aa292894d1e928961df7118397c2777020582f606b25ced10",
+      "metadata": {
+        "command": "CalibFE",
+        "command_name_cn": "前端校准",
+        "opcode": "0x0123",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 111,
+        "section": "6.4.2",
+        "content_hash": "744e84e900f9c82aa292894d1e928961df7118397c2777020582f606b25ced10",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0124",
+      "embedding_text": "Command: GetVbat\n中文: 获取电池电压\nOpcode: 0x0124\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetVBat命令以指定格式获取当前电源电压的值\n输入参数: rfu, Format, Resolution\n输出参数: Stat, IrqStatus, Raw, VBatMV\n关键词: 电池电压, 电源电压, Vbat, 电压测量, 分辨率, 原始值, 毫伏",
+      "content_hash": "38cfa33ec022b4bce6535ea480c8aa2ef267c4fa7031b094f5c6f920dbf1bf7c",
+      "metadata": {
+        "command": "GetVbat",
+        "command_name_cn": "获取电池电压",
+        "opcode": "0x0124",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 112,
+        "section": "6.5.1",
+        "content_hash": "38cfa33ec022b4bce6535ea480c8aa2ef267c4fa7031b094f5c6f920dbf1bf7c",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0125",
+      "embedding_text": "Command: GetTemp\n中文: 获取温度\nOpcode: 0x0125\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: 获取指定格式下的当前温度值。\n输入参数: rfu, Source, Format, Resolution\n输出参数: Stat, IrqStatus, Raw, Temp\n关键词: 温度, 测量, 内置结温, NTC, ADC, 分辨率, 原始值",
+      "content_hash": "6e2e9060fb73458097d77823b30116b0007d5750f9f74555b83d2775d0975c32",
+      "metadata": {
+        "command": "GetTemp",
+        "command_name_cn": "获取温度",
+        "opcode": "0x0125",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 113,
+        "section": "6.5.2",
+        "content_hash": "6e2e9060fb73458097d77823b30116b0007d5750f9f74555b83d2775d0975c32",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0126",
+      "embedding_text": "Command: GetRandomNumber\n中文: 获取随机数\nOpcode: 0x0126\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: GetRandomNumber命令返回一个32位随机数。该随机数不应用于加密目的。GetRandomNumber在任何模式下均可工作，不会对正在进行的Rx或Tx操作产生干扰，但会阻止任何Tx/Rx触发操作。\n输入参数: Source\n输出参数: Stat, Rnd\n关键词: 随机数, 32位, 熵源, PLL, ADC, 加密, 阻塞触发",
+      "content_hash": "04989ab0d21378a4ac1a2b80bec6eca273634476e4bdbf296717c4bfd0dca9e9",
+      "metadata": {
+        "command": "GetRandomNumber",
+        "command_name_cn": "获取随机数",
+        "opcode": "0x0126",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 115,
+        "section": "6.6.2",
+        "content_hash": "04989ab0d21378a4ac1a2b80bec6eca273634476e4bdbf296717c4bfd0dca9e9",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0127",
+      "embedding_text": "Command: SetSleep\n中文: 设置睡眠模式\nOpcode: 0x0127\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetSleep命令使设备进入睡眠模式。\n输入参数: sleep_config, sleep_time\n输出参数: 无\n关键词: 睡眠模式, 时钟使能, 数据保持, 睡眠时间, 芯片模式控制, 系统配置",
+      "content_hash": "82ec362c89f59d1d557ace0d33122c08221dfbc421d77da2b0bfe6376e9e53d6",
+      "metadata": {
+        "command": "SetSleep",
+        "command_name_cn": "设置睡眠模式",
+        "opcode": "0x0127",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 99,
+        "section": "6.3.1",
+        "content_hash": "82ec362c89f59d1d557ace0d33122c08221dfbc421d77da2b0bfe6376e9e53d6",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0128",
+      "embedding_text": "Command: SetStandby\n中文: 设置待机模式\nOpcode: 0x0128\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetStandby命令将设备切换到所请求的待机模式。\n输入参数: standby_mode\n输出参数: Stat, IrqStatus\n关键词: 待机模式, Standby RC, Standby XOSC, 芯片模式, 低功耗, 内部RC振荡器, 晶振",
+      "content_hash": "7f94b5c2c36115a6d89b320471c4b021613b1b2157360c0e169e7323130a997c",
+      "metadata": {
+        "command": "SetStandby",
+        "command_name_cn": "设置待机模式",
+        "opcode": "0x0128",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 100,
+        "section": "6.3.2",
+        "content_hash": "7f94b5c2c36115a6d89b320471c4b021613b1b2157360c0e169e7323130a997c",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0129",
+      "embedding_text": "Command: SetFs\n中文: 设置频率合成器模式\nOpcode: 0x0129\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetFs命令将设备设置为频率合成器（FS）模式。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0)\n关键词: 频率合成器, FS模式, 芯片模式, 系统配置",
+      "content_hash": "739d9df34cc914e8f1332f38a990fe60aa9b0c5669ffdd30ae8850f6096d6790",
+      "metadata": {
+        "command": "SetFs",
+        "command_name_cn": "设置频率合成器模式",
+        "opcode": "0x0129",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 100,
+        "section": "6.3.3",
+        "content_hash": "739d9df34cc914e8f1332f38a990fe60aa9b0c5669ffdd30ae8850f6096d6790",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_012A",
+      "embedding_text": "Command: SetAdditionalRegToRetain\n中文: 设置额外保留寄存器\nOpcode: 0x012A\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: 指定在睡眠模式下要保留的额外寄存器地址。\n输入参数: slot, addr\n输出参数: 无\n关键词: 睡眠模式, 保留寄存器, 上下文保存, 外设寄存器, 字对齐",
+      "content_hash": "1f941c24b1ebf577f9cf5d6a34cf44b7ad97e7846040d4f31b92bc269165453b",
+      "metadata": {
+        "command": "SetAdditionalRegToRetain",
+        "command_name_cn": "设置额外保留寄存器",
+        "opcode": "0x012A",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 100,
+        "section": "6.3.4",
+        "content_hash": "1f941c24b1ebf577f9cf5d6a34cf44b7ad97e7846040d4f31b92bc269165453b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_012E",
+      "embedding_text": "Command: GetAndClearFifoIrqFlags\n中文: 获取并清除FIFO中断标志\nOpcode: 0x012E\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: 该命令有两个用途：清除自上次清除操作以来已触发的特定FIFO IRQ标志；返回这些标志。重要的是，它不依赖于IRQ启用的标志。清除RxFifo/TxFifo IRQ不会清除标志，但如果标志再次被激活，IRQ仍可被触发。\n输入参数: 无\n输出参数: Stat, RxFifoFlags, TxFifoFlags\n关键词: FIFO, 中断标志, 清除, 读取, RxFifoFlags, TxFifoFlags, IRQ",
+      "content_hash": "35f4a997b4daed10e6fed2c82a2c2f0fcd4759db328430081a817a49ddf68944",
+      "metadata": {
+        "command": "GetAndClearFifoIrqFlags",
+        "command_name_cn": "获取并清除FIFO中断标志",
+        "opcode": "0x012E",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 124,
+        "section": "6.10.4",
+        "content_hash": "35f4a997b4daed10e6fed2c82a2c2f0fcd4759db328430081a817a49ddf68944",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0130",
+      "embedding_text": "Command: SetLbdCfg\n中文: 设置低电池检测器配置\nOpcode: 0x0130\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetLbdCfg命令设置基于VBAT测量的阈值，以触发低电池中断。\n输入参数: Trim, Enable\n输出参数: 无\n关键词: 低电池检测, 电池电压, 阈值配置, 中断触发, Trim, Enable",
+      "content_hash": "5c28c2181e6537682b0354f1e4feebcb4af51028d3baebca4c219ec45becc70d",
+      "metadata": {
+        "command": "SetLbdCfg",
+        "command_name_cn": "设置低电池检测器配置",
+        "opcode": "0x0130",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 114,
+        "section": "6.6.1",
+        "content_hash": "5c28c2181e6537682b0354f1e4feebcb4af51028d3baebca4c219ec45becc70d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0131",
+      "embedding_text": "Command: SetXoscCpTrim\n中文: 设置晶振电容微调\nOpcode: 0x0131\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetXoscCpTrim 命令允许开发者微调 32MHz 晶振的内置基础电容。这些微调仅在进入启用 XOSC 的模式时使用。如果配置了 TCXO，此命令无效，因为微调不会被应用。\n输入参数: xta, xtb, additional_start_time\n输出参数: Stat, IrqStatus\n关键词: 晶振, 电容微调, 32MHz, XOSC, TCXO, XTA, XTB",
+      "content_hash": "4cdb9270df09df8b90beec78460312ff74fb0dd3a6790d7b2cb5b8054eccfe50",
+      "metadata": {
+        "command": "SetXoscCpTrim",
+        "command_name_cn": "设置晶振电容微调",
+        "opcode": "0x0131",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 128,
+        "section": "6.11.4",
+        "content_hash": "4cdb9270df09df8b90beec78460312ff74fb0dd3a6790d7b2cb5b8054eccfe50",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0132",
+      "embedding_text": "Command: SetTempCompCfg\n中文: 设置温度补偿配置\nOpcode: 0x0132\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: 如果使用XTAL 32MHz，SetTempCompCfg命令配置Tx中的加热补偿块。\n输入参数: ntc, comp_mode\n输出参数: 无\n关键词: 温度补偿, 加热补偿, NTC, 补偿模式, TX模式, XTAL 32MHz",
+      "content_hash": "9d8c13788352d27d90db6d999d6658c3deef2987312c1112b57a63d96e51da72",
+      "metadata": {
+        "command": "SetTempCompCfg",
+        "command_name_cn": "设置温度补偿配置",
+        "opcode": "0x0132",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 129,
+        "section": "6.12.1",
+        "content_hash": "9d8c13788352d27d90db6d999d6658c3deef2987312c1112b57a63d96e51da72",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0133",
+      "embedding_text": "Command: SetNtcParams\n中文: 设置NTC参数\nOpcode: 0x0133\n芯片: LR2021\n分类: System Configuration / Status Operations\n功能: SetNtcParams命令输入在加热补偿期间使用的NTC参数。\n输入参数: ntc_r_ratio, ntc_beta, delay\n输出参数: 无\n关键词: NTC参数, 加热补偿, 温度补偿, NTC电阻比值, NTC温度系数, 时间延迟系数",
+      "content_hash": "85315574ac01b90e28e9a00b52e9d205cd6701ede3d162f666d18a9da1abc0d0",
+      "metadata": {
+        "command": "SetNtcParams",
+        "command_name_cn": "设置NTC参数",
+        "opcode": "0x0133",
+        "chip_name": "LR2021",
+        "category": "System Configuration / Status Operations",
+        "page": 129,
+        "section": "6.12.2",
+        "content_hash": "85315574ac01b90e28e9a00b52e9d205cd6701ede3d162f666d18a9da1abc0d0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0200",
+      "embedding_text": "Command: SetRfFrequency\n中文: 设置射频频率\nOpcode: 0x0200\n芯片: LR2021\n分类: Common Radio Commands\n功能: 该命令设置发射模式的载波频率。当射频工作在接收模式时，本振频率会自动设置为所需的射频频率减去中频（IF）。执行此命令时，LR2021/LR2022/LR2012会自动重新计算所有依赖于频率的参数，确保为所需频率提供无缝处理和正确的射频配置。\n输入参数: rf_freq\n输出参数: 无\n关键词: 射频频率, 载波频率, 发射模式, 接收模式, 本振频率, 中频, 频率参数",
+      "content_hash": "7df06ce9140546049a381258834b216875f63403a2cdb00154fc21aaa929750d",
+      "metadata": {
+        "command": "SetRfFrequency",
+        "command_name_cn": "设置射频频率",
+        "opcode": "0x0200",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 130,
+        "section": "7.3.1",
+        "content_hash": "7df06ce9140546049a381258834b216875f63403a2cdb00154fc21aaa929750d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0201",
+      "embedding_text": "Command: SetRxPath\n中文: 设置接收路径\nOpcode: 0x0201\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetRxPath命令设置要使用的Rx路径（LF或HF）。此外，它定义接收路径是否在增强模式下运行。注意：LR2012仅支持LF，LR2021/LR2022支持LF和HF。\n输入参数: rx_path, rx_boost\n输出参数: 无\n关键词: 接收路径, 低频, 高频, 增强模式, 射频前端, Rx链路增益",
+      "content_hash": "44cd5fa165178c89726b98a3a2b095d85c24d09fd3d6ed182f58f445abb00d44",
+      "metadata": {
+        "command": "SetRxPath",
+        "command_name_cn": "设置接收路径",
+        "opcode": "0x0201",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 131,
+        "section": "7.3.2",
+        "content_hash": "44cd5fa165178c89726b98a3a2b095d85c24d09fd3d6ed182f58f445abb00d44",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0202",
+      "embedding_text": "Command: SetPaConfig\n中文: 设置功率放大器配置\nOpcode: 0x0202\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetPaConfig命令选择要使用的功率放大器（PA）并配置其参数。\n输入参数: pa_sel, pa_lf_mode, pa_lf_duty_cycle, pa_lf_slices, pa_hf_duty_cycle\n输出参数: 无\n关键词: 功率放大器, PA配置, 高频PA, 低频PA, 占空比, 射频前端",
+      "content_hash": "22b9219531f33b39cf729d0b6f7910080890e43ce38aecc7f3d3bfb2ec87c376",
+      "metadata": {
+        "command": "SetPaConfig",
+        "command_name_cn": "设置功率放大器配置",
+        "opcode": "0x0202",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 136,
+        "section": "7.4.1",
+        "content_hash": "22b9219531f33b39cf729d0b6f7910080890e43ce38aecc7f3d3bfb2ec87c376",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0203",
+      "embedding_text": "Command: SetTxParams\n中文: 设置发射参数\nOpcode: 0x0203\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetTxParams命令设置功率放大器（PA）的发射（Tx）功率和斜坡时间。在使用此命令之前，必须调用SetPaConfig命令，因为它配置相关寄存器并确保针对特定PA配置正确设置功率。请参阅SetPaConfig命令，因为根据PA供电选项的不同，功率存在限制。\n输入参数: tx_power, ramp_time\n输出参数: 无\n关键词: 发射功率, 斜坡时间, 功率放大器, PA配置, SetPaConfig, 射频发射",
+      "content_hash": "165194e3047793543553ea0e263e8d461ce6b9a2e9e3f65ef744f3393f387119",
+      "metadata": {
+        "command": "SetTxParams",
+        "command_name_cn": "设置发射参数",
+        "opcode": "0x0203",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 140,
+        "section": "7.4.3",
+        "content_hash": "165194e3047793543553ea0e263e8d461ce6b9a2e9e3f65ef744f3393f387119",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0205",
+      "embedding_text": "Command: SetRssiCalibration\n中文: 设置RSSI校准\nOpcode: 0x0205\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetRssiCalibration命令调整RSSI（接收信号强度指示器）值，以补偿Rx链路增益的变化，这种变化可能是由于Rx匹配网络的差异引起的。\n输入参数: rx_path_hf, rx_path_lf, gain, nf\n输出参数: 无\n关键词: RSSI校准, 接收信号强度, Rx链路增益, 匹配网络, 校准表, 噪声系数",
+      "content_hash": "2f7f4741a73c83558dc8155ceb71f863500bdc5e181eb6a44de10b5619361c2e",
+      "metadata": {
+        "command": "SetRssiCalibration",
+        "command_name_cn": "设置RSSI校准",
+        "opcode": "0x0205",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 132,
+        "section": "7.3.4",
+        "content_hash": "2f7f4741a73c83558dc8155ceb71f863500bdc5e181eb6a44de10b5619361c2e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0206",
+      "embedding_text": "Command: SetRxTxFallbackMode\n中文: 设置接收发送回退模式\nOpcode: 0x0206\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetRxTxFallbackMode 命令决定设备在完成数据包发送或接收后进入的模式。\n输入参数: fallback_mode\n输出参数: 无\n关键词: 回退模式, 发送完成, 接收完成, Standby RC, Standby XOSC, FS模式, AutoRxTx",
+      "content_hash": "b1d34ec8b84386c8c108430d0cca65e061f4b65e3c0751ef8ec96c2adaf41703",
+      "metadata": {
+        "command": "SetRxTxFallbackMode",
+        "command_name_cn": "设置接收发送回退模式",
+        "opcode": "0x0206",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 102,
+        "section": "6.3.7",
+        "content_hash": "b1d34ec8b84386c8c108430d0cca65e061f4b65e3c0751ef8ec96c2adaf41703",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0207",
+      "embedding_text": "Command: SetPacketType\n中文: 设置包类型\nOpcode: 0x0207\n芯片: LR2021\n分类: Common Radio Commands\n功能: 定义用于数据发送和接收的调制方案和包处理参数。配置收发器操作时必须首先发送此命令。仅在 Standby RC、Standby Xosc 或 Fs 模式下有效，否则在下一条命令的状态中返回 CMD_FAIL。\n输入参数: PacketType\n输出参数: 无\n关键词: 包类型, 调制方案, 包处理参数, Standby RC, Standby Xosc, 频率合成器, CMD_FAIL",
+      "content_hash": "b8ff4bb1cff574719393697f2bd3c0d79a492cd3b162c2aa34ea6b5a078fd20a",
+      "metadata": {
+        "command": "SetPacketType",
+        "command_name_cn": "设置包类型",
+        "opcode": "0x0207",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 142,
+        "section": "8.1.1",
+        "content_hash": "b8ff4bb1cff574719393697f2bd3c0d79a492cd3b162c2aa34ea6b5a078fd20a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0208",
+      "embedding_text": "Command: GetPacketType\n中文: 获取包类型\nOpcode: 0x0208\n芯片: LR2021\n分类: Common Radio Commands\n功能: GetPacketType命令获取LR2021/LR2022/LR2012无线电当前正在使用的包类型。\n输入参数: 无\n输出参数: Stat, PacketType\n关键词: 包类型, 获取, 无线电, 当前, LR2022, LR2012",
+      "content_hash": "3e4779cf3ed34f306fc1bce80f8c774e73c295c468697dcda05452a0da0f6ebf",
+      "metadata": {
+        "command": "GetPacketType",
+        "command_name_cn": "获取包类型",
+        "opcode": "0x0208",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 143,
+        "section": "8.1.2",
+        "content_hash": "3e4779cf3ed34f306fc1bce80f8c774e73c295c468697dcda05452a0da0f6ebf",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0209",
+      "embedding_text": "Command: StopTimeoutOnPreamble\n中文: 前导码停止超时\nOpcode: 0x0209\n芯片: LR2021\n分类: Common Radio Commands\n功能: 决定Rx超时是在Syncword/Header检测时停止还是在Preamble检测时停止。\n输入参数: stop_on_preamble\n输出参数: 无\n关键词: Rx超时, 前导码检测, 同步字检测, 头部检测, 停止超时",
+      "content_hash": "eb26b5e3d1d3f7c0d3ae9f7facea7ecbf752ecbf5704d8633812841c37ba2b02",
+      "metadata": {
+        "command": "StopTimeoutOnPreamble",
+        "command_name_cn": "前导码停止超时",
+        "opcode": "0x0209",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 104,
+        "section": "6.3.10",
+        "content_hash": "eb26b5e3d1d3f7c0d3ae9f7facea7ecbf752ecbf5704d8633812841c37ba2b02",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_020A",
+      "embedding_text": "Command: ResetRxStats\n中文: 重置接收统计\nOpcode: 0x020A\n芯片: LR2021\n分类: Common Radio Commands\n功能: ResetRxStats命令重置接收数据包的内部统计信息。有关支持的调制方式，请参见Get<modulation>ModulationParams命令。\n输入参数: 无\n输出参数: Stat\n关键词: 重置, 接收统计, 内部统计, 数据包, 调制参数",
+      "content_hash": "a85f15f1a53ff24050e8e6e463e579c1b330622f04a1b09d6bb5ce8bc65dd51b",
+      "metadata": {
+        "command": "ResetRxStats",
+        "command_name_cn": "重置接收统计",
+        "opcode": "0x020A",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 108,
+        "section": "6.3.16",
+        "content_hash": "a85f15f1a53ff24050e8e6e463e579c1b330622f04a1b09d6bb5ce8bc65dd51b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_020B",
+      "embedding_text": "Command: GetRssiInst\n中文: 获取瞬时RSSI\nOpcode: 0x020B\n芯片: LR2021\n分类: Common Radio Commands\n功能: GetRssiInst命令在NSS拉高时返回瞬时RSSI（接收信号强度指示）值。在没有RF数据包的情况下，GetRssiInst命令返回的RSSI值对应于环境中存在的RF噪声水平。这允许开发者监控RF噪声并随时评估信号质量。RSSI以9位交付，使用以下公式计算：RSSI (dBm) = -Rssi / 2。如果开发者仅需要1dB分辨率，则读取字节3是可选的，RSSI值可以直接从响应的字节2获取。\n输入参数: 无\n输出参数: Stat, Rssi\n关键词: 瞬时RSSI, 接收信号强度指示, NSS拉高, RF噪声, 信号质量",
+      "content_hash": "fa252bcf0750b48404d3090de135907288dacd9d068f7826a86218d162828164",
+      "metadata": {
+        "command": "GetRssiInst",
+        "command_name_cn": "获取瞬时RSSI",
+        "opcode": "0x020B",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 131,
+        "section": "7.3.3",
+        "content_hash": "fa252bcf0750b48404d3090de135907288dacd9d068f7826a86218d162828164",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_020C",
+      "embedding_text": "Command: SetRx\n中文: 设置接收模式\nOpcode: 0x020C\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetRx命令将射频配置为Rx模式。如果设备在指定的rx_timeout持续时间内未接收到任何数据包，它将自动返回到由SetRxTxFallbackMode命令定义的回退模式。\n输入参数: rx_timeout\n输出参数: Stat, IrqStatus\n关键词: 接收模式, 超时, 回退模式, 单次接收, 连续接收, RTC, 射频配置",
+      "content_hash": "034a9a0d179e22948319e53052b1df5a186352f8b8b8e49b695596ed171f6570",
+      "metadata": {
+        "command": "SetRx",
+        "command_name_cn": "设置接收模式",
+        "opcode": "0x020C",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 101,
+        "section": "6.3.5",
+        "content_hash": "034a9a0d179e22948319e53052b1df5a186352f8b8b8e49b695596ed171f6570",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_020D",
+      "embedding_text": "Command: SetTx\n中文: 设置发送模式\nOpcode: 0x020D\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetTx命令激活射频的Tx模式，启动射频数据包传输，并使用指定的tx_timeout值启动RTC。在Tx模式下，设备设置完成后BUSY信号变低，指示其状态。\n输入参数: tx_timeout\n输出参数: 无\n关键词: 发送模式, 射频数据包传输, RTC超时, BUSY信号, TxDone中断, Timeout中断, 回退模式",
+      "content_hash": "33d2988891061af91ac6d899c2bd5b5376c355aee3c49aee0523b5cb73c293fa",
+      "metadata": {
+        "command": "SetTx",
+        "command_name_cn": "设置发送模式",
+        "opcode": "0x020D",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 102,
+        "section": "6.3.6",
+        "content_hash": "33d2988891061af91ac6d899c2bd5b5376c355aee3c49aee0523b5cb73c293fa",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_020E",
+      "embedding_text": "Command: SetTxTestMode\n中文: 设置发送测试模式\nOpcode: 0x020E\n芯片: LR2021\n分类: Common Radio Commands\n功能: 命令SetTxTestMode将设备设置为Tx测试模式。\n输入参数: mode\n输出参数: 无\n关键词: 发送测试模式, 连续波, 无限前导码, PRBS9, 伪随机比特序列, 测试命令",
+      "content_hash": "7b051641a6b36b79e2cc1e27f38449c6968370ffe489ebd185855cac48858f13",
+      "metadata": {
+        "command": "SetTxTestMode",
+        "command_name_cn": "设置发送测试模式",
+        "opcode": "0x020E",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 225,
+        "section": "21.2",
+        "content_hash": "7b051641a6b36b79e2cc1e27f38449c6968370ffe489ebd185855cac48858f13",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_020F",
+      "embedding_text": "Command: SelPa\n中文: 选择功率放大器\nOpcode: 0x020F\n芯片: LR2021\n分类: Common Radio Commands\n功能: SelPa命令选择要使用的PA。该命令允许在使用SetPaConfig命令已配置的PA之间进行切换（在调用SelPa之前必须先调用SetPaConfig）。一旦PA配置完成，使用SelPa比使用SetPaConfig更快。\n输入参数: pa_sel\n输出参数: 无\n关键词: 选择PA, 功率放大器, PA切换, 低频PA, 高频PA, SetPaConfig",
+      "content_hash": "b343d173061215f9fbacde7b9f1fc770ff32891bddfdbd14a6b01119e41d5af4",
+      "metadata": {
+        "command": "SelPa",
+        "command_name_cn": "选择功率放大器",
+        "opcode": "0x020F",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 138,
+        "section": "7.4.2",
+        "content_hash": "b343d173061215f9fbacde7b9f1fc770ff32891bddfdbd14a6b01119e41d5af4",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0210",
+      "embedding_text": "Command: SetRxDutyCycle\n中文: 设置接收占空比模式\nOpcode: 0x0210\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetRxDutyCycle 命令用于周期性地打开 Rx 窗口。在 Rx 窗口启动的间隔期间，设备进入 Sleep 模式（带保持），从而有效节省功耗。\n输入参数: rx_max_time, cycle_time, Mode\n输出参数: 无\n关键词: 接收占空比, 周期性接收, 睡眠模式, 低功耗, Rx窗口, 上下文保持",
+      "content_hash": "a5e3ed7e918581133498745afa38ca7699ed3a8b5ee3fcc94749f688833c2bb5",
+      "metadata": {
+        "command": "SetRxDutyCycle",
+        "command_name_cn": "设置接收占空比模式",
+        "opcode": "0x0210",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 103,
+        "section": "6.3.8",
+        "content_hash": "a5e3ed7e918581133498745afa38ca7699ed3a8b5ee3fcc94749f688833c2bb5",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0211",
+      "embedding_text": "Command: SetAutoRxTx\n中文: 设置自动收发\nOpcode: 0x0211\n芯片: LR2021\n分类: Common Radio Commands\n功能: 该命令允许在 RxDone 后自动切换到 Tx，或在 TxDone 后自动切换到 Rx（取决于 Mode 值），具有可编程的 Delay 和特定的 Tx/Rx Timeout。此模式只能触发一次，必须重新启用：一旦触发即自动禁用。配置的 fallback 模式既用作 Rx/Tx 与 autoRxTx 之间的模式，也用作 autoRxTx 之后的模式。如果启动了 RxDutyCycleMode，此模式的行为与普通 Rx 相同。但如果设置了 clear 位，此模式在第一次 Rx 时自动禁用：如果没有收到数据包，对于 autoRxTx，将其视为 RxTimeout。\n输入参数: clear, Mode, Timeout, Delay\n输出参数: 无\n关键词: 自动收发, 自动切换, Tx, Rx, 可编程延迟, 超时, 触发一次, fallback模式",
+      "content_hash": "0822dad44c25a1f5c037e8d680a010e78201842596bdf83913fdd4a26ea8658b",
+      "metadata": {
+        "command": "SetAutoRxTx",
+        "command_name_cn": "设置自动收发",
+        "opcode": "0x0211",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 104,
+        "section": "6.3.9",
+        "content_hash": "0822dad44c25a1f5c037e8d680a010e78201842596bdf83913fdd4a26ea8658b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0212",
+      "embedding_text": "Command: GetRxPktLength\n中文: 获取接收包长度\nOpcode: 0x0212\n芯片: LR2021\n分类: Common Radio Commands\n功能: 该命令获取最近一次接收负载的负载长度。\n输入参数: 无\n输出参数: pkt_len\n关键词: 接收包长度, 负载长度, 最近接收, PktLen, 通用无线电命令",
+      "content_hash": "f9e3f9a1c8c0e777fc0e043dd261077551f1497ef96d699134f9f5eb23355cbb",
+      "metadata": {
+        "command": "GetRxPktLength",
+        "command_name_cn": "获取接收包长度",
+        "opcode": "0x0212",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 135,
+        "section": "7.3.10",
+        "content_hash": "f9e3f9a1c8c0e777fc0e043dd261077551f1497ef96d699134f9f5eb23355cbb",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0215",
+      "embedding_text": "Command: SetDefaultRxTxTimeout\n中文: 设置默认收发超时\nOpcode: 0x0215\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetDefaultRxTxTimeout命令配置用于DIO（数字输入/输出）Rx/Tx触发的默认Rx和Tx超时。当SetRx和SetTx命令中未显式提供超时参数时，它也作为后备使用。\n输入参数: rx_timeout, tx_timeout\n输出参数: Stat, IrqStatus\n关键词: 默认超时, 接收超时, 发送超时, DIO触发, RTC, SetRx, SetTx",
+      "content_hash": "0d0c7bd0b752f56c8ed2d1eef96b8b1430d7f366ab01a0d38ea80bd356d3dead",
+      "metadata": {
+        "command": "SetDefaultRxTxTimeout",
+        "command_name_cn": "设置默认收发超时",
+        "opcode": "0x0215",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 108,
+        "section": "6.3.17",
+        "content_hash": "0d0c7bd0b752f56c8ed2d1eef96b8b1430d7f366ab01a0d38ea80bd356d3dead",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0216",
+      "embedding_text": "Command: SetTimestampSource\n中文: 设置时间戳源\nOpcode: 0x0216\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetTimestampSource命令设置用于对各种无线电事件进行时间戳标记的源事件，此功能对于需要一定程度同步的协议（如LoRaWAN）非常有用。该命令可以并行配置三个源进行时间戳标记。每个源由一个索引（0到2）标识，并可分配为以下值之一：0x0: NONE, 0x1: LAST_BIT_SENT, 0x2: LAST_BIT_RECEIVED, 0x3: FSK_SYNC_DETECTED, 0x4: HEADER_DETECTED。\n输入参数: Index, Source\n输出参数: 无\n关键词: 时间戳, 源事件, 无线电事件, 同步, LoRaWAN, 索引, 配置",
+      "content_hash": "cd5c314c53e02d336a9303479d1a69f74c63f478d693bb00057925a85495b491",
+      "metadata": {
+        "command": "SetTimestampSource",
+        "command_name_cn": "设置时间戳源",
+        "opcode": "0x0216",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 133,
+        "section": "7.3.6",
+        "content_hash": "cd5c314c53e02d336a9303479d1a69f74c63f478d693bb00057925a85495b491",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0217",
+      "embedding_text": "Command: GetTimestampValue\n中文: 获取时间戳值\nOpcode: 0x0217\n芯片: LR2021\n分类: Common Radio Commands\n功能: GetTimestampValue命令提供由Index参数指定的源事件与请求的SPI NSS下降沿之间的HF时钟周期（32MHz）延迟。\n输入参数: Index\n输出参数: Timestamp\n关键词: 时间戳, HF时钟, 32MHz, SPI NSS, 延迟, 事件, 获取",
+      "content_hash": "cad462999d9887e8fd4aeb7a78272af505ec7fd8f398e159fc7a1768f9b8306e",
+      "metadata": {
+        "command": "GetTimestampValue",
+        "command_name_cn": "获取时间戳值",
+        "opcode": "0x0217",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 133,
+        "section": "7.3.7",
+        "content_hash": "cad462999d9887e8fd4aeb7a78272af505ec7fd8f398e159fc7a1768f9b8306e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0218",
+      "embedding_text": "Command: SetCca\n中文: 设置空闲信道评估\nOpcode: 0x0218\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetCca命令将无线电设置为Rx模式，以在指定持续时间内进行空闲信道评估（CCA）测量。\n输入参数: Duration, GainStep\n输出参数: 无\n关键词: 空闲信道评估, CCA, 接收模式, 持续时间, 增益设置, HF时钟",
+      "content_hash": "ba71db4d2b88fba868c4f9eec86273faba98be86ea45d5ad0a63aab9739c1325",
+      "metadata": {
+        "command": "SetCca",
+        "command_name_cn": "设置空闲信道评估",
+        "opcode": "0x0218",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 108,
+        "section": "6.3.15",
+        "content_hash": "ba71db4d2b88fba868c4f9eec86273faba98be86ea45d5ad0a63aab9739c1325",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0219",
+      "embedding_text": "Command: GetCcaResult\n中文: 获取空闲信道评估结果\nOpcode: 0x0219\n芯片: LR2021\n分类: Common Radio Commands\n功能: GetCcaResult命令返回上一次空闲信道评估（CCA）的结果。\n输入参数: 无\n输出参数: RssiMin, RssiMax, Rssiavg\n关键词: 空闲信道评估, CCA, RSSI, 最小RSSI, 最大RSSI, 平均RSSI, 信道评估结果",
+      "content_hash": "df0f430159338e371a48c700521bcbc4c3b7201c847cecc26c0484e040915f65",
+      "metadata": {
+        "command": "GetCcaResult",
+        "command_name_cn": "获取空闲信道评估结果",
+        "opcode": "0x0219",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 134,
+        "section": "7.3.8",
+        "content_hash": "df0f430159338e371a48c700521bcbc4c3b7201c847cecc26c0484e040915f65",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_021A",
+      "embedding_text": "Command: SetAgcGainManual\n中文: 设置手动AGC增益\nOpcode: 0x021A\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetAgcGainManual命令设置HF或LF路径下Rx链路的手动增益步进。GainStep设置Rx增益值，范围为0到13。值为0时启用AGC。\n输入参数: GainStep\n输出参数: Stat, IrqStatus\n关键词: 手动增益, AGC, Rx链路, HF路径, LF路径, 增益步进",
+      "content_hash": "4cb627a0059aa00ee9dab8964a81aac42c3edaa73b679819909d5f4d3facef58",
+      "metadata": {
+        "command": "SetAgcGainManual",
+        "command_name_cn": "设置手动AGC增益",
+        "opcode": "0x021A",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 134,
+        "section": "7.3.9",
+        "content_hash": "4cb627a0059aa00ee9dab8964a81aac42c3edaa73b679819909d5f4d3facef58",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_021B",
+      "embedding_text": "Command: SetCadParams\n中文: 设置CAD参数\nOpcode: 0x021B\n芯片: LR2021\n分类: Common Radio Commands\n功能: SetCadParams命令定义用于检测所有无线电活动（LoRa数据包除外）的信道活动检测的CAD参数。注意：LoRa特定的CAD在第155页的9.9.8节\"GetLoraRxStats\"中定义。此CAD基于测量的RSSI。\n输入参数: cad_timeout, threshold, exit_mode, trx_timeout\n输出参数: 无\n关键词: 信道活动检测, CAD参数, RSSI, 非LoRa模式, cad_timeout, threshold, exit_mode, trx_timeout",
+      "content_hash": "dd035a904abd5c3761354f905d0c4b7853e89e414ccfb68c611e14041044bca0",
+      "metadata": {
+        "command": "SetCadParams",
+        "command_name_cn": "设置CAD参数",
+        "opcode": "0x021B",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 107,
+        "section": "6.3.14",
+        "content_hash": "dd035a904abd5c3761354f905d0c4b7853e89e414ccfb68c611e14041044bca0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_021C",
+      "embedding_text": "Command: SetCad\n中文: 设置CAD\nOpcode: 0x021C\n芯片: LR2021\n分类: Common Radio Commands\n功能: 在非LoRa模式下启动CAD。参数必须已预先使用SetCadParams命令设置。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0)\n关键词: CAD, 信道活动检测, 非LoRa模式, 启动, RSSI",
+      "content_hash": "bad3a00a8275bd4fc1ed0529d8a0c1fe322238eff13b2b3739219ff553d837d0",
+      "metadata": {
+        "command": "SetCad",
+        "command_name_cn": "设置CAD",
+        "opcode": "0x021C",
+        "chip_name": "LR2021",
+        "category": "Common Radio Commands",
+        "page": 107,
+        "section": "6.3.13",
+        "content_hash": "bad3a00a8275bd4fc1ed0529d8a0c1fe322238eff13b2b3739219ff553d837d0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_021E",
+      "embedding_text": "Command: SetLoraSideDetCad\n中文: 设置LoRa侧检测器CAD\nOpcode: 0x021E\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: 当接收机预期检测不同扩频因子的帧时，SetLoraSideDetCad命令配置LoRa信道活动检测（CAD）模式。\n输入参数: pnr_delta1, det_peak1, pnr_delta2, det_peak2, pnr_delta3, det_peak3\n输出参数: 无\n关键词: LoRa, 侧检测器, 信道活动检测, CAD, 扩频因子, pnr_delta, det_peak",
+      "content_hash": "5d54e62a9094bc33558d2661fd4f23585d7d1e787370ee002421c3177f88302b",
+      "metadata": {
+        "command": "SetLoraSideDetCad",
+        "command_name_cn": "设置LoRa侧检测器CAD",
+        "opcode": "0x021E",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 158,
+        "section": "9.9.13",
+        "content_hash": "5d54e62a9094bc33558d2661fd4f23585d7d1e787370ee002421c3177f88302b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0220",
+      "embedding_text": "Command: SetLoraModulationParams\n中文: 设置LoRa调制参数\nOpcode: 0x0220\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraModulationParams命令配置LoRa调制参数。如果packet type不是LoRa，下一条命令的状态返回CMD_FAIL，指示命令执行与当前packet type不兼容。\n输入参数: sf, bw, cr, ldro\n输出参数: 无\n关键词: LoRa, 调制参数, 扩频因子, 带宽, 编码率, 低数据率优化, CMD_FAIL",
+      "content_hash": "242e9db46d5a2d3ca9107735857a817e8e9eb5b4fafec3c1527db8f4585d18c3",
+      "metadata": {
+        "command": "SetLoraModulationParams",
+        "command_name_cn": "设置LoRa调制参数",
+        "opcode": "0x0220",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 150,
+        "section": "9.9.1",
+        "content_hash": "242e9db46d5a2d3ca9107735857a817e8e9eb5b4fafec3c1527db8f4585d18c3",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0221",
+      "embedding_text": "Command: SetLoraPacketParams\n中文: 设置LoRa数据包参数\nOpcode: 0x0221\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraPacketParams命令配置LoRa数据包参数。如果数据包类型不是LoRa，下一条命令的状态返回CMD_FAIL，指示命令执行与当前数据包类型不兼容。\n输入参数: pbl_len_tx, payload_len, header_type, Crc, invert_iq\n输出参数: 无\n关键词: LoRa, 数据包参数, 前导码长度, 负载长度, 头部类型, CRC, IQ反转",
+      "content_hash": "58919cea79faf9f0b1bc81cac5d8ab141bb622174f513c0d24858bcde863b7e0",
+      "metadata": {
+        "command": "SetLoraPacketParams",
+        "command_name_cn": "设置LoRa数据包参数",
+        "opcode": "0x0221",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 152,
+        "section": "9.9.3",
+        "content_hash": "58919cea79faf9f0b1bc81cac5d8ab141bb622174f513c0d24858bcde863b7e0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0222",
+      "embedding_text": "Command: SetLoRaSynchTimeout\n中文: 设置LoRa同步超时\nOpcode: 0x0222\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: 配置LoRa调制解调器搜索并检测N个符号。通过设置nb_symbols的值，开发者定义调制解调器执行搜索过程以与传入LoRa信号同步的持续时间。\n输入参数: nb_symbols, Format\n输出参数: Stat, IrqStatus\n关键词: LoRa, 同步超时, 符号搜索, nb_symbols, mantissa, exponent, 调制解调器",
+      "content_hash": "844de6ccfcc15bf64a2327e23d6b5ae26ad59cac0340efa57b92d63a338e229e",
+      "metadata": {
+        "command": "SetLoRaSynchTimeout",
+        "command_name_cn": "设置LoRa同步超时",
+        "opcode": "0x0222",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 153,
+        "section": "9.9.4",
+        "content_hash": "844de6ccfcc15bf64a2327e23d6b5ae26ad59cac0340efa57b92d63a338e229e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0223",
+      "embedding_text": "Command: SetLoraSyncword\n中文: 设置LoRa同步字\nOpcode: 0x0223\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraSyncword命令配置LoRa同步字。\n输入参数: Syncword\n输出参数: 无\n关键词: LoRa, 同步字, 配置, 公共网络, 私有网络, 同步模式",
+      "content_hash": "85243c08b052b334f58d2e5d658c6273803cc9d02eed84b7bbb6c9c2daf4bd8b",
+      "metadata": {
+        "command": "SetLoraSyncword",
+        "command_name_cn": "设置LoRa同步字",
+        "opcode": "0x0223",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 153,
+        "section": "9.9.5",
+        "content_hash": "85243c08b052b334f58d2e5d658c6273803cc9d02eed84b7bbb6c9c2daf4bd8b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0224",
+      "embedding_text": "Command: SetLoraSideDetConfig\n中文: 设置LoRa侧边检测器配置\nOpcode: 0x0224\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraSideDetConfig命令配置LoRa Rx多SF检测。多SF（或侧边检测）可以并行监听多个SF，并自动切换到Rx模式以解调正确的SF。注意：使用SetLoraModulationParams命令配置的SF称为主SF，附加的SF称为侧边SF。这些侧边SF使用SetLoraSideDetConfig命令配置。LoRa调制解调器支持多SF检测但不支持多SF解调。所有检测器与主检测器使用相同的带宽（BW），但具有不同的扩频因子（sf）、ldro或invert_iq设置。当检测到任何目标SF的LoRa信号时，该检测器占用解调器完成剩余的接收过程。除了主检测器（通过SetLoraModulationParams配置）外，最多可配置三个侧边检测器。每个侧边检测器使用config_x参数启用。要禁用所有侧边检测器，应发送不带任何参数的此命令。\n输入参数: Sf1, ldro1, invert_iq1, Sf2, ldro2, invert_iq2, Sf3, ldro3, invert_iq3\n输出参数: 无\n关键词: LoRa, 侧边检测器, 多SF检测, 扩频因子, 配置, 解调, 接收模式",
+      "content_hash": "3463846c23d3bd448b3eb7dbcb704ef8833e262f937c518585e081eae3543702",
+      "metadata": {
+        "command": "SetLoraSideDetConfig",
+        "command_name_cn": "设置LoRa侧边检测器配置",
+        "opcode": "0x0224",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 154,
+        "section": "9.9.6",
+        "content_hash": "3463846c23d3bd448b3eb7dbcb704ef8833e262f937c518585e081eae3543702",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0225",
+      "embedding_text": "Command: SetLoraSideDetSyncword\n中文: 设置LoRa侧检测同步字\nOpcode: 0x0225\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraSideDetSyncword命令配置LoRa Rx多SF（侧检测器）同步字。此命令设置LoRa接收中侧检测器的同步字。\n输入参数: Syncword1, Syncword2, Syncword3\n输出参数: 无\n关键词: LoRa, 侧检测器, 同步字, 多SF, 接收, 配置",
+      "content_hash": "eee43022443147912042523b39d76bba3611d37eac3842e375a846c04accccf1",
+      "metadata": {
+        "command": "SetLoraSideDetSyncword",
+        "command_name_cn": "设置LoRa侧检测同步字",
+        "opcode": "0x0225",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 154,
+        "section": "9.9.7",
+        "content_hash": "eee43022443147912042523b39d76bba3611d37eac3842e375a846c04accccf1",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0227",
+      "embedding_text": "Command: SetLoraCadParams\n中文: 设置LoRa CAD参数\nOpcode: 0x0227\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraCadParams命令配置LoRa调制解调器的信道活动检测（CAD）功能。CAD允许设备在发起传输或接收之前检测信道上是否存在LoRa信号。\n输入参数: nb_symbols, pbl_any, pnr_delta, exit_mode, timeout, det_peak\n输出参数: 无\n关键词: LoRa, 信道活动检测, CAD, 参数配置, 退出模式, 超时, 检测峰值",
+      "content_hash": "889e19c9d67c4c7ef309ec814bf90f7ebf475bdef0ec631eedcd3140dafa0a29",
+      "metadata": {
+        "command": "SetLoraCadParams",
+        "command_name_cn": "设置LoRa CAD参数",
+        "opcode": "0x0227",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 105,
+        "section": "6.3.11",
+        "content_hash": "889e19c9d67c4c7ef309ec814bf90f7ebf475bdef0ec631eedcd3140dafa0a29",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0228",
+      "embedding_text": "Command: SetLoraCAD\n中文: 设置LoRa CAD模式\nOpcode: 0x0228\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraCAD命令使芯片进入信道活动检测（CAD）模式，在该模式下，芯片会主动搜索指定信道中的LoRa活动。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0)\n关键词: 信道活动检测, CAD模式, LoRa活动搜索, CadDone中断, CadDetected中断, 多扩频因子检测",
+      "content_hash": "8eb21a13e4050994743efbc353a4a46bec7019700caace66a4340b4a7e4cd3c9",
+      "metadata": {
+        "command": "SetLoraCAD",
+        "command_name_cn": "设置LoRa CAD模式",
+        "opcode": "0x0228",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 106,
+        "section": "6.3.12",
+        "content_hash": "8eb21a13e4050994743efbc353a4a46bec7019700caace66a4340b4a7e4cd3c9",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0229",
+      "embedding_text": "Command: GetLoraRxStats\n中文: 获取LoRa接收统计\nOpcode: 0x0229\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: GetLoraRxStats命令提供对LoRa模式下接收数据包内部统计信息的访问。\n输入参数: pkt_rx, pkt_crc_error, header_crc_error, false_synch\n输出参数: pkt_rx, pkt_crc_error, header_crc_error, false_synch\n关键词: LoRa, 接收统计, CRC错误, 头部错误, 错误同步, 数据包统计",
+      "content_hash": "71e74b99d03ea118ba8a8a8a6b57e1669f62b390dced3d52dd13c2713d672ef0",
+      "metadata": {
+        "command": "GetLoraRxStats",
+        "command_name_cn": "获取LoRa接收统计",
+        "opcode": "0x0229",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 155,
+        "section": "9.9.8",
+        "content_hash": "71e74b99d03ea118ba8a8a8a6b57e1669f62b390dced3d52dd13c2713d672ef0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_022A",
+      "embedding_text": "Command: GetLoraPacketStatus\n中文: 获取LoRa包状态\nOpcode: 0x022A\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: GetLoraPacketStatus命令获取LoRa模式下最后接收到的数据包的状态。该状态在接收结束时（RxDone或CadDone中断）更新。\n输入参数: 无\n输出参数: Stat, crc, pkt_length, snr_pkt, rssi_pkt, rssi_signal_pkt, detector, coding_rate, rfu\n关键词: LoRa, 包状态, 接收状态, 信噪比, 信号强度, RSSI, CRC, 编码率",
+      "content_hash": "274c7e7d05797a592c0245152827c7e57ad359b1f4653f2faa04051f8a3fa26c",
+      "metadata": {
+        "command": "GetLoraPacketStatus",
+        "command_name_cn": "获取LoRa包状态",
+        "opcode": "0x022A",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 156,
+        "section": "9.9.9",
+        "content_hash": "274c7e7d05797a592c0245152827c7e57ad359b1f4653f2faa04051f8a3fa26c",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_022B",
+      "embedding_text": "Command: SetLoraAddress\n中文: 设置LoRa地址\nOpcode: 0x022B\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraAddress命令定义LoRa接收地址过滤。\n输入参数: addr_comp_len, addr_comp_pos, addr\n输出参数: 无\n关键词: LoRa, 地址过滤, 接收地址, 网络ID, 节能",
+      "content_hash": "07e541eaa3d01d6fcaaf350054f20d18a9beea8af34a96fc53ccc386c64fab29",
+      "metadata": {
+        "command": "SetLoraAddress",
+        "command_name_cn": "设置LoRa地址",
+        "opcode": "0x022B",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 157,
+        "section": "9.9.10",
+        "content_hash": "07e541eaa3d01d6fcaaf350054f20d18a9beea8af34a96fc53ccc386c64fab29",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_022C",
+      "embedding_text": "Command: SetLoraHopping\n中文: 设置LoRa跳频\nOpcode: 0x022C\n芯片: LR2021\n分类: LoRa Packet Radio Commands\n功能: SetLoraHopping命令配置LoRa包内跳频功能。\n输入参数: hop_ctrl, hop_period, freq_hopx\n输出参数: 无\n关键词: LoRa, 跳频, 包内跳频, 频率切换, 跳频周期, 跳频频率",
+      "content_hash": "97928c107f046f5a0e23d359a60c75207f3ed91fbf498b50a417e87d91b3d501",
+      "metadata": {
+        "command": "SetLoraHopping",
+        "command_name_cn": "设置LoRa跳频",
+        "opcode": "0x022C",
+        "chip_name": "LR2021",
+        "category": "LoRa Packet Radio Commands",
+        "page": 157,
+        "section": "9.9.11",
+        "content_hash": "97928c107f046f5a0e23d359a60c75207f3ed91fbf498b50a417e87d91b3d501",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0240",
+      "embedding_text": "Command: SetFskModulationParams\n中文: 设置FSK调制参数\nOpcode: 0x0240\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: SetFskModulationParams命令为频移键控（FSK）数据包配置调制参数。固件负责配置相应的调制解调器寄存器。如果当前数据包类型未设置为FSK，该命令会在下一条命令的状态中返回CMD_FAIL。因此，在调用SetFskModulationParams之前，必须使用SetPacketType命令将数据包类型正确设置为FSK。\n输入参数: BitRate, pulse_shape, rx_bw, fdev_hz\n输出参数: 无\n关键词: FSK, 调制参数, 比特率, 脉冲成形, 接收带宽, 频偏, CMD_FAIL",
+      "content_hash": "abae2ce3e8ec7a32e2448e19bf11409269a51c747ffc6209f92ea0f82ef5c357",
+      "metadata": {
+        "command": "SetFskModulationParams",
+        "command_name_cn": "设置FSK调制参数",
+        "opcode": "0x0240",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 167,
+        "section": "11.3.1",
+        "content_hash": "abae2ce3e8ec7a32e2448e19bf11409269a51c747ffc6209f92ea0f82ef5c357",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0241",
+      "embedding_text": "Command: SetFskPacketParams\n中文: 设置FSK数据包参数\nOpcode: 0x0241\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: 在LR2021/LR2022/LR2012中，SetFskPacketParams命令专门用于设置传统频移键控（FSK）数据包的数据包参数。如果数据包类型未设置为FSK，则此命令失败。\n输入参数: pbl_len_tx, pbl_detect, long_preamble_mode, pld_lenUnit, addr_comp, pkt_format, pld_len, Crc, dc_free\n输出参数: 无\n关键词: FSK, 数据包参数, 前导码, 负载长度, CRC, 地址过滤, 频移键控",
+      "content_hash": "b2036ccee87603194dc4a944a38199cff1364d191672800076c94f61a4011d27",
+      "metadata": {
+        "command": "SetFskPacketParams",
+        "command_name_cn": "设置FSK数据包参数",
+        "opcode": "0x0241",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 169,
+        "section": "11.3.2",
+        "content_hash": "b2036ccee87603194dc4a944a38199cff1364d191672800076c94f61a4011d27",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0242",
+      "embedding_text": "Command: SetFskWhiteningParams\n中文: 设置FSK白化参数\nOpcode: 0x0242\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: SetFskWhiteningParams命令配置FSK数据包中使用的白化机制。该白化方案兼容sx127x、sx126x/lr11xx和sx128x收发器。白化通过将数据能量扩展到更宽的频率范围来帮助提高通信性能，减少同步问题。\n输入参数: whiten_type, Init\n输出参数: 无\n关键词: FSK, 白化, whitening, 种子, SX126x, SX128x, 数据能量扩展",
+      "content_hash": "0f965608fdf7a0a2ec714be7dc657f2ba7add1440fe610cb5357735f2c92dd6b",
+      "metadata": {
+        "command": "SetFskWhiteningParams",
+        "command_name_cn": "设置FSK白化参数",
+        "opcode": "0x0242",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 172,
+        "section": "11.3.3",
+        "content_hash": "0f965608fdf7a0a2ec714be7dc657f2ba7add1440fe610cb5357735f2c92dd6b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0243",
+      "embedding_text": "Command: SetFskCrcParams\n中文: 设置FSK CRC参数\nOpcode: 0x0243\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: SetFskCrcParams命令配置FSK数据包的CRC（循环冗余校验）参数。\n输入参数: polynom, Init\n输出参数: 无\n关键词: FSK, CRC, 循环冗余校验, 多项式, 初始值, LFSR, 数据包",
+      "content_hash": "ac80859189f4e60fb82b4e1d89fd01d4ecb40cebcf3b4bcb74144222be8fb675",
+      "metadata": {
+        "command": "SetFskCrcParams",
+        "command_name_cn": "设置FSK CRC参数",
+        "opcode": "0x0243",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 172,
+        "section": "11.3.4",
+        "content_hash": "ac80859189f4e60fb82b4e1d89fd01d4ecb40cebcf3b4bcb74144222be8fb675",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0244",
+      "embedding_text": "Command: SetFskSyncword\n中文: 设置FSK同步字\nOpcode: 0x0244\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: SetFskSyncword命令配置FSK数据包的同步字。\n输入参数: Syncword, bit_order, nb_bits\n输出参数: 无\n关键词: FSK, 同步字, 配置, 比特顺序, 长度",
+      "content_hash": "a9132ba91101c7db6123069102c1d60edad391e18106de079cd6cfbe60b91e5c",
+      "metadata": {
+        "command": "SetFskSyncword",
+        "command_name_cn": "设置FSK同步字",
+        "opcode": "0x0244",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 173,
+        "section": "11.3.5",
+        "content_hash": "a9132ba91101c7db6123069102c1d60edad391e18106de079cd6cfbe60b91e5c",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0245",
+      "embedding_text": "Command: SetFskAddress\n中文: 设置FSK地址\nOpcode: 0x0245\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: SetFskAddress命令配置用于过滤FSK数据包的地址。\n输入参数: addr_node, addr_bcast\n输出参数: 无\n关键词: FSK, 地址过滤, 节点地址, 广播地址, 数据包",
+      "content_hash": "ad34cb7a8d7ba140c9d2289e0c6a1f85999f66993faac60f5f07908bcf4b11fd",
+      "metadata": {
+        "command": "SetFskAddress",
+        "command_name_cn": "设置FSK地址",
+        "opcode": "0x0245",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 173,
+        "section": "11.3.6",
+        "content_hash": "ad34cb7a8d7ba140c9d2289e0c6a1f85999f66993faac60f5f07908bcf4b11fd",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0246",
+      "embedding_text": "Command: GetFskRxStats\n中文: 获取FSK接收统计\nOpcode: 0x0246\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: GetFskRxStats命令访问接收数据包的内部统计信息。\n输入参数: 无\n输出参数: Stat, pkt_rx, pkt_crc_error, LenError, pbl_det, sync_ok, sync_fail, timeout\n关键词: FSK, 接收统计, 数据包, CRC错误, 同步字, 超时",
+      "content_hash": "45c7c4862deb5e91cbf19cdf944d308273b89b30118f85707f5cef9321d2383e",
+      "metadata": {
+        "command": "GetFskRxStats",
+        "command_name_cn": "获取FSK接收统计",
+        "opcode": "0x0246",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 174,
+        "section": "11.3.7",
+        "content_hash": "45c7c4862deb5e91cbf19cdf944d308273b89b30118f85707f5cef9321d2383e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0247",
+      "embedding_text": "Command: GetFskPacketStatus\n中文: 获取FSK数据包状态\nOpcode: 0x0247\n芯片: LR2021\n分类: FSK Packet Radio Commands\n功能: GetFskPacketStatus命令获取最近接收到的数据包的状态。\n输入参数: 无\n输出参数: Stat, rfu, pkt_len, rssi_avg, rssi_sync, AddrMatchBcast, AddrMatchNode, Lqi\n关键词: FSK, 数据包状态, 接收状态, RSSI, LQI, 地址匹配",
+      "content_hash": "d4d1d543ec5da3863eee5fbf07299e7842635e1a010dca4b3bdd52b48a58e7ba",
+      "metadata": {
+        "command": "GetFskPacketStatus",
+        "command_name_cn": "获取FSK数据包状态",
+        "opcode": "0x0247",
+        "chip_name": "LR2021",
+        "category": "FSK Packet Radio Commands",
+        "page": 175,
+        "section": "11.3.8",
+        "content_hash": "d4d1d543ec5da3863eee5fbf07299e7842635e1a010dca4b3bdd52b48a58e7ba",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0248",
+      "embedding_text": "Command: SetFlrcModulationParams\n中文: 设置FLRC调制参数\nOpcode: 0x0248\n芯片: LR2021\n分类: FLRC Packet Radio Commands\n功能: SetFlrcModulationParams命令配置FLRC数据包的调制参数。如果数据包类型不是FLRC，该命令在下一条命令的状态中返回CMD_FAIL。\n输入参数: bitrate_bw, cr, pulse_shape\n输出参数: Stat, IrqStatus\n关键词: FLRC, 调制参数, 比特率, 带宽, 编码率, 脉冲成形, FLRC数据包",
+      "content_hash": "eeba5e9969e07fbaaa611e803ef051ef2a4597b41103f1658e4dd9452b8ff478",
+      "metadata": {
+        "command": "SetFlrcModulationParams",
+        "command_name_cn": "设置FLRC调制参数",
+        "opcode": "0x0248",
+        "chip_name": "LR2021",
+        "category": "FLRC Packet Radio Commands",
+        "page": 209,
+        "section": "18.4.1",
+        "content_hash": "eeba5e9969e07fbaaa611e803ef051ef2a4597b41103f1658e4dd9452b8ff478",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0249",
+      "embedding_text": "Command: SetFlrcPacketParams\n中文: 设置FLRC数据包参数\nOpcode: 0x0249\n芯片: LR2021\n分类: FLRC Packet Radio Commands\n功能: SetFlrcPacketParams命令用于设置FLRC数据包的参数。如果数据包类型不是FLRC，该命令将在下一条命令的状态中返回CMD_FAIL。\n输入参数: agc_pbl_len, sync_len, sync_tx, sync_match, pkt_format, Crc, pld_len\n输出参数: 无\n关键词: FLRC, 数据包参数, 前导码, 同步字, CRC, 负载长度",
+      "content_hash": "269602641c41373e1136b68efa3c1ee0f49c439e2f3627e52f5d74a2cfa46125",
+      "metadata": {
+        "command": "SetFlrcPacketParams",
+        "command_name_cn": "设置FLRC数据包参数",
+        "opcode": "0x0249",
+        "chip_name": "LR2021",
+        "category": "FLRC Packet Radio Commands",
+        "page": 210,
+        "section": "18.4.2",
+        "content_hash": "269602641c41373e1136b68efa3c1ee0f49c439e2f3627e52f5d74a2cfa46125",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_024A",
+      "embedding_text": "Command: GetFlrcRxStats\n中文: 获取FLRC接收统计\nOpcode: 0x024A\n芯片: LR2021\n分类: FLRC Packet Radio Commands\n功能: GetFlrcRxStats命令检索FLRC调制解调器中接收数据包的内部统计信息。\n输入参数: 无\n输出参数: Stat, pkt_rx, CrcError, LenError\n关键词: FLRC, 接收统计, 数据包, CRC错误, 长度错误, 统计复位",
+      "content_hash": "6cfffa89671a62e353b49799d9ca096c5f16bdc0799f83f0a9066749563286f3",
+      "metadata": {
+        "command": "GetFlrcRxStats",
+        "command_name_cn": "获取FLRC接收统计",
+        "opcode": "0x024A",
+        "chip_name": "LR2021",
+        "category": "FLRC Packet Radio Commands",
+        "page": 211,
+        "section": "18.4.3",
+        "content_hash": "6cfffa89671a62e353b49799d9ca096c5f16bdc0799f83f0a9066749563286f3",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_024B",
+      "embedding_text": "Command: GetFlrcPacketStatus\n中文: 获取FLRC数据包状态\nOpcode: 0x024B\n芯片: LR2021\n分类: FLRC Packet Radio Commands\n功能: GetFlrcPacketStatus命令获取FLRC调制解调器中最后接收到的数据包的状态。\n输入参数: 无\n输出参数: Stat, pkt_len, rssi_avg, rssi_sync, sw_num\n关键词: FLRC, 数据包状态, 接收信号强度, RSSI, 同步字, 数据包长度",
+      "content_hash": "dfe0108758a0b8a1057090f842d7e8794120bf5c5b62710046ca791885d361dd",
+      "metadata": {
+        "command": "GetFlrcPacketStatus",
+        "command_name_cn": "获取FLRC数据包状态",
+        "opcode": "0x024B",
+        "chip_name": "LR2021",
+        "category": "FLRC Packet Radio Commands",
+        "page": 212,
+        "section": "18.4.4",
+        "content_hash": "dfe0108758a0b8a1057090f842d7e8794120bf5c5b62710046ca791885d361dd",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_024C",
+      "embedding_text": "Command: SetFlrcSyncword\n中文: 设置FLRC同步字\nOpcode: 0x024C\n芯片: LR2021\n分类: FLRC Packet Radio Commands\n功能: SetFlrcSyncword配置FLRC数据包的同步字。\n输入参数: sw_num, Syncword\n输出参数: 无\n关键词: FLRC, 同步字, 配置, 相关器, 数据包",
+      "content_hash": "be3ef1b6849079d1440ea85b33cd0a566c8e0f87ffde7be3dff0bc5f3cc61097",
+      "metadata": {
+        "command": "SetFlrcSyncword",
+        "command_name_cn": "设置FLRC同步字",
+        "opcode": "0x024C",
+        "chip_name": "LR2021",
+        "category": "FLRC Packet Radio Commands",
+        "page": 212,
+        "section": "18.4.5",
+        "content_hash": "be3ef1b6849079d1440ea85b33cd0a566c8e0f87ffde7be3dff0bc5f3cc61097",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0250",
+      "embedding_text": "Command: SetBpskModulationParams\n中文: 设置BPSK调制参数\nOpcode: 0x0250\n芯片: LR2021\n分类: BPSK Packet Radio Commands\n功能: SetBPSKModulationParams命令配置BPSK数据包的调制参数。它确保为BPSK调制应用正确的调制设置。如果数据包类型不是BPSK，该命令在下一条命令的状态中返回CMD_FAIL，指示无法按预期为BPSK数据包设置调制参数。\n输入参数: BitRate, pulse_shape, diff_mode, diff_mode_init\n输出参数: 无\n关键词: BPSK, 调制参数, 比特率, 脉冲成形, 差分模式",
+      "content_hash": "a8da476527a6e52f97c12ca856d3e6daedf54963678389ac319b73cb831cc5d1",
+      "metadata": {
+        "command": "SetBpskModulationParams",
+        "command_name_cn": "设置BPSK调制参数",
+        "opcode": "0x0250",
+        "chip_name": "LR2021",
+        "category": "BPSK Packet Radio Commands",
+        "page": 190,
+        "section": "15.2.1",
+        "content_hash": "a8da476527a6e52f97c12ca856d3e6daedf54963678389ac319b73cb831cc5d1",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0251",
+      "embedding_text": "Command: SetBpskPacketParams\n中文: 设置BPSK数据包参数\nOpcode: 0x0251\n芯片: LR2021\n分类: BPSK Packet Radio Commands\n功能: SetBPSKPacketParams命令配置BPSK数据包的参数。它确保应用与BPSK数据包结构相关的正确设置。如果数据包类型不是BPSK，该命令在下一条命令的状态中返回CMD_FAIL，指示无法按BPSK数据包的预期设置数据包参数。\n输入参数: pld_len, Mode, bpsk_s_msg, bpsk_s_rank\n输出参数: Stat, Irq status, IrqStatus\n关键词: BPSK, 数据包参数, 配置, Sigfox, BPSK_S, CMD_FAIL, 负载长度, 帧发射序号",
+      "content_hash": "fa9bb91b048e812b203d4694c714c0f50339f6cd6ca20e4880ff6347a0ea7a37",
+      "metadata": {
+        "command": "SetBpskPacketParams",
+        "command_name_cn": "设置BPSK数据包参数",
+        "opcode": "0x0251",
+        "chip_name": "LR2021",
+        "category": "BPSK Packet Radio Commands",
+        "page": 191,
+        "section": "15.2.2",
+        "content_hash": "fa9bb91b048e812b203d4694c714c0f50339f6cd6ca20e4880ff6347a0ea7a37",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0256",
+      "embedding_text": "Command: LrFhssBuildFrame\n中文: LR-FHSS构建帧\nOpcode: 0x0256\n芯片: LR2021\n分类: LR-FHSS Packet Radio Commands\n功能: 该命令执行两个关键功能：编码提供的有效载荷并设置内部跳频表。当参数有效且有效载荷可在长度限制内编码时，命令返回CMD_OK。如果参数有误或有效载荷长度超过限制，则返回CMD_PERR。该命令不启动数据包发送，而是为后续发送准备编码后的有效载荷和跳频表。要发送数据包，必须在此命令后执行正常的SetTx命令以触发实际的发送过程。\n输入参数: sync_header_cnt, Cr, mod_type, Grid, Hopping, Bw, Sequence, Offset, Payload\n输出参数: Stat, IrqStatus\n关键词: LR-FHSS, 构建帧, 有效载荷编码, 跳频表, CMD_OK, CMD_PERR, SetTx, 数据包发送",
+      "content_hash": "3d2c15c4edcddabce71e9ef20fc0effb3a634ecbb41dabbcf28a0f322acbeec0",
+      "metadata": {
+        "command": "LrFhssBuildFrame",
+        "command_name_cn": "LR-FHSS构建帧",
+        "opcode": "0x0256",
+        "chip_name": "LR2021",
+        "category": "LR-FHSS Packet Radio Commands",
+        "page": 200,
+        "section": "17.2.1",
+        "content_hash": "3d2c15c4edcddabce71e9ef20fc0effb3a634ecbb41dabbcf28a0f322acbeec0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0257",
+      "embedding_text": "Command: LrFhssSetSyncword\n中文: 设置LR-FHSS同步字\nOpcode: 0x0257\n芯片: LR2021\n分类: LR-FHSS Packet Radio Commands\n功能: LrFhssSetSyncword命令配置用于接收端LR-FHSS检测以及发送端构建Tx帧的同步字。\n输入参数: Syncword\n输出参数: 无\n关键词: LR-FHSS, 同步字, 配置, 接收检测, 发送帧构建",
+      "content_hash": "a84d0e56a503c4ee6b9d09bb786bab5dc152aef8535233b770612d7412fd2e62",
+      "metadata": {
+        "command": "LrFhssSetSyncword",
+        "command_name_cn": "设置LR-FHSS同步字",
+        "opcode": "0x0257",
+        "chip_name": "LR2021",
+        "category": "LR-FHSS Packet Radio Commands",
+        "page": 201,
+        "section": "17.2.2",
+        "content_hash": "a84d0e56a503c4ee6b9d09bb786bab5dc152aef8535233b770612d7412fd2e62",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0258",
+      "embedding_text": "Command: ReadLrFhssHoppingTable\n中文: 读取LR-FHSS跳频表\nOpcode: 0x0258\n芯片: LR2021\n分类: LR-FHSS Packet Radio Commands\n功能: 返回内部LR-FHSS跳频表。\n输入参数: 无\n输出参数: Stat, ctrl, pkt_length, nb_used_freqs, nb_hopping_blocks, freq0, nb_symbols0\n关键词: LR-FHSS, 跳频表, 读取, 频率, 符号数, hopping",
+      "content_hash": "25579c5c8fb653db949e9ddde10bb89a1e3a1302920c47b0ed86a7c8636dbf8e",
+      "metadata": {
+        "command": "ReadLrFhssHoppingTable",
+        "command_name_cn": "读取LR-FHSS跳频表",
+        "opcode": "0x0258",
+        "chip_name": "LR2021",
+        "category": "LR-FHSS Packet Radio Commands",
+        "page": 202,
+        "section": "17.2.3",
+        "content_hash": "25579c5c8fb653db949e9ddde10bb89a1e3a1302920c47b0ed86a7c8636dbf8e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0259",
+      "embedding_text": "Command: WriteLrFhssHoppingTable\n中文: 写LR-FHSS跳频表\nOpcode: 0x0259\n芯片: LR2021\n分类: LR-FHSS Packet Radio Commands\n功能: 写入内部LR-FHSS跳频表。关于要发送的数据，请参见ReadLrFhssHoppingTable。\n输入参数: hopping_table\n输出参数: 无\n关键词: LR-FHSS, 跳频表, 写入, 内部, 频率, 跳频",
+      "content_hash": "c2f08d6d36323954c93b8e52b4d22df2d8c307a529a0f4fdcee01bd9082cc2bb",
+      "metadata": {
+        "command": "WriteLrFhssHoppingTable",
+        "command_name_cn": "写LR-FHSS跳频表",
+        "opcode": "0x0259",
+        "chip_name": "LR2021",
+        "category": "LR-FHSS Packet Radio Commands",
+        "page": 202,
+        "section": "17.2.4",
+        "content_hash": "c2f08d6d36323954c93b8e52b4d22df2d8c307a529a0f4fdcee01bd9082cc2bb",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0260",
+      "embedding_text": "Command: SetBleModulationParams\n中文: 设置蓝牙低功耗调制参数\nOpcode: 0x0260\n芯片: LR2021\n分类: Bluetooth Low Energy Packet Radio Commands\n功能: SetBleModulationParams命令配置蓝牙LE数据包的调制参数。\n输入参数: mode, rx_bw\n输出参数: Stat, IrqStatus\n关键词: 蓝牙低功耗, BLE, 调制参数, GMSK, LE 1M PHY, LE 2M PHY, 接收带宽, rx_bw",
+      "content_hash": "fde8e3d20d35fd2e7aaf6cc8cf7357c181a45848cc417cde2e95272a18cc241a",
+      "metadata": {
+        "command": "SetBleModulationParams",
+        "command_name_cn": "设置蓝牙低功耗调制参数",
+        "opcode": "0x0260",
+        "chip_name": "LR2021",
+        "category": "Bluetooth Low Energy Packet Radio Commands",
+        "page": 186,
+        "section": "14.3.1",
+        "content_hash": "fde8e3d20d35fd2e7aaf6cc8cf7357c181a45848cc417cde2e95272a18cc241a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0261",
+      "embedding_text": "Command: SetBleChannelParams\n中文: 设置蓝牙LE信道参数\nOpcode: 0x0261\n芯片: LR2021\n分类: Bluetooth Low Energy Packet Radio Commands\n功能: 设置蓝牙LE信道相关参数，并配置蓝牙LE数据包的数据包参数。\n输入参数: crc_in_fifo, channel_type, whit_init, crc_init, Syncword\n输出参数: 无\n关键词: 蓝牙LE, 信道参数, CRC, 白化, 同步字, 数据包配置",
+      "content_hash": "9c6ad22f5fb30e101b9c8e14a26ea595691d57c41f03dc4dd0aad63590163c5a",
+      "metadata": {
+        "command": "SetBleChannelParams",
+        "command_name_cn": "设置蓝牙LE信道参数",
+        "opcode": "0x0261",
+        "chip_name": "LR2021",
+        "category": "Bluetooth Low Energy Packet Radio Commands",
+        "page": 187,
+        "section": "14.3.2",
+        "content_hash": "9c6ad22f5fb30e101b9c8e14a26ea595691d57c41f03dc4dd0aad63590163c5a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0262",
+      "embedding_text": "Command: SetBleTx\n中文: 设置蓝牙低功耗发送\nOpcode: 0x0262\n芯片: LR2021\n分类: Bluetooth Low Energy Packet Radio Commands\n功能: SetBleTx命令配置用于发送的PDU长度，并发送一个蓝牙低功耗数据包。此命令结合了SetBleTxPduLen(pld_len)和SetTx(0)的功能。\n输入参数: pdu_len\n输出参数: Stat, IrqStatus\n关键词: 蓝牙低功耗, 发送, PDU长度, 数据包, 配置",
+      "content_hash": "01627f9f341e0b0734a6e3d5337af4789ffded86056c5fdf24bd89e061faf546",
+      "metadata": {
+        "command": "SetBleTx",
+        "command_name_cn": "设置蓝牙低功耗发送",
+        "opcode": "0x0262",
+        "chip_name": "LR2021",
+        "category": "Bluetooth Low Energy Packet Radio Commands",
+        "page": 188,
+        "section": "14.3.4",
+        "content_hash": "01627f9f341e0b0734a6e3d5337af4789ffded86056c5fdf24bd89e061faf546",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0264",
+      "embedding_text": "Command: GetBleRxStats\n中文: 获取蓝牙低功耗接收统计\nOpcode: 0x0264\n芯片: LR2021\n分类: Bluetooth Low Energy Packet Radio Commands\n功能: GetBleRxStats命令检索已接收数据包的内部统计信息。\n输入参数: 无\n输出参数: stat, pkt_rx, CrcError, LenError\n关键词: 蓝牙低功耗, 接收统计, CRC错误, 长度错误, 接收数据包, 统计复位",
+      "content_hash": "8ea3aa376010abbef7df7e009f6a0811577632aaacc9566a11397d6b3ad06a84",
+      "metadata": {
+        "command": "GetBleRxStats",
+        "command_name_cn": "获取蓝牙低功耗接收统计",
+        "opcode": "0x0264",
+        "chip_name": "LR2021",
+        "category": "Bluetooth Low Energy Packet Radio Commands",
+        "page": 188,
+        "section": "14.3.5",
+        "content_hash": "8ea3aa376010abbef7df7e009f6a0811577632aaacc9566a11397d6b3ad06a84",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0265",
+      "embedding_text": "Command: GetBlePacketStatus\n中文: 获取蓝牙LE数据包状态\nOpcode: 0x0265\n芯片: LR2021\n分类: Bluetooth Low Energy Packet Radio Commands\n功能: GetBlePacketStatus命令获取蓝牙LE模式下最后接收的数据包的状态。\n输入参数: 无\n输出参数: stat, pkt_len, rssi_avg, rssi_sync, rssi_avg(0), rssi_sync(0), rfu, Lqi\n关键词: 蓝牙LE, 数据包状态, 接收状态, RSSI, Lqi, pkt_len, rssi_sync",
+      "content_hash": "7ab93f7f3dd3d3ecdbefcbec29633d019e37ebd20072caca7e6853f36ee47e42",
+      "metadata": {
+        "command": "GetBlePacketStatus",
+        "command_name_cn": "获取蓝牙LE数据包状态",
+        "opcode": "0x0265",
+        "chip_name": "LR2021",
+        "category": "Bluetooth Low Energy Packet Radio Commands",
+        "page": 189,
+        "section": "14.3.6",
+        "content_hash": "7ab93f7f3dd3d3ecdbefcbec29633d019e37ebd20072caca7e6853f36ee47e42",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0266",
+      "embedding_text": "Command: SetBleTxPduLen\n中文: 设置蓝牙LE发送PDU长度\nOpcode: 0x0266\n芯片: LR2021\n分类: Bluetooth Low Energy Packet Radio Commands\n功能: 配置待发送的蓝牙LE数据包的PDU（协议数据单元）长度。\n输入参数: pdu_len\n输出参数: 无\n关键词: 蓝牙, PDU长度, 发送配置, 数据包, 协议数据单元",
+      "content_hash": "4ec744fbde8afc2549e05a803337e6e59c8feaf866d73bf62cd6bd4432831b9a",
+      "metadata": {
+        "command": "SetBleTxPduLen",
+        "command_name_cn": "设置蓝牙LE发送PDU长度",
+        "opcode": "0x0266",
+        "chip_name": "LR2021",
+        "category": "Bluetooth Low Energy Packet Radio Commands",
+        "page": 187,
+        "section": "14.3.3",
+        "content_hash": "4ec744fbde8afc2549e05a803337e6e59c8feaf866d73bf62cd6bd4432831b9a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_026A",
+      "embedding_text": "Command: SetWmbusParams\n中文: 设置WM-Bus参数\nOpcode: 0x026A\n芯片: LR2021\n分类: WM-Bus Packet Radio Commands\n功能: SetWmbusParams命令根据EN13757-4 2019标准配置WM-BUS模式\n输入参数: Mode, rx_bw, pkt_formatTx, addr_comp, pld_len, pbl_len_tx, pbl_len_detect\n输出参数: Stat, IrqStatus\n关键词: WM-Bus, 参数配置, EN13757-4, 接收带宽, 模式设置, 无线M-Bus, 包格式",
+      "content_hash": "422db8f6f8af9777fbd27d7b34c7a899542563655c054d941c481d2add9e1a26",
+      "metadata": {
+        "command": "SetWmbusParams",
+        "command_name_cn": "设置WM-Bus参数",
+        "opcode": "0x026A",
+        "chip_name": "LR2021",
+        "category": "WM-Bus Packet Radio Commands",
+        "page": 177,
+        "section": "12.3.1",
+        "content_hash": "422db8f6f8af9777fbd27d7b34c7a899542563655c054d941c481d2add9e1a26",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_026C",
+      "embedding_text": "Command: GetWmbusRxStats\n中文: 获取WM-Bus接收统计\nOpcode: 0x026C\n芯片: LR2021\n分类: WM-Bus Packet Radio Commands\n功能: GetWmbusRxStats命令检索WM-BUS模式下接收数据包的内部统计信息。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0), pkt_rx(15:8), pkt_rx(7:0), pkt_crc_error(15:8), pkt_crc_error(7:0), LenError(15:8), LenError(7:0)\n关键词: WM-Bus, 接收统计, 数据包, CRC错误, 长度错误, 统计复位",
+      "content_hash": "dc76d8d7a2d508779d206c09107bae9659d7a3eba8ace1f949cf39268340c9c5",
+      "metadata": {
+        "command": "GetWmbusRxStats",
+        "command_name_cn": "获取WM-Bus接收统计",
+        "opcode": "0x026C",
+        "chip_name": "LR2021",
+        "category": "WM-Bus Packet Radio Commands",
+        "page": 178,
+        "section": "12.3.2",
+        "content_hash": "dc76d8d7a2d508779d206c09107bae9659d7a3eba8ace1f949cf39268340c9c5",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_026D",
+      "embedding_text": "Command: GetWmbusPacketStatus\n中文: 获取WM-Bus数据包状态\nOpcode: 0x026D\n芯片: LR2021\n分类: WM-Bus Packet Radio Commands\n功能: GetWmbusPacketStatus命令获取WM-BUS模式下最后接收到的数据包的状态。\n输入参数: 无\n输出参数: Stat(15:8), Stat(7:0), LField, pkt_len(15:8), pkt_len(7:0), rssi_avg(8:1), rssi_sync(8:1), CrcError(16:9), CrcError(8:1), rfu, Lqi, SwIndex, CrcError(0), rfu(2:0), rssi_sync(0), rssi_avg(0)\n关键词: WM-Bus, 数据包状态, 接收状态, RSSI, CRC错误, 链路质量, LField",
+      "content_hash": "9c9b37446b33487b9691c9076535b5622703bd1ad104ff2ed99fd74ffa2265ad",
+      "metadata": {
+        "command": "GetWmbusPacketStatus",
+        "command_name_cn": "获取WM-Bus数据包状态",
+        "opcode": "0x026D",
+        "chip_name": "LR2021",
+        "category": "WM-Bus Packet Radio Commands",
+        "page": 179,
+        "section": "12.3.3",
+        "content_hash": "9c9b37446b33487b9691c9076535b5622703bd1ad104ff2ed99fd74ffa2265ad",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_026E",
+      "embedding_text": "Command: SetWmbusFilteringAddress\n中文: 设置WM-Bus过滤地址\nOpcode: 0x026E\n芯片: LR2021\n分类: WM-Bus Packet Radio Commands\n功能: SetWmbusFilteringAddress命令配置WM-BUS通信的地址过滤机制（A-field）。\n输入参数: Address\n输出参数: 无\n关键词: WM-Bus, 地址过滤, A-field, 接收过滤, 无线M-Bus, 配置",
+      "content_hash": "46fd790ec8b5ffbd324cc9dac0d6bcedfde6a96c815d05cf1e659c534265e917",
+      "metadata": {
+        "command": "SetWmbusFilteringAddress",
+        "command_name_cn": "设置WM-Bus过滤地址",
+        "opcode": "0x026E",
+        "chip_name": "LR2021",
+        "category": "WM-Bus Packet Radio Commands",
+        "page": 180,
+        "section": "12.3.4",
+        "content_hash": "46fd790ec8b5ffbd324cc9dac0d6bcedfde6a96c815d05cf1e659c534265e917",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0270",
+      "embedding_text": "Command: SetWisunMode\n中文: 设置Wi-SUN模式\nOpcode: 0x0270\n芯片: LR2021\n分类: Wi-SUN Packet Radio Commands\n功能: SetWisunMode命令配置Wi-SUN操作模式。该命令根据所需的Wi-SUN配置文件和规范设置并定制LR2021/LR2022/LR2012的行为。\n输入参数: Mode, rx_bw\n输出参数: Stat, IrqStatus\n关键词: Wi-SUN, 操作模式, 模式配置, 接收带宽, rx_bw, Wi-SUN profile",
+      "content_hash": "92517e724acfd9d7ca819580c55474345dc6bd765d49da3f677f43ec4e948c75",
+      "metadata": {
+        "command": "SetWisunMode",
+        "command_name_cn": "设置Wi-SUN模式",
+        "opcode": "0x0270",
+        "chip_name": "LR2021",
+        "category": "Wi-SUN Packet Radio Commands",
+        "page": 182,
+        "section": "13.3.1",
+        "content_hash": "92517e724acfd9d7ca819580c55474345dc6bd765d49da3f677f43ec4e948c75",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0271",
+      "embedding_text": "Command: SetWisunPacketParams\n中文: 设置Wi-SUN数据包参数\nOpcode: 0x0271\n芯片: LR2021\n分类: Wi-SUN Packet Radio Commands\n功能: SetWisunPacketParams命令配置Wi-SUN数据包参数。该命令自定义并设置与Wi-SUN数据包发送和接收相关的各种参数，根据特定的Wi-SUN需求和操作需求调整LR2021/LR2022/LR2012的行为。\n输入参数: fcs_tx, Whitening, crc_on, mode_switch_tx, fec_tx, frame_len_tx, pbl_len_tx, pbl_detect\n输出参数: 无\n关键词: Wi-SUN, 数据包参数, 发送, 接收, CRC, 白化, 前导码, FEC",
+      "content_hash": "94dc4133053a9af25cf053ca3d4968071355b3a0d0f7ce13e4a1d7169c07b124",
+      "metadata": {
+        "command": "SetWisunPacketParams",
+        "command_name_cn": "设置Wi-SUN数据包参数",
+        "opcode": "0x0271",
+        "chip_name": "LR2021",
+        "category": "Wi-SUN Packet Radio Commands",
+        "page": 183,
+        "section": "13.3.2",
+        "content_hash": "94dc4133053a9af25cf053ca3d4968071355b3a0d0f7ce13e4a1d7169c07b124",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0272",
+      "embedding_text": "Command: GetWisunRxStats\n中文: 获取Wi-SUN接收统计\nOpcode: 0x0272\n芯片: LR2021\n分类: Wi-SUN Packet Radio Commands\n功能: GetWisunRxStats命令检索Wi-SUN模式下接收数据包的内部统计信息。\n输入参数: 无\n输出参数: pkt_rx, CrcError, LenError\n关键词: Wi-SUN, 接收统计, 数据包, CRC错误, 长度错误, 统计复位",
+      "content_hash": "1991ad30798693df49e3094818d235422958c143809536a10a8d2401e24379b2",
+      "metadata": {
+        "command": "GetWisunRxStats",
+        "command_name_cn": "获取Wi-SUN接收统计",
+        "opcode": "0x0272",
+        "chip_name": "LR2021",
+        "category": "Wi-SUN Packet Radio Commands",
+        "page": 184,
+        "section": "13.3.3",
+        "content_hash": "1991ad30798693df49e3094818d235422958c143809536a10a8d2401e24379b2",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0273",
+      "embedding_text": "Command: GetWisunPacketStatus\n中文: 获取Wi-SUN数据包状态\nOpcode: 0x0273\n芯片: LR2021\n分类: Wi-SUN Packet Radio Commands\n功能: GetWisunPacketStatus命令获取Wi-SUN模式下最后接收到的数据包的状态。\n输入参数: 无\n输出参数: Stat, Header, pkt_len, rssi_avg, rssi_sync, Lqi, SyncwordIdx, rfu\n关键词: Wi-SUN, 数据包状态, 接收状态, RSSI, Lqi, SyncwordIdx, Header, pkt_len",
+      "content_hash": "a48fd4f34f2f077260b0023bbe90fd75606768956b85a52c1835cdd6ed2142bb",
+      "metadata": {
+        "command": "GetWisunPacketStatus",
+        "command_name_cn": "获取Wi-SUN数据包状态",
+        "opcode": "0x0273",
+        "chip_name": "LR2021",
+        "category": "Wi-SUN Packet Radio Commands",
+        "page": 185,
+        "section": "13.3.4",
+        "content_hash": "a48fd4f34f2f077260b0023bbe90fd75606768956b85a52c1835cdd6ed2142bb",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0274",
+      "embedding_text": "Command: SetWisunPacketLen\n中文: 设置Wi-SUN包长度\nOpcode: 0x0274\n芯片: LR2021\n分类: Wi-SUN Packet Radio Commands\n功能: SetWisunPacketLen命令配置Tx正常模式的Wi-SUN包长度或模式切换包的头部值。\n输入参数: frame_len_tx\n输出参数: 无\n关键词: Wi-SUN, 包长度, 发送模式, 模式切换, 头部值, 配置",
+      "content_hash": "91491d9f25208733bc609684934521b7f6795f25694057a3d2ce8292a223eb9f",
+      "metadata": {
+        "command": "SetWisunPacketLen",
+        "command_name_cn": "设置Wi-SUN包长度",
+        "opcode": "0x0274",
+        "chip_name": "LR2021",
+        "category": "Wi-SUN Packet Radio Commands",
+        "page": 185,
+        "section": "13.3.5",
+        "content_hash": "91491d9f25208733bc609684934521b7f6795f25694057a3d2ce8292a223eb9f",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0278",
+      "embedding_text": "Command: SetRangingAddr\n中文: 设置测距地址\nOpcode: 0x0278\n芯片: LR2021\n分类: RTToF Packet Radio Commands\n功能: SetRangingAddr命令设置设备的测距ID，专门用于Subordinate设备的测距操作。\n输入参数: Addr, CheckLength\n输出参数: 无\n关键词: 测距, 地址, RTToF, Subordinate, ID, 设置",
+      "content_hash": "f24eaaac7e820ed938b3900bbc3a60afba9088e31a86e047be37b3776ea8bd9b",
+      "metadata": {
+        "command": "SetRangingAddr",
+        "command_name_cn": "设置测距地址",
+        "opcode": "0x0278",
+        "chip_name": "LR2021",
+        "category": "RTToF Packet Radio Commands",
+        "page": 159,
+        "section": "10.2.1",
+        "content_hash": "f24eaaac7e820ed938b3900bbc3a60afba9088e31a86e047be37b3776ea8bd9b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0279",
+      "embedding_text": "Command: SetRangingReqAddr\n中文: 设置测距请求地址\nOpcode: 0x0279\n芯片: LR2021\n分类: RTToF Packet Radio Commands\n功能: SetRangingReqAddr命令在测距过程中配置Manager设备中用于请求的测距ID。\n输入参数: ReqAddr\n输出参数: 无\n关键词: RTToF, 测距, 请求地址, Manager, ReqAddr, 配置",
+      "content_hash": "6e241bbf9f3acb1f5a122b462e316b6da4d0fc5c42b62295cf80526c28311215",
+      "metadata": {
+        "command": "SetRangingReqAddr",
+        "command_name_cn": "设置测距请求地址",
+        "opcode": "0x0279",
+        "chip_name": "LR2021",
+        "category": "RTToF Packet Radio Commands",
+        "page": 159,
+        "section": "10.2.2",
+        "content_hash": "6e241bbf9f3acb1f5a122b462e316b6da4d0fc5c42b62295cf80526c28311215",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_027A",
+      "embedding_text": "Command: GetRangingResult\n中文: 获取测距结果\nOpcode: 0x027A\n芯片: LR2021\n分类: RTToF Packet Radio Commands\n功能: GetRangingResult命令给出测距过程中获得的测距结果（仅限Manager）。测距结果包含与参与测距过程的Manager和Subordinate设备之间距离测量相关的有价值信息。\n输入参数: Type\n输出参数: Stat, IrqStatus, Rng1, Rssi1, Rng2\n关键词: 测距, 结果, 距离测量, RTToF, Manager, Subordinate, 多普勒效应, AGC",
+      "content_hash": "ef70974ab27878735b0a74583806b4b0a391e61a70ab7b2a8ec39352e698bec1",
+      "metadata": {
+        "command": "GetRangingResult",
+        "command_name_cn": "获取测距结果",
+        "opcode": "0x027A",
+        "chip_name": "LR2021",
+        "category": "RTToF Packet Radio Commands",
+        "page": 160,
+        "section": "10.2.3",
+        "content_hash": "ef70974ab27878735b0a74583806b4b0a391e61a70ab7b2a8ec39352e698bec1",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_027B",
+      "embedding_text": "Command: SetRangingTxRxDelay\n中文: 设置测距收发延迟\nOpcode: 0x027B\n芯片: LR2021\n分类: RTToF Packet Radio Commands\n功能: SetRangingTxRxDelay命令配置用于校准测距值的Tx->Rx延迟。\n输入参数: Delay\n输出参数: 无\n关键词: 测距, 校准, 收发延迟, Tx->Rx, RTToF, 配置",
+      "content_hash": "7591ad2e11029cf309cee173219dc047937cf61d5c00724f66c5e002927e4e02",
+      "metadata": {
+        "command": "SetRangingTxRxDelay",
+        "command_name_cn": "设置测距收发延迟",
+        "opcode": "0x027B",
+        "chip_name": "LR2021",
+        "category": "RTToF Packet Radio Commands",
+        "page": 162,
+        "section": "10.2.5",
+        "content_hash": "7591ad2e11029cf309cee173219dc047937cf61d5c00724f66c5e002927e4e02",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_027C",
+      "embedding_text": "Command: SetRangingParams\n中文: 设置测距参数\nOpcode: 0x027C\n芯片: LR2021\n分类: RTToF Packet Radio Commands\n功能: SetRangingParams命令配置与RTTOF功能相关的特定参数。\n输入参数: spy_mode, nb_symbols\n输出参数: Stat, IrqStatus\n关键词: RTToF, 测距, spy_mode, nb_symbols, extended_op, 参数配置",
+      "content_hash": "7dbc8315884431c500b73f7e1edb133fde74c4675811bfc2aeb127935ad28095",
+      "metadata": {
+        "command": "SetRangingParams",
+        "command_name_cn": "设置测距参数",
+        "opcode": "0x027C",
+        "chip_name": "LR2021",
+        "category": "RTToF Packet Radio Commands",
+        "page": 162,
+        "section": "10.2.6",
+        "content_hash": "7dbc8315884431c500b73f7e1edb133fde74c4675811bfc2aeb127935ad28095",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_027D",
+      "embedding_text": "Command: GetRangingStats\n中文: 获取测距统计\nOpcode: 0x027D\n芯片: LR2021\n分类: RTToF Packet Radio Commands\n功能: GetRangingStats命令提供有关Manager收集的测距交换次数、有效或丢弃的次数等信息。\n输入参数: 无\n输出参数: Stat, ExchangeValid, RequestValid, ResponseDone, Timeout, RequestDiscarded\n关键词: 测距统计, 测距交换, 有效请求, 超时, 丢弃请求, RTToF",
+      "content_hash": "4a890397808c5c955c3d3a2863926eeb59d8d6a60600d44480d60d13d934007f",
+      "metadata": {
+        "command": "GetRangingStats",
+        "command_name_cn": "获取测距统计",
+        "opcode": "0x027D",
+        "chip_name": "LR2021",
+        "category": "RTToF Packet Radio Commands",
+        "page": 161,
+        "section": "10.2.4",
+        "content_hash": "4a890397808c5c955c3d3a2863926eeb59d8d6a60600d44480d60d13d934007f",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0281",
+      "embedding_text": "Command: SetOokModulationParams\n中文: 设置OOK调制参数\nOpcode: 0x0281\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: SetOokModulationParams命令配置OOK调制期间使用的参数。\n输入参数: BitRate, pulse_shape, rx_bw, Depth\n输出参数: IrqStatus, Stat\n关键词: OOK调制, 调制参数, 比特率, 脉冲整形, 接收带宽, 调制深度",
+      "content_hash": "127573384ea8949d9136ec5dc6e3717398207fc24909f3c150f25ee3fec5d17f",
+      "metadata": {
+        "command": "SetOokModulationParams",
+        "command_name_cn": "设置OOK调制参数",
+        "opcode": "0x0281",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 192,
+        "section": "16.3.1",
+        "content_hash": "127573384ea8949d9136ec5dc6e3717398207fc24909f3c150f25ee3fec5d17f",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0282",
+      "embedding_text": "Command: SetOokPacketParams\n中文: 设置OOK包参数\nOpcode: 0x0282\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: SetOokPacketParams命令设置OOK包的包参数。如果包类型不是OOK，则返回失败（CMD_FAIL）。\n输入参数: pre_len_tx, addr_comp, pkt_format, pld_len, Crc, Manchester\n输出参数: 无\n关键词: OOK, 包参数, 前导码长度, 地址比较, 包格式, CRC, 曼彻斯特编码",
+      "content_hash": "a1c15026c816ef65395b215aaa17b2d0e0cf33cfef98240e57f5d297690cec39",
+      "metadata": {
+        "command": "SetOokPacketParams",
+        "command_name_cn": "设置OOK包参数",
+        "opcode": "0x0282",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 193,
+        "section": "16.3.2",
+        "content_hash": "a1c15026c816ef65395b215aaa17b2d0e0cf33cfef98240e57f5d297690cec39",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0283",
+      "embedding_text": "Command: SetOokCrcParams\n中文: 设置OOK CRC参数\nOpcode: 0x0283\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: SetOokCrcParams命令配置OOK数据包的CRC参数。\n输入参数: Polynom, Init\n输出参数: 无\n关键词: OOK, CRC, 参数配置, 多项式, 初始值, LFSR",
+      "content_hash": "a7def28f452b4bb29e48e6aa12e089236593af89452a4ab77592bcf9854cce68",
+      "metadata": {
+        "command": "SetOokCrcParams",
+        "command_name_cn": "设置OOK CRC参数",
+        "opcode": "0x0283",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 194,
+        "section": "16.3.3",
+        "content_hash": "a7def28f452b4bb29e48e6aa12e089236593af89452a4ab77592bcf9854cce68",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0284",
+      "embedding_text": "Command: SetOokSyncword\n中文: 设置OOK同步字\nOpcode: 0x0284\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: SetOokSyncword命令配置OOK数据包的同步字。\n输入参数: Syncword, bit_order, nb_bits\n输出参数: 无\n关键词: OOK, 同步字, 配置, 数据包, 比特顺序, 长度",
+      "content_hash": "ef6cd10a8f71bb880de6723bffa0e78b9276c36df17643a11026b1b2d045837a",
+      "metadata": {
+        "command": "SetOokSyncword",
+        "command_name_cn": "设置OOK同步字",
+        "opcode": "0x0284",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 194,
+        "section": "16.3.4",
+        "content_hash": "ef6cd10a8f71bb880de6723bffa0e78b9276c36df17643a11026b1b2d045837a",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0285",
+      "embedding_text": "Command: SetOokAddress\n中文: 设置OOK地址\nOpcode: 0x0285\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: SetOokAddress命令配置OOK数据包的地址过滤。该命令允许设置用于过滤传入OOK数据包的特定地址。\n输入参数: addr_node, addr_bcast\n输出参数: 无\n关键词: OOK, 地址过滤, 节点地址, 广播地址, 数据包",
+      "content_hash": "225ab970b0ab09344a1557da1fecc2ab91ca67604bdb5f845036e048f59e51cb",
+      "metadata": {
+        "command": "SetOokAddress",
+        "command_name_cn": "设置OOK地址",
+        "opcode": "0x0285",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 195,
+        "section": "16.3.5",
+        "content_hash": "225ab970b0ab09344a1557da1fecc2ab91ca67604bdb5f845036e048f59e51cb",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0286",
+      "embedding_text": "Command: GetOokRxStats\n中文: 获取OOK接收统计\nOpcode: 0x0286\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: GetOokRxStats命令检索OOK调制的接收数据包的内部统计信息。\n输入参数: 无\n输出参数: pkt_rx, CrcError, LenError\n关键词: OOK, 接收统计, 数据包, CRC错误, 长度错误, 统计复位",
+      "content_hash": "ddf456ffc6820e10ce4810f3f1192a2e02ea60728511449c0c3eb422195a22cc",
+      "metadata": {
+        "command": "GetOokRxStats",
+        "command_name_cn": "获取OOK接收统计",
+        "opcode": "0x0286",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 195,
+        "section": "16.3.6",
+        "content_hash": "ddf456ffc6820e10ce4810f3f1192a2e02ea60728511449c0c3eb422195a22cc",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0287",
+      "embedding_text": "Command: GetOokPacketStatus\n中文: 获取OOK包状态\nOpcode: 0x0287\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: GetOokPacketStatus命令获取最后接收到的数据包的状态。\n输入参数: 无\n输出参数: Stat, pkt_len, rssi_avg, RssiHigh, AddrMatchBcast, AddrMatchNode, Lqi, rfu\n关键词: OOK, 包状态, 接收, RSSI, LQI, 地址匹配, 包长度",
+      "content_hash": "391f1fdff41b89d986566371dba817ec371bbeab9bed13a749db09c9d1a9e02d",
+      "metadata": {
+        "command": "GetOokPacketStatus",
+        "command_name_cn": "获取OOK包状态",
+        "opcode": "0x0287",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 196,
+        "section": "16.3.7",
+        "content_hash": "391f1fdff41b89d986566371dba817ec371bbeab9bed13a749db09c9d1a9e02d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0288",
+      "embedding_text": "Command: SetOokDetector\n中文: 设置OOK检测器\nOpcode: 0x0288\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: SetOokDetector命令为接收机模式配置OOK检测过程。\n输入参数: preamble_pattern, pattern_length, pattern_num_repeats, sw_is_raw, sfd_kind, sfd_length\n输出参数: 无\n关键词: OOK, 检测器, 接收机模式, 前导码, 同步字, 帧定界符, 配置",
+      "content_hash": "92b7b289c8453e1492c7116c704744f9f1e642146debfbeee09d8c7c74947b6b",
+      "metadata": {
+        "command": "SetOokDetector",
+        "command_name_cn": "设置OOK检测器",
+        "opcode": "0x0288",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 197,
+        "section": "16.3.8",
+        "content_hash": "92b7b289c8453e1492c7116c704744f9f1e642146debfbeee09d8c7c74947b6b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0289",
+      "embedding_text": "Command: SetOokwhiteningParams\n中文: 设置OOK白化参数\nOpcode: 0x0289\n芯片: LR2021\n分类: OOK Packet Radio Commands\n功能: SetOokWhiteningParams命令配置在OOK中使用的芯片白化方案。\n输入参数: bit_idx, Polynom, Init\n输出参数: Stat, IrqStatus\n关键词: OOK, 白化, LFSR, 多项式, 初始值, 曼彻斯特编码",
+      "content_hash": "42e2c5518be2815bea2c933b42b213c235e3ba2fe6a1f46fb1910a980b431666",
+      "metadata": {
+        "command": "SetOokwhiteningParams",
+        "command_name_cn": "设置OOK白化参数",
+        "opcode": "0x0289",
+        "chip_name": "LR2021",
+        "category": "OOK Packet Radio Commands",
+        "page": 198,
+        "section": "16.3.9",
+        "content_hash": "42e2c5518be2815bea2c933b42b213c235e3ba2fe6a1f46fb1910a980b431666",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0297",
+      "embedding_text": "Command: SetZwaveParams\n中文: 设置Z-Wave参数\nOpcode: 0x0297\n芯片: LR2021\n分类: Z-Wave Packet Radio Commands\n功能: SetZwaveParams命令定义Z-Wave数据包的参数。\n输入参数: Mode, rx_bw, addr_comp, pld_len, pbl_len_tx, pbl_len_detect, Options\n输出参数: 无\n关键词: Z-Wave, 参数设置, 模式, 带宽, 前导码, 地址过滤, FCS",
+      "content_hash": "73fcf4b024460c309596f35ffa19f3f74d8597650dd11149578024868db1b6b6",
+      "metadata": {
+        "command": "SetZwaveParams",
+        "command_name_cn": "设置Z-Wave参数",
+        "opcode": "0x0297",
+        "chip_name": "LR2021",
+        "category": "Z-Wave Packet Radio Commands",
+        "page": 218,
+        "section": "20.3.1",
+        "content_hash": "73fcf4b024460c309596f35ffa19f3f74d8597650dd11149578024868db1b6b6",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0298",
+      "embedding_text": "Command: SetZwaveHomeIdFiltering\n中文: 设置Z-Wave Home ID过滤\nOpcode: 0x0298\n芯片: LR2021\n分类: Z-Wave Packet Radio Commands\n功能: 设置在接收中用作过滤器的HomeID地址。不匹配home_id的帧会引发AddrError IRQ。\n输入参数: home_id\n输出参数: Stat, IrqStatus\n关键词: Z-Wave, HomeID, 过滤, 接收, 地址错误, 中断",
+      "content_hash": "8d7d003f362269695f997ea39b8921cd5f76a7ea91da1efd603c8779f01dce1b",
+      "metadata": {
+        "command": "SetZwaveHomeIdFiltering",
+        "command_name_cn": "设置Z-Wave Home ID过滤",
+        "opcode": "0x0298",
+        "chip_name": "LR2021",
+        "category": "Z-Wave Packet Radio Commands",
+        "page": 219,
+        "section": "20.3.2",
+        "content_hash": "8d7d003f362269695f997ea39b8921cd5f76a7ea91da1efd603c8779f01dce1b",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_0299",
+      "embedding_text": "Command: GetZwaveRxStats\n中文: 获取Z-Wave接收统计\nOpcode: 0x0299\n芯片: LR2021\n分类: Z-Wave Packet Radio Commands\n功能: GetZwaveRxStats命令获取已接收数据包的内部统计信息。\n输入参数: 无\n输出参数: pkt_rx, CrcError, LenError\n关键词: Z-Wave, 接收统计, 数据包, CRC错误, 长度错误, 统计信息, 接收",
+      "content_hash": "8d306d0318a46c1b75c813be91a8017be3ae3c82ec0d0308f2e1fde92a6ce1b3",
+      "metadata": {
+        "command": "GetZwaveRxStats",
+        "command_name_cn": "获取Z-Wave接收统计",
+        "opcode": "0x0299",
+        "chip_name": "LR2021",
+        "category": "Z-Wave Packet Radio Commands",
+        "page": 219,
+        "section": "20.3.3",
+        "content_hash": "8d306d0318a46c1b75c813be91a8017be3ae3c82ec0d0308f2e1fde92a6ce1b3",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_029A",
+      "embedding_text": "Command: GetZwavePacketStatus\n中文: 获取Z-Wave数据包状态\nOpcode: 0x029A\n芯片: LR2021\n分类: Z-Wave Packet Radio Commands\n功能: 获取最近接收数据包的状态。状态在接收结束时（RxDone IRQ）更新，但rssi_sync在SyncwordValid IRQ时已经更新。\n输入参数: 无\n输出参数: Stat, pkt_len, rssi_avg, rssi_sync, LastDetected, rfu, Lqi\n关键词: Z-Wave, 数据包状态, 接收状态, RSSI, LQI, 数据速率, RxDone, SyncwordValid",
+      "content_hash": "325d9e500779ab7140a4097cfe1095a946d092ce18bfb2677a9ca97d3677f785",
+      "metadata": {
+        "command": "GetZwavePacketStatus",
+        "command_name_cn": "获取Z-Wave数据包状态",
+        "opcode": "0x029A",
+        "chip_name": "LR2021",
+        "category": "Z-Wave Packet Radio Commands",
+        "page": 220,
+        "section": "20.3.4",
+        "content_hash": "325d9e500779ab7140a4097cfe1095a946d092ce18bfb2677a9ca97d3677f785",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_029B",
+      "embedding_text": "Command: SetZwaveBeamFiltering\n中文: 设置Z-Wave波束过滤\nOpcode: 0x029B\n芯片: LR2021\n分类: Z-Wave Packet Radio Commands\n功能: SetZwaveBeamFiltering命令定义接收时传入波束帧的过滤条件。\n输入参数: beam_tag, addr_len, node_id, id_hash\n输出参数: Stat, IrqStatus\n关键词: Z-Wave, 波束, 过滤, 接收, 帧, 节点ID, 地址长度",
+      "content_hash": "a7174ca87488fbcd6e3b053b5a41111060100014fb392c4b2f0bce01e85cb051",
+      "metadata": {
+        "command": "SetZwaveBeamFiltering",
+        "command_name_cn": "设置Z-Wave波束过滤",
+        "opcode": "0x029B",
+        "chip_name": "LR2021",
+        "category": "Z-Wave Packet Radio Commands",
+        "page": 221,
+        "section": "20.3.5",
+        "content_hash": "a7174ca87488fbcd6e3b053b5a41111060100014fb392c4b2f0bce01e85cb051",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_029C",
+      "embedding_text": "Command: SetZwaveScanConfig\n中文: 设置Z-Wave扫描配置\nOpcode: 0x029C\n芯片: LR2021\n分类: Z-Wave Packet Radio Commands\n功能: SetZwaveScanConfig命令定义了在扫描模式下使用的比特率和信道。\n输入参数: num_ch, det4, det3, det2, det1, bitrate_ch4, bitrate_ch3, bitrate_ch2, bitrate_ch1, addr_comp, options, rf_freq_ch1, timeout_ch1, rf_freq_ch2, timeout_ch2, rf_freq_ch3, timeout_ch3, rf_freq_ch4, timeout_ch4\n输出参数: 无\n关键词: Z-Wave, 扫描模式, 比特率, 信道配置, 射频频率, 超时",
+      "content_hash": "65f276ddef4cf9572111f7a89d4e7d31382c8a61c011c90f15d8cd8a0d9e33ec",
+      "metadata": {
+        "command": "SetZwaveScanConfig",
+        "command_name_cn": "设置Z-Wave扫描配置",
+        "opcode": "0x029C",
+        "chip_name": "LR2021",
+        "category": "Z-Wave Packet Radio Commands",
+        "page": 222,
+        "section": "20.3.6",
+        "content_hash": "65f276ddef4cf9572111f7a89d4e7d31382c8a61c011c90f15d8cd8a0d9e33ec",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_029D",
+      "embedding_text": "Command: SetZwaveScan\n中文: 设置Z-Wave扫描\nOpcode: 0x029D\n芯片: LR2021\n分类: Z-Wave Packet Radio Commands\n功能: SetZwaveScan命令使Z-Wave进入Rx扫描模式。扫描模式在SetZwaveScanConfig中指定的多个信道之间交替，并尝试检测传入的数据包。\n输入参数: 无\n输出参数: Stat\n关键词: Z-Wave, 扫描模式, Rx扫描, 信道交替, 数据包检测, 接收",
+      "content_hash": "aa9ddd1a6cdecb3a2110dee9b7d0298897e7d09cf7c34319cce7cefb654a055f",
+      "metadata": {
+        "command": "SetZwaveScan",
+        "command_name_cn": "设置Z-Wave扫描",
+        "opcode": "0x029D",
+        "chip_name": "LR2021",
+        "category": "Z-Wave Packet Radio Commands",
+        "page": 223,
+        "section": "20.3.7",
+        "content_hash": "aa9ddd1a6cdecb3a2110dee9b7d0298897e7d09cf7c34319cce7cefb654a055f",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_029F",
+      "embedding_text": "Command: SetOqpskParams\n中文: 设置OQPSK参数\nOpcode: 0x029F\n芯片: LR2021\n分类: OQPSK_15_4 Packet Radio Commands\n功能: 此命令配置LR2021无线电用于OQPSK_15_4无线电帧的发送和接收。\n输入参数: Mode, rx_bw, pld_len, pbl_len_tx, AddressOn, FcsMode\n输出参数: 无\n关键词: OQPSK, 参数配置, 调制, 接收带宽, 前导码长度, 地址过滤, FCS模式",
+      "content_hash": "0bba0784753619981a0ad0537e309de46bfd929d2c7a09f674f98079dd7c8ee0",
+      "metadata": {
+        "command": "SetOqpskParams",
+        "command_name_cn": "设置OQPSK参数",
+        "opcode": "0x029F",
+        "chip_name": "LR2021",
+        "category": "OQPSK_15_4 Packet Radio Commands",
+        "page": 213,
+        "section": "19.3.1",
+        "content_hash": "0bba0784753619981a0ad0537e309de46bfd929d2c7a09f674f98079dd7c8ee0",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_02A0",
+      "embedding_text": "Command: GetOqpskRxStats\n中文: 获取OQPSK接收统计\nOpcode: 0x02A0\n芯片: LR2021\n分类: OQPSK_15_4 Packet Radio Commands\n功能: 获取接收数据包的内部统计信息。\n输入参数: 无\n输出参数: Stat, pkt_rx, CrcError, LenError\n关键词: OQPSK, 接收统计, 数据包, CRC错误, 长度错误, 统计重置",
+      "content_hash": "1bb009b47a567fd6592c28d720edc1531281d96bc31431f6cf2272441a79eb9d",
+      "metadata": {
+        "command": "GetOqpskRxStats",
+        "command_name_cn": "获取OQPSK接收统计",
+        "opcode": "0x02A0",
+        "chip_name": "LR2021",
+        "category": "OQPSK_15_4 Packet Radio Commands",
+        "page": 214,
+        "section": "19.3.2",
+        "content_hash": "1bb009b47a567fd6592c28d720edc1531281d96bc31431f6cf2272441a79eb9d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_02A1",
+      "embedding_text": "Command: GetOqpskPacketStatus\n中文: 获取OQPSK包状态\nOpcode: 0x02A1\n芯片: LR2021\n分类: OQPSK_15_4 Packet Radio Commands\n功能: 获取最后接收到的数据包的状态。状态在接收结束时（RxDone IRQ）更新，但rssi_sync在SyncwordValid IRQ时已经更新。\n输入参数: 无\n输出参数: Stat, RxHeader, pkt_len, rssi_avg, rssi_sync, lqi, rfu\n关键词: OQPSK, 包状态, RSSI, LQI, 接收, RxDone, SyncwordValid",
+      "content_hash": "a5fa9f3c4bf97448575bc6cf48dff7b82dfcfd4f0db06f8f77effdefe352166e",
+      "metadata": {
+        "command": "GetOqpskPacketStatus",
+        "command_name_cn": "获取OQPSK包状态",
+        "opcode": "0x02A1",
+        "chip_name": "LR2021",
+        "category": "OQPSK_15_4 Packet Radio Commands",
+        "page": 215,
+        "section": "19.3.3",
+        "content_hash": "a5fa9f3c4bf97448575bc6cf48dff7b82dfcfd4f0db06f8f77effdefe352166e",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_02A2",
+      "embedding_text": "Command: SetOqpskPacketLen\n中文: 设置OQPSK包长度\nOpcode: 0x02A2\n芯片: LR2021\n分类: OQPSK_15_4 Packet Radio Commands\n功能: 该命令设置OQPSK_15_4包长度，无需调用完整的SetOqpskParams命令（更快）。\n输入参数: len\n输出参数: Stat, IrqStatus\n关键词: OQPSK, 包长度, 设置, RTToF, 无线电命令",
+      "content_hash": "c21ba58a8d1c4329a5f07a2257aa70fc4bc01c74a4b18b65d9b5aea7807e372d",
+      "metadata": {
+        "command": "SetOqpskPacketLen",
+        "command_name_cn": "设置OQPSK包长度",
+        "opcode": "0x02A2",
+        "chip_name": "LR2021",
+        "category": "OQPSK_15_4 Packet Radio Commands",
+        "page": 215,
+        "section": "19.3.4",
+        "content_hash": "c21ba58a8d1c4329a5f07a2257aa70fc4bc01c74a4b18b65d9b5aea7807e372d",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    },
+    {
+      "command_id": "LR2021_CMD_02A3",
+      "embedding_text": "Command: SetOqpskAddress\n中文: 设置OQPSK地址\nOpcode: 0x02A3\n芯片: LR2021\n分类: OQPSK_15_4 Packet Radio Commands\n功能: SetOqpskAddress设置用于Rx中过滤的OQPSK_15_4地址。如果接收到的帧与地址不匹配，将引发AddrError IRQ。\n输入参数: LongDestAddr, ShortDestAddr, PanId, TransId\n输出参数: 无\n关键词: OQPSK, 地址过滤, 接收, AddrError, 中断, PAN ID, 广播地址",
+      "content_hash": "d2c0f260f9ef3ff669e234bbcd1c20fee74aaa0108d6c7d5e0aa3153bc6b98ce",
+      "metadata": {
+        "command": "SetOqpskAddress",
+        "command_name_cn": "设置OQPSK地址",
+        "opcode": "0x02A3",
+        "chip_name": "LR2021",
+        "category": "OQPSK_15_4 Packet Radio Commands",
+        "page": 216,
+        "section": "19.3.5",
+        "content_hash": "d2c0f260f9ef3ff669e234bbcd1c20fee74aaa0108d6c7d5e0aa3153bc6b98ce",
+        "embedding_model": "zhipu:embedding-3",
+        "embedding_dimensions": 1024
+      }
+    }
+  ]
+}

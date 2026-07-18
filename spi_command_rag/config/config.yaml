@@ -16,7 +16,7 @@ paths:
   embedding_manifest: data/knowledge/command_embedding.json
 
 parser:
-  profile: lr1110
+  profile: auto
   merge_existing_knowledge: true
   page_numbering: pdf_1_based
 
@@ -47,3 +47,4 @@ vector_database:
 query:
   top_k: 5
   max_distance: null
+  ambiguity_distance_margin: 0.06

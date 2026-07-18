@@ -18,7 +18,8 @@ from spi_command_rag.database.command_schema import (
 
 OPCODE_RE = re.compile(r"^0x[0-9A-Fa-f]{4}$")
 SECTION_RE = re.compile(
-    r"^(?P<section>\d+(?:\.\d+)+)\s+(?P<title>[A-Za-z][A-Za-z0-9 /()&-]+?)\s*$"
+    r"^(?P<section>\d+(?:\.\d+)+)\s+"
+    r"(?P<title>[A-Za-z][A-Za-z0-9_ /()&-]+?)\s*$"
 )
 TABLE_CAPTION_RE = re.compile(r"^Table\s+\d+(?:-\d+)?\s*:", re.IGNORECASE)
 FOOTER_RE = re.compile(
@@ -124,7 +125,7 @@ class LR1110PDFParser:
         commands = self._build_commands(index_rows, occurrences, pdf_hash)
         raw_document = {
             "schema_version": "1.0",
-            "parser": "LR1110PDFParser",
+            "parser": type(self).__name__,
             "source": {
                 "pdf_file": self.pdf_path.name,
                 "sha256": pdf_hash,
@@ -161,8 +162,18 @@ class LR1110PDFParser:
         category = ""
         for line in lines:
             match = SECTION_RE.match(line)
-            if match and match.group("title").lower().endswith("operations"):
-                category = match.group("title").strip()
+            if not match:
+                continue
+            title = match.group("title").strip()
+            clean_title = re.sub(
+                r"\s*\(LR[^)]*\)\s*$",
+                "",
+                title,
+                flags=re.IGNORECASE,
+            )
+            lowered = clean_title.lower()
+            if lowered.endswith("operations") or "commands" in lowered:
+                category = clean_title
         return category
 
     @staticmethod
@@ -206,10 +217,10 @@ class LR1110PDFParser:
         rows: list[dict[str, Any]] = []
         horizontal_rules = sorted(
             {
-                float(rect["top"])
-                for rect in page.rects
-                if rect.get("width", 0) > page.width * 0.55
-                and rect.get("height", 99) < 2
+                float(shape["top"])
+                for shape in [*page.rects, *page.lines]
+                if shape.get("width", 0) > page.width * 0.55
+                and shape.get("height", 99) < 2
             }
         )
         table_lefts = [
@@ -251,11 +262,27 @@ class LR1110PDFParser:
             params_x = header["parameters"]["x0"]
             description_x = header["description"]["x0"]
             left = max(0, table_left)
-            command_right = opcode_x - 3
-            opcode_right = params_x - 3
-            params_right = (
-                header["parameters"]["x1"] + description_x
+            command_right = (
+                header["command"]["x1"] + opcode_x
             ) / 2
+            opcode_right = (
+                header["opcode"]["x1"] + params_x
+            ) / 2
+            params_center = (
+                header["parameters"]["x0"]
+                + header["parameters"]["x1"]
+            ) / 2
+            description_center = (
+                header["description"]["x0"]
+                + header["description"]["x1"]
+            ) / 2
+            # Long description sentences can visually extend into the empty
+            # gap left of their centered column. Keep the parameter boundary
+            # closer to the parameter center so those words are not mistaken
+            # for parameters, while still retaining long centered names.
+            params_right = params_center + 0.4 * (
+                description_center - params_center
+            )
             right = min(page.width, table_right)
 
             for index, opcode_word in enumerate(opcode_words):
@@ -268,16 +295,16 @@ class LR1110PDFParser:
                     segment_end,
                 )
                 command = self._crop_text(
-                    page, left, top, command_right, bottom
+                    page, left, top, command_right, bottom, words
                 )
                 opcode_cell = self._crop_text(
-                    page, command_right, top, opcode_right, bottom
+                    page, command_right, top, opcode_right, bottom, words
                 )
                 parameters = self._crop_text(
-                    page, opcode_right, top, params_right, bottom
+                    page, opcode_right, top, params_right, bottom, words
                 )
                 description = self._crop_text(
-                    page, params_right, top, right, bottom
+                    page, params_right, top, right, bottom, words
                 )
                 opcode = opcode_word["text"]
                 command = self._normalize_command_name(command)
@@ -378,14 +405,30 @@ class LR1110PDFParser:
 
     @staticmethod
     def _crop_text(
-        page: Any, x0: float, top: float, x1: float, bottom: float
+        page: Any,
+        x0: float,
+        top: float,
+        x1: float,
+        bottom: float,
+        words: list[dict[str, Any]] | None = None,
     ) -> str:
         if x1 <= x0 or bottom <= top:
             return ""
-        text = page.crop((x0, top, x1, bottom)).extract_text(
-            x_tolerance=2, y_tolerance=3
+        candidates = words or page.extract_words(
+            x_tolerance=2,
+            y_tolerance=3,
+            keep_blank_chars=False,
         )
-        return " ".join((text or "").split())
+        selected = [
+            word
+            for word in candidates
+            if x0 <= (float(word["x0"]) + float(word["x1"])) / 2 < x1
+            and top
+            <= (float(word["top"]) + float(word["bottom"])) / 2
+            < bottom
+        ]
+        selected.sort(key=lambda item: (round(float(item["top"]), 1), item["x0"]))
+        return " ".join(str(word["text"]) for word in selected)
 
     @staticmethod
     def _normalize_command_name(value: str) -> str:
@@ -494,18 +537,26 @@ class LR1110PDFParser:
     def _parse_parameters(raw: str) -> list[Parameter]:
         if not raw or raw.strip("- ").lower() in {"", "none", "n/a"}:
             return []
-        chunks = re.split(r"\s*,\s*|\s+(?=[A-Z][A-Za-z0-9_]*(?:\(|\[))", raw)
         parameters: list[Parameter] = []
         seen: set[str] = set()
-        for chunk in chunks:
-            chunk = chunk.strip()
-            if not chunk or chunk == "---":
-                continue
-            name_match = re.match(r"([A-Za-z][A-Za-z0-9_]*)", chunk)
-            if not name_match:
-                continue
-            name = name_match.group(1)
+        for match in re.finditer(
+            r"([A-Za-z][A-Za-z0-9_]*)"
+            r"(?:\([^)]*\)|\[[^\]]*\])?",
+            raw,
+        ):
+            token = match.group(0)
+            name = match.group(1)
             if name not in seen:
-                parameters.append(Parameter(name=name, raw=chunk))
+                parameters.append(Parameter(name=name, raw=token))
                 seen.add(name)
         return parameters
+
+
+class LR20xxPDFParser(LR1110PDFParser):
+    """Parser profile for the LR2021/LR2022/LR2012 datasheet family.
+
+    LR20xx summary tables encode row separators as PDF line objects, whereas
+    the LR1110 guide primarily uses shaded rectangles. The shared extraction
+    pipeline now handles both primitives; this named profile keeps automatic
+    routing and future LR20xx-specific refinements explicit.
+    """

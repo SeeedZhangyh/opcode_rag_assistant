@@ -59,6 +59,7 @@ class RAGQueryEngine:
         glm_client: GLMClient,
         top_k: int = 5,
         max_distance: float | None = None,
+        ambiguity_distance_margin: float = 0.06,
     ) -> None:
         knowledge_paths = (
             [Path(knowledge_path)]
@@ -84,6 +85,10 @@ class RAGQueryEngine:
         self.glm_client = glm_client
         self.top_k = max(top_k, 1)
         self.max_distance = max_distance
+        self.ambiguity_distance_margin = max(
+            float(ambiguity_distance_margin),
+            0.0,
+        )
 
     def ask(
         self,
@@ -169,6 +174,22 @@ class RAGQueryEngine:
                 selected_command_id=None,
                 candidates=hits,
             )
+
+        if selected_chip is None:
+            ambiguous_commands = self._semantic_ambiguity_candidates(hits)
+            if len(ambiguous_commands) > 1:
+                self._notify(
+                    progress,
+                    "检测到多个芯片匹配，正在准备澄清",
+                )
+                return QueryResult(
+                    question=question,
+                    answer=self._format_semantic_ambiguity(
+                        ambiguous_commands
+                    ),
+                    selected_command_id=None,
+                    candidates=hits,
+                )
 
         candidates = [
             self.by_id[hit.command_id]
@@ -263,6 +284,39 @@ class RAGQueryEngine:
         if keywords:
             parts.append("检索关键词: " + " ".join(keywords))
         return "\n".join(parts)
+
+    def _semantic_ambiguity_candidates(
+        self, hits: list[SearchHit]
+    ) -> list[CommandKnowledge]:
+        if not hits:
+            return []
+        distance_limit = (
+            hits[0].distance + self.ambiguity_distance_margin
+        )
+        by_chip: dict[str, CommandKnowledge] = {}
+        for hit in hits:
+            if hit.distance > distance_limit:
+                continue
+            command = self.by_id.get(hit.command_id)
+            if command is None:
+                continue
+            by_chip.setdefault(command.chip_name.upper(), command)
+        return [by_chip[chip] for chip in sorted(by_chip)]
+
+    @staticmethod
+    def _format_semantic_ambiguity(
+        commands: list[CommandKnowledge],
+    ) -> str:
+        entries = [
+            f"- {command.chip_name}: {command.command_name} "
+            f"({command.opcode})"
+            for command in commands
+        ]
+        return (
+            "这个问题在多个芯片手册中都有相近命令。"
+            "请在问题里带上芯片型号，我就能按对应手册精确回答：\n"
+            + "\n".join(entries)
+        )
 
     def _select_with_glm(
         self, question: str, candidates: list[CommandKnowledge]

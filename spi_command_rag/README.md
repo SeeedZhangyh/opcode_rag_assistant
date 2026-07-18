@@ -1,7 +1,11 @@
 # SPI Command RAG Knowledge Assistant
 
 面向芯片 Programming Guide 的 SPI 命令知识抽取与中文 RAG 查询工具。
-当前针对 Semtech LR1110 优化，支持多芯片 PDF 增量导入。
+当前已支持 Semtech LR1110 与 LR2021，并支持多芯片 PDF 增量导入：
+
+- LR1110：84 条命令
+- LR2021：139 条命令
+- ChromaDB：223 条独立芯片命令向量
 
 ## 最简单的使用方式
 
@@ -83,8 +87,8 @@ ZHIPUAI_API_KEY=你的智谱开放平台APIKey
 ```text
 PDF
   -> Phase 1: PDF Parser
-  -> data/raw/extracted.json
-  -> data/knowledge/commands.json
+  -> data/chips/<chip>/raw/extracted.json
+  -> data/chips/<chip>/knowledge/commands.json
   -> Phase 2: GLM-5.2 中文知识增强
   -> Phase 3: Command-level Embedding + ChromaDB
   -> Phase 4: Vector Search + GLM-5.2 回答
@@ -98,8 +102,13 @@ PDF
 ```text
 读取 RX 缓存需要什么命令？
 LR1110 的 0x020E 是什么命令？
+LR2021 的 0x020E 是什么命令？
+解释 LR2021 的 SetSleep 命令
+设置 LR2021 的 LoRa 扩频因子和带宽
+使用 LR2021 发送蓝牙低功耗数据包
+读取 LR2021 的测距结果
 SetPacketType 是做什么的？
-LR1110 有多少条命令？
+当前支持几种芯片，各有多少条命令？
 你支持哪些芯片？
 你能做些什么？
 ```
@@ -111,6 +120,11 @@ LR1110 有多少条命令？
 例如把“一直发载波做测试”扩展为“连续波发射 / CW / 发射测试”，再进行
 Embedding 和向量检索。这个步骤只优化召回，不允许生成最终 Command 或
 Opcode；最终结果仍必须来自本地候选命令和 `commands.json`。
+
+问题中带芯片型号时，Chroma 会按 `chip_name` metadata 直接过滤。未带芯片
+型号且 LR1110、LR2021 都存在相近命令时，助手会列出各芯片候选并要求指定，
+不会让模型擅自选择。例如 `0x020E` 在 LR1110 中是 `SetPacketType`，在
+LR2021 中是 `SetTxTestMode`。
 
 交互界面的状态提示由真实 Pipeline 阶段驱动，不会按定时器轮播固定句子。
 根据问题类型，可能依次显示：
@@ -173,11 +187,11 @@ data/chips/
 新命令会增加；已有命令会使用新版 PDF 提取结果，并保留可复用的 GLM
 增强字段。原始 Opcode 不允许被 AI 改写。
 
-### 增加另一个芯片
+### 解析 LR2021/LR20xx 手册
 
 ```powershell
 .\.venv\Scripts\python.exe spi_command_rag\main.py phase1 `
-  --pdf D:\manuals\LR2021.pdf `
+  --pdf spi_command_rag\data\pdf\62785538.LR20xxDatasheet_V2_1.pdf `
   --chip-name LR2021 `
   --vendor Semtech
 
@@ -191,10 +205,12 @@ data/chips/
 
 不同芯片允许使用相同 Opcode，因为 Command ID、JSON 文件和增量清理范围
 都按芯片隔离。查询中带芯片型号时会直接路由到对应芯片；未带型号且存在多个
-精确匹配时，会列出所有匹配并请用户指定芯片。
+精确或相近语义匹配时，会列出各芯片候选并请用户指定芯片。
 
-当前 PDF Parser 的版式规则针对 LR1110 Programming Guide 优化。接入版式差异
-较大的新芯片手册时，需要为该手册增加或调整 Parser Profile，再执行上述流程。
+Parser 默认使用 `auto` Profile：LR1110 选择 `lr1110`，LR2021/LR2022/LR2012
+选择 `lr20xx`。也可以通过 `--parser-profile lr1110` 或
+`--parser-profile lr20xx` 显式指定。LR20xx Profile 已针对 81–94 页命令索引、
+PDF line row separator、小写参数名与 97–225 页详情章节进行验证。
 
 执行一次查询并输出 JSON：
 
@@ -207,3 +223,14 @@ data/chips/
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s spi_command_rag\tests -v
 ```
+
+完整测试会解析两份真实 PDF。当前共 24 项离线/集成测试。
+
+运行需要 GLM 与 Embedding API 的双芯片端到端案例：
+
+```powershell
+.\.venv\Scripts\python.exe -m spi_command_rag.scripts.validate_dual_chip_queries
+```
+
+该脚本覆盖 LR2021 的 FIFO、睡眠、LoRa、BLE、Wi-SUN、RTToF、OOK、Z-Wave、
+OQPSK，以及 LR1110 原有的 RX 缓存、AES Key、清空接收缓存和 CW 发射案例。
