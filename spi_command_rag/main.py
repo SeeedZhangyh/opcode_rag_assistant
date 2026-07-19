@@ -504,6 +504,7 @@ def run_chat(
         "按 Ctrl+C 也可退出。"
     )
     exit_words = {"exit", "quit", "q", "退出"}
+    previous_result = None
 
     while True:
         try:
@@ -523,7 +524,11 @@ def run_chat(
                 enabled=(output_func is print and sys.stdout.isatty()),
                 initial_message="正在理解你的问题",
             ) as status:
-                result = engine.ask(question, progress=status.update)
+                result = engine.ask(
+                    question,
+                    progress=status.update,
+                    previous_result=previous_result,
+                )
         except KeyboardInterrupt:
             output_func(f"\n{ASSISTANT_NAME} 已退出，下次见！")
             return 0
@@ -534,6 +539,7 @@ def run_chat(
             )
             continue
 
+        previous_result = result
         output_func(f"\n{ASSISTANT_NAME}>\n{result.answer}")
 
 

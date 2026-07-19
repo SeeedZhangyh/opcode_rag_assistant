@@ -437,21 +437,33 @@ class LaterPhaseTests(unittest.TestCase):
                 path_2021, merge=False
             )
             store = FakeStore()
+            provider = RecordingProvider()
+            glm = FakeGLM({})
             engine = RAGQueryEngine(
                 knowledge_path=[path_1110, path_2021],
-                embedding_provider=HashTestEmbeddingProvider(32),
+                embedding_provider=provider,
                 store=store,
-                glm_client=FakeGLM({}),
+                glm_client=glm,
             )
 
             ambiguous = engine.ask("0x020E 是什么命令？")
             scoped = engine.ask("LR2021 的 0x020E 是什么命令？")
+            exact_follow_up = engine.ask(
+                "2021",
+                previous_result=ambiguous,
+            )
 
             self.assertIn("多个芯片", ambiguous.answer)
             self.assertIn("LR1110: SetPacketType", ambiguous.answer)
             self.assertIn("LR2021: OtherPacketType", ambiguous.answer)
             self.assertIn("芯片:\nLR2021", scoped.answer)
             self.assertIn("OtherPacketType", scoped.answer)
+            self.assertEqual(
+                exact_follow_up.selected_command_id,
+                lr2021.command_id,
+            )
+            self.assertEqual(glm.calls, 0)
+            self.assertEqual(provider.queries, [])
 
             store.hits = [
                 SearchHit(
@@ -468,9 +480,58 @@ class LaterPhaseTests(unittest.TestCase):
                 ),
             ]
             semantic = engine.ask("配置数据包类型")
+            calls_after_ambiguity = glm.calls
+            queries_after_ambiguity = list(provider.queries)
+            semantic_follow_up = engine.ask(
+                "2021",
+                previous_result=semantic,
+            )
             self.assertIn("多个芯片手册", semantic.answer)
             self.assertIn("LR1110: SetPacketType", semantic.answer)
             self.assertIn("LR2021: OtherPacketType", semantic.answer)
+            self.assertEqual(
+                semantic_follow_up.selected_command_id,
+                lr2021.command_id,
+            )
+            self.assertEqual(glm.calls, calls_after_ambiguity)
+            self.assertEqual(provider.queries, queries_after_ambiguity)
+
+    def test_bare_model_number_prompts_if_opcode_also_exists(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            command = type(self.by_name["SetPacketType"]).from_dict(
+                self.by_name["SetPacketType"].to_dict()
+            )
+            command.chip_name = "LR2021"
+            command.command_id = "LR2021_CMD_2021"
+            command.command_name = "Synthetic2021Command"
+            command.opcode = "0x2021"
+            knowledge_path = directory / "lr2021.json"
+            CommandKnowledgeDatabase(commands=[command]).save(
+                knowledge_path,
+                merge=False,
+            )
+            engine = RAGQueryEngine(
+                knowledge_path=knowledge_path,
+                embedding_provider=HashTestEmbeddingProvider(32),
+                store=FakeStore(),
+                glm_client=FakeGLM({}),
+            )
+
+            ambiguous = engine.ask("2021是什么命令？")
+            explicit_opcode = engine.ask(
+                "0x2021是什么命令？",
+                previous_result=ambiguous,
+            )
+
+            self.assertIn("芯片 LR2021", ambiguous.answer)
+            self.assertIn("Opcode 0x2021", ambiguous.answer)
+            self.assertIn("请补充完整意图", ambiguous.answer)
+            self.assertEqual(
+                explicit_opcode.selected_command_id,
+                "LR2021_CMD_2021",
+            )
+            self.assertIn("Command:\nSynthetic2021Command", explicit_opcode.answer)
 
 
 if __name__ == "__main__":

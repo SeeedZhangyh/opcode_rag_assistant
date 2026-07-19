@@ -129,7 +129,8 @@ class MultiChipCatalogTests(unittest.TestCase):
         self.assertIn("LR2021（139 条命令）", answer)
 
     def test_same_opcode_is_disambiguated_by_chip(self) -> None:
-        ambiguous = self.engine.ask("0x020E 是什么命令？").answer
+        ambiguous_result = self.engine.ask("0x020E 是什么命令？")
+        ambiguous = ambiguous_result.answer
         lr1110 = self.engine.ask("LR1110 的 0x020E 是什么命令？").answer
         lr2021 = self.engine.ask("LR2021 的 0x020E 是什么命令？").answer
 
@@ -137,6 +138,37 @@ class MultiChipCatalogTests(unittest.TestCase):
         self.assertIn("LR2021: SetTxTestMode", ambiguous)
         self.assertIn("Command:\nSetPacketType", lr1110)
         self.assertIn("Command:\nSetTxTestMode", lr2021)
+
+    def test_numeric_chip_alias_and_follow_up_select_lr2021(self) -> None:
+        for question in (
+            "2021中，0x0208是什么命令？",
+            "在2021中0x0208是什么命令",
+            "lora2021中0x0208是什么命令",
+        ):
+            with self.subTest(question=question):
+                result = self.engine.ask(question)
+                self.assertEqual(
+                    result.selected_command_id,
+                    "LR2021_CMD_0208",
+                )
+                self.assertIn("芯片:\nLR2021", result.answer)
+                self.assertIn("Command:\nGetPacketType", result.answer)
+
+        ambiguous = self.engine.ask("0x0208是什么命令？")
+        follow_up = self.engine.ask(
+            "2021中",
+            previous_result=ambiguous,
+        )
+
+        self.assertEqual(
+            ambiguous.clarification_chips,
+            ("LR1110", "LR2021"),
+        )
+        self.assertEqual(
+            follow_up.selected_command_id,
+            "LR2021_CMD_0208",
+        )
+        self.assertIn("Command:\nGetPacketType", follow_up.answer)
 
 
 if __name__ == "__main__":

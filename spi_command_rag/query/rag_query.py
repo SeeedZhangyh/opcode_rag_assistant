@@ -34,6 +34,8 @@ class QueryResult:
     answer: str
     selected_command_id: str | None
     candidates: list[SearchHit]
+    clarification_chips: tuple[str, ...] = ()
+    clarification_command_ids: tuple[str, ...] = ()
 
 
 ANSWER_SYSTEM_PROMPT = """你是芯片 SPI 专家。你的任务只是在候选命令中选择最能回答用户问题的一条。
@@ -94,11 +96,35 @@ class RAGQueryEngine:
         self,
         question: str,
         progress: ProgressCallback | None = None,
+        previous_result: QueryResult | None = None,
     ) -> QueryResult:
         question = " ".join(question.split())
         if not question:
             raise ValueError("Question cannot be empty")
         self._notify(progress, "正在理解你的问题")
+        clarified_command = self._command_from_previous_clarification(
+            question,
+            previous_result,
+        )
+        if clarified_command is not None:
+            self._notify(progress, "已从上一轮候选中确认对应芯片命令")
+            return QueryResult(
+                question=question,
+                answer=self._format_answer(clarified_command),
+                selected_command_id=clarified_command.command_id,
+                candidates=(
+                    previous_result.candidates
+                    if previous_result is not None
+                    else []
+                ),
+            )
+        resolved_question = self._resolve_chip_follow_up(
+            question,
+            previous_result,
+        )
+        if resolved_question != question:
+            question = resolved_question
+            self._notify(progress, "已识别你选择的芯片，正在继续上一问题")
 
         basic_answer = self._answer_basic_question(question)
         if basic_answer is not None:
@@ -106,6 +132,22 @@ class RAGQueryEngine:
             return QueryResult(
                 question=question,
                 answer=basic_answer,
+                selected_command_id=None,
+                candidates=[],
+            )
+
+        chip_opcode_conflict = self._bare_chip_opcode_conflict(question)
+        if chip_opcode_conflict is not None:
+            chip, opcode = chip_opcode_conflict
+            self._notify(progress, "检测到型号与 Opcode 可能重合，正在请求确认")
+            return QueryResult(
+                question=question,
+                answer=(
+                    f"“{chip.removeprefix('LR')}”既可能表示芯片 {chip}，"
+                    f"也可能表示 Opcode {opcode}。"
+                    f"如果指 Opcode，请输入“{opcode}”；"
+                    f"如果指芯片，请补充完整意图，例如“{chip} 的校准命令”。"
+                ),
                 selected_command_id=None,
                 candidates=[],
             )
@@ -136,6 +178,26 @@ class RAGQueryEngine:
                     else None
                 ),
                 candidates=[],
+                clarification_chips=(
+                    tuple(
+                        sorted(
+                            {
+                                command.chip_name.upper()
+                                for command in exact_commands
+                            }
+                        )
+                    )
+                    if len(exact_commands) > 1
+                    else ()
+                ),
+                clarification_command_ids=(
+                    tuple(
+                        command.command_id
+                        for command in exact_commands
+                    )
+                    if len(exact_commands) > 1
+                    else ()
+                ),
             )
         if len(chip_filter) > 1:
             self._notify(progress, "检测到多个芯片，正在准备澄清")
@@ -148,6 +210,7 @@ class RAGQueryEngine:
                 ),
                 selected_command_id=None,
                 candidates=[],
+                clarification_chips=tuple(sorted(chip_filter)),
             )
 
         self._notify(progress, "正在提炼检索关键词")
@@ -189,6 +252,18 @@ class RAGQueryEngine:
                     ),
                     selected_command_id=None,
                     candidates=hits,
+                    clarification_chips=tuple(
+                        sorted(
+                            {
+                                command.chip_name.upper()
+                                for command in ambiguous_commands
+                            }
+                        )
+                    ),
+                    clarification_command_ids=tuple(
+                        command.command_id
+                        for command in ambiguous_commands
+                    ),
                 )
 
         candidates = [
@@ -549,14 +624,145 @@ class RAGQueryEngine:
         )
         return f"我目前支持：{summary}。后续导入新芯片手册后会自动加入这里。"
 
+    def _command_from_previous_clarification(
+        self,
+        question: str,
+        previous_result: QueryResult | None,
+    ) -> CommandKnowledge | None:
+        if previous_result is None:
+            return None
+        command_ids = tuple(
+            getattr(previous_result, "clarification_command_ids", ())
+        )
+        if not command_ids:
+            return None
+        requested_chips = self._requested_chip_names(question)
+        if (
+            len(requested_chips) != 1
+            or not self._is_chip_selection_only(
+                question,
+                requested_chips[0],
+            )
+        ):
+            return None
+        matching_commands = [
+            command
+            for command_id in command_ids
+            if (command := self.by_id.get(command_id)) is not None
+            and command.chip_name.upper() == requested_chips[0]
+        ]
+        return matching_commands[0] if len(matching_commands) == 1 else None
+
+    def _resolve_chip_follow_up(
+        self,
+        question: str,
+        previous_result: QueryResult | None,
+    ) -> str:
+        if previous_result is None:
+            return question
+        pending_chips = tuple(
+            getattr(previous_result, "clarification_chips", ())
+        )
+        if not pending_chips:
+            return question
+        requested_chips = self._requested_chip_names(question)
+        if (
+            len(requested_chips) != 1
+            or requested_chips[0] not in pending_chips
+            or not self._is_chip_selection_only(
+                question,
+                requested_chips[0],
+            )
+        ):
+            return question
+        return f"{requested_chips[0]} {previous_result.question}"
+
+    @staticmethod
+    def _is_chip_selection_only(question: str, chip: str) -> bool:
+        if len(question) > 32:
+            return False
+        digits = "".join(re.findall(r"\d+", chip))
+        if not digits:
+            return False
+        remainder = re.sub(
+            rf"(?i)(?<![a-z0-9])(?:lr|lora)?\s*[-_]?\s*"
+            rf"{re.escape(digits)}(?![a-z0-9])",
+            "",
+            question,
+        )
+        remainder = re.sub(r"[\s,，。！？?、:：;；_\-]+", "", remainder)
+        filler_phrases = (
+            "我说的是",
+            "指的是",
+            "说的是",
+            "选择",
+            "就是",
+            "芯片型号",
+            "芯片",
+            "型号",
+            "这款",
+            "那款",
+            "这个",
+            "那个",
+            "请查",
+            "查询",
+            "选",
+            "在",
+            "中",
+            "里",
+            "上",
+            "的",
+        )
+        for phrase in filler_phrases:
+            remainder = remainder.replace(phrase, "")
+        return not remainder
+
+    def _bare_chip_opcode_conflict(
+        self,
+        question: str,
+    ) -> tuple[str, str] | None:
+        if re.search(r"(?i)(?:lr|lora)\s*[-_]?\s*\d+", question):
+            return None
+        normalized = re.sub(r"\s+", "", question).casefold()
+        reverse_lookup_terms = (
+            "什么命令",
+            "哪个命令",
+            "哪条命令",
+            "什么指令",
+            "哪个指令",
+            "opcode",
+            "操作码",
+        )
+        if not any(term in normalized for term in reverse_lookup_terms):
+            return None
+        for chip in self.supported_chips:
+            digits = "".join(re.findall(r"\d+", chip))
+            if len(digits) != 4:
+                continue
+            if not re.search(
+                rf"(?i)(?<![a-z0-9]){re.escape(digits)}"
+                rf"(?![a-z0-9])",
+                question,
+            ):
+                continue
+            opcode = f"0x{digits.upper()}"
+            if any(
+                command.opcode.upper() == opcode.upper()
+                for command in self.database.commands
+            ):
+                return chip, opcode
+        return None
+
     def _requested_chip_names(self, question: str) -> list[str]:
         supported_aliases: dict[str, str] = {}
+        digit_aliases: dict[str, str] = {}
         for chip in self.supported_chips:
             normalized = re.sub(r"[^a-z0-9]", "", chip.casefold())
             supported_aliases[normalized] = chip
             digits = "".join(re.findall(r"\d+", normalized))
             if digits:
                 supported_aliases[f"lora{digits}"] = chip
+                digit_aliases[digits] = chip
 
         normalized_question = re.sub(
             r"[^a-z0-9]", "", question.casefold()
@@ -564,6 +770,14 @@ class RAGQueryEngine:
         found: list[str] = []
         for alias, chip in supported_aliases.items():
             if alias and alias in normalized_question and chip not in found:
+                found.append(chip)
+
+        for digits, chip in digit_aliases.items():
+            if re.search(
+                rf"(?i)(?<![a-z0-9]){re.escape(digits)}"
+                rf"(?![a-z0-9])",
+                question,
+            ) and chip not in found:
                 found.append(chip)
 
         for match in re.finditer(
