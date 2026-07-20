@@ -10,7 +10,7 @@ from opcode_rag_assistant.parser.pdf_parser import LR1110PDFParser
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-PDF_PATH = PROJECT_DIR / "data" / "pdf" / "LR1110.pdf"
+PDF_PATH = PROJECT_DIR / "data" / "pdf" / "62740771.LR1110_UM_V2.3.pdf"
 
 
 @unittest.skipUnless(PDF_PATH.is_file(), "LR1110 integration PDF is not present")
@@ -36,9 +36,9 @@ class LR1110Phase1IntegrationTests(unittest.TestCase):
     def test_links_index_and_detail_pages(self) -> None:
         command = self.by_name["ReadBuffer8"]
         reference = command.document_reference
-        self.assertEqual(reference.index_page, 119)
-        self.assertEqual(reference.detail_section, "3.6.5")
-        self.assertEqual(reference.detail_page_start, 29)
+        self.assertEqual(reference.index_page, 124)
+        self.assertEqual(reference.detail_section, "3.7.5")
+        self.assertEqual(reference.detail_page_start, 35)
         self.assertIn("radio RX buffer", command.description_en)
 
     def test_phase1_has_no_ai_generated_fields(self) -> None:
@@ -58,7 +58,7 @@ class LR1110Phase1IntegrationTests(unittest.TestCase):
             )
             raw = json.loads(raw_path.read_text(encoding="utf-8"))
             knowledge = json.loads(knowledge_path.read_text(encoding="utf-8"))
-            self.assertEqual(raw["source"]["page_count"], 130)
+            self.assertEqual(raw["source"]["page_count"], 143)
             self.assertEqual(
                 len(knowledge["commands"]), len(self.result.commands)
             )

@@ -4,7 +4,7 @@
 
 默认配置使用：
 
-- `LR1110.pdf`
+- `62740771.LR1110_UM_V2.3.pdf`
 - `62785538.LR20xxDatasheet_V2_1.pdf`
 
 将合法获取的手册放到本目录后，通过 `phase1 --pdf ... --chip-name ...`

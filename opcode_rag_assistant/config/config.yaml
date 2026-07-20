@@ -7,7 +7,7 @@ chip:
   vendor: Semtech
 
 paths:
-  pdf: data/pdf/LR1110.pdf
+  pdf: data/pdf/62740771.LR1110_UM_V2.3.pdf
   chips_root: data/chips
 
 parser:

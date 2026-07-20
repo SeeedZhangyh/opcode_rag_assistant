@@ -270,6 +270,12 @@ def _glm_client(config: dict[str, Any]) -> GLMClient:
 
 
 def _embedding_api_client(config: dict[str, Any]) -> GLMClient:
+    try:
+        from dotenv import load_dotenv
+    except ModuleNotFoundError:
+        pass
+    else:
+        load_dotenv(PROJECT_DIR / ".env", override=False)
     embedding = config.get("embedding", {})
     if not isinstance(embedding, dict):
         raise ValueError("embedding configuration must be a YAML mapping")

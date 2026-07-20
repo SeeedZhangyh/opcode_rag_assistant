@@ -125,7 +125,7 @@ class MultiChipCatalogTests(unittest.TestCase):
 
     def test_catalog_reports_both_chips_and_counts(self) -> None:
         answer = self.engine.ask("当前支持几种芯片，各有多少条命令？").answer
-        self.assertIn("LR1110（84 条命令）", answer)
+        self.assertIn("LR1110（146 条命令）", answer)
         self.assertIn("LR2021（139 条命令）", answer)
 
     def test_same_opcode_is_disambiguated_by_chip(self) -> None:

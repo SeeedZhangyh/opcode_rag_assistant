@@ -4,7 +4,7 @@
 
 当前内置知识库：
 
-- Semtech LR1110：84 条命令
+- Semtech LR1110：146 条命令（User Manual Rev 2.3）
 - Semtech LR2021：139 条命令
 
 ## 背景
@@ -443,7 +443,7 @@ LR1110：
 
 ```powershell
 .\.venv\Scripts\python.exe opcode_rag_assistant\main.py phase1 `
-  --pdf opcode_rag_assistant\data\pdf\LR1110.pdf `
+  --pdf opcode_rag_assistant\data\pdf\62740771.LR1110_UM_V2.3.pdf `
   --chip-name LR1110 `
   --parser-profile lr1110
 ```

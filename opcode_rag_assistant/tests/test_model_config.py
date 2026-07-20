@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from opcode_rag_assistant.extractor.glm_client import GLMClient, GLMConfig
@@ -9,6 +11,33 @@ from opcode_rag_assistant.main import _embedding_api_client, _glm_client
 
 
 class ModelConfigurationTests(unittest.TestCase):
+    def test_embedding_client_loads_project_dotenv(self) -> None:
+        variable = "OPCODE_RAG_TEST_EMBEDDING_KEY"
+        os.environ.pop(variable, None)
+        config = {
+            "embedding": {
+                "provider": "openai_compatible",
+                "api_key_env": variable,
+                "base_url": "https://embedding.example.com/v1",
+                "model": "test-embedding",
+            }
+        }
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                project_dir = Path(temp)
+                (project_dir / ".env").write_text(
+                    f"{variable}=dotenv-key\n",
+                    encoding="utf-8",
+                )
+                with patch(
+                    "opcode_rag_assistant.main.PROJECT_DIR",
+                    project_dir,
+                ):
+                    client = _embedding_api_client(config)
+            self.assertEqual(client.api_key, "dotenv-key")
+        finally:
+            os.environ.pop(variable, None)
+
     def test_openai_compatible_relay_omits_vendor_only_fields(self) -> None:
         captured: dict = {}
 
