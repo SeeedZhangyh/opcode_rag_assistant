@@ -354,7 +354,74 @@ You> 2021
 第二轮会直接从上一轮候选选择 LR2021，不会重复调用 GLM、DeepSeek、Embedding
 或 Chroma。
 
-## 使用案例
+## 实际使用案例
+
+
+
+```powershell
+H:\code\rag_assistant>.\.venv\Scripts\python.exe opcode_rag_assistant\main.py
+Opcode RAG Assistant 正在启动，请稍候...
+Opcode RAG Assistant 已启动，嗨，我已经准备好啦！
+你可以查询命令功能、Command、Opcode、参数和 PDF 位置。
+输入 help 查看能力，输入 exit、quit 或“退出”结束，按 Ctrl+C 也可退出。
+
+You> 0x050d是什么命令
+
+Opcode RAG Assistant>
+芯片:
+LR1110
+
+Command:
+CryptoSetParam
+
+Opcode:
+0x050D
+
+功能:
+该命令将特定参数设置到加密引擎RAM中。
+
+参数:
+输入: ParamID, Data；输出: Stat1, CEStatus
+
+PDF章节:
+Section 12.3.12, Page 114
+
+小提示：还可以继续问我相关命令 CryptoGetParam。
+
+You> 我想设置lr为发射模式该用什么命令
+
+Opcode RAG Assistant>
+这个问题在多个芯片手册中都有相近命令。请在问题里带上芯片型号，我就能按对应手册精确回答：
+- LR1110: SetTx (0x020A)
+- LR2021: SetTxParams (0x0203)
+
+You> lr2021
+
+Opcode RAG Assistant>
+芯片:
+LR2021
+
+Command:
+SetTxParams
+
+Opcode:
+0x0203
+
+功能:
+SetTxParams命令设置功率放大器（PA）的发射（Tx）功率和斜坡时间。在使用此命令之前，必须调用SetPaConfig命令，因为它配置相关寄存器并确保针对特定PA配置正确设置功率。请参阅SetPaConfig命令，因为根据PA供电选项的不同，功率存在限制。
+
+参数:
+输入: tx_power, ramp_time
+
+PDF章节:
+Section 7.4.3, Page 140
+
+小提示：还可以继续问我相关命令 SetPaConfig、SelPa。
+
+You>
+Opcode RAG Assistant 已退出，下次见！
+
+```
 
 
 
@@ -449,3 +516,11 @@ data/chips/<chip>/knowledge/commands.json
 - `commands.json` 保留原始 Command、Opcode 和 PDF 引用。
 - AI 不得选择候选集之外的命令，也不得修改命令名或 Opcode。
 - 对知识库没有可靠依据的问题会明确说明，不会编造答案。
+
+
+
+## 扩展和启示
+
+1.完整pdf理解和知识库对话。
+
+2.扩展适用于UART，AT串口的指令。
