@@ -1,0 +1,34 @@
+# Python environments and caches
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Editors and local agent metadata
+.idea/
+.vscode/
+.agents/
+.codex/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local inputs and generated RAG artifacts
+*/data/pdf/*.pdf
+opcode_rag_assistant/data/chips/*/knowledge/command_embedding.json
+opcode_rag_assistant/data/knowledge/
+opcode_rag_assistant/data/raw/
+opcode_rag_assistant/vector/chroma_db/
+tmp/
