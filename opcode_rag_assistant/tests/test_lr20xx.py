@@ -170,6 +170,40 @@ class MultiChipCatalogTests(unittest.TestCase):
         )
         self.assertIn("Command:\nGetPacketType", follow_up.answer)
 
+    def test_tx_mode_intent_is_not_confused_with_tx_parameters(self) -> None:
+        for question in (
+            "我想设置 lora 为发射模式，该用什么命令？",
+            "lora 设置为发射的时候用什么命令？",
+        ):
+            with self.subTest(question=question):
+                ambiguous = self.engine.ask(question)
+                self.assertIn("LR1110: SetTx (0x020A)", ambiguous.answer)
+                self.assertIn("LR2021: SetTx (0x020D)", ambiguous.answer)
+                self.assertNotIn("SetTxParams", ambiguous.answer)
+                self.assertEqual(
+                    ambiguous.clarification_command_ids,
+                    ("LR1110_CMD_020A", "LR2021_CMD_020D"),
+                )
+
+        follow_up = self.engine.ask("2021", previous_result=ambiguous)
+        self.assertEqual(follow_up.selected_command_id, "LR2021_CMD_020D")
+        self.assertIn("Command:\nSetTx", follow_up.answer)
+        self.assertIn("Opcode:\n0x020D", follow_up.answer)
+
+        scoped = self.engine.ask("LR2021 如何进入 Tx 模式？")
+        self.assertEqual(scoped.selected_command_id, "LR2021_CMD_020D")
+        self.assertIn("Command:\nSetTx", scoped.answer)
+
+    def test_tx_parameter_question_does_not_trigger_tx_mode_intent(self) -> None:
+        result = self.engine.ask("LR2021 怎么设置发射功率和 ramp time？")
+        self.assertIsNone(result.selected_command_id)
+        self.assertNotIn("Command:\nSetTx", result.answer)
+
+        exact = self.engine.ask("LR2021 的 SetTxParams 是什么命令？")
+        self.assertEqual(exact.selected_command_id, "LR2021_CMD_0203")
+        self.assertIn("Command:\nSetTxParams", exact.answer)
+        self.assertIn("Opcode:\n0x0203", exact.answer)
+
 
 if __name__ == "__main__":
     unittest.main()

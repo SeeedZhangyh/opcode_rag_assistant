@@ -393,7 +393,7 @@ You> 我想设置lr为发射模式该用什么命令
 Opcode RAG Assistant>
 这个问题在多个芯片手册中都有相近命令。请在问题里带上芯片型号，我就能按对应手册精确回答：
 - LR1110: SetTx (0x020A)
-- LR2021: SetTxParams (0x0203)
+- LR2021: SetTx (0x020D)
 
 You> lr2021
 
@@ -402,21 +402,21 @@ Opcode RAG Assistant>
 LR2021
 
 Command:
-SetTxParams
+SetTx
 
 Opcode:
-0x0203
+0x020D
 
 功能:
-SetTxParams命令设置功率放大器（PA）的发射（Tx）功率和斜坡时间。在使用此命令之前，必须调用SetPaConfig命令，因为它配置相关寄存器并确保针对特定PA配置正确设置功率。请参阅SetPaConfig命令，因为根据PA供电选项的不同，功率存在限制。
+SetTx 命令激活无线电的 Tx 模式，启动 RF 数据包传输，并使用指定的 tx_timeout 值启动 RTC。
 
 参数:
-输入: tx_power, ramp_time
+输入: tx_timeout
 
 PDF章节:
-Section 7.4.3, Page 140
+Section 6.3.6, Page 102
 
-小提示：还可以继续问我相关命令 SetPaConfig、SelPa。
+小提示：还可以继续问我相关命令 SetRxTxFallbackMode、SetRx、SetDefaultRxTxTimeout。
 
 You>
 Opcode RAG Assistant 已退出，下次见！

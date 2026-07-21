@@ -43,12 +43,16 @@ class QueryResult:
 
 ANSWER_SYSTEM_PROMPT = """你是芯片 SPI 专家。你的任务只是在候选命令中选择最能回答用户问题的一条。
 不得创建候选列表中不存在的 Command 或 Opcode。
+必须严格区分“执行/进入某个工作模式”和“配置该模式的参数”。例如，用户要求进入或启动 Tx
+模式时，只能选择真正激活 Tx 的命令，不能选择仅配置发射功率、斜坡时间或其他 Tx 参数的命令。
 如果候选证据不足，answer_found 必须为 false。
 只输出 JSON，不要输出解释。"""
 
 SEARCH_REWRITE_SYSTEM_PROMPT = """你是芯片命令检索分析器。
 请理解用户真正想完成的芯片操作，并将口语、缩写和中英文混合表达改写为适合检索 Programming Guide 的短语。
 只做语义归一化和同义表达扩展，不得猜测用户没有提供的 Command、Opcode、寄存器值或芯片型号。
+必须保留“进入/启动工作模式”和“配置模式参数”的区别，不得把“进入 Tx 模式”改写为
+“设置 Tx 功率或发射参数”。
 例如：“一直发 cw”可以归一化为“连续波发射 CW”，“读 fifo”可以归一化为“读取接收缓冲区 RX FIFO”。
 只输出 JSON，不要回答用户问题。"""
 
@@ -170,6 +174,11 @@ class RAGQueryEngine:
         chip_filter = set(requested_chips)
 
         exact_commands = self._find_exact_commands(question, chip_filter)
+        if not exact_commands:
+            exact_commands = self._find_operation_intent_commands(
+                question,
+                chip_filter,
+            )
         if exact_commands:
             self._notify(progress, "已识别精确信息，正在匹配命令")
             return QueryResult(
@@ -839,6 +848,92 @@ class RAGQueryEngine:
                 if len(command.command_name) == longest
             ],
             key=lambda item: (item.chip_name, item.command_name),
+        )
+
+    def _find_operation_intent_commands(
+        self,
+        question: str,
+        chip_filter: set[str],
+    ) -> list[CommandKnowledge]:
+        """Resolve explicit mode transitions before semantic retrieval.
+
+        Commands such as SetTx and SetTxParams are intentionally close in
+        natural-language and embedding space, but they are not interchangeable.
+        An explicit request to enter Tx mode must select the command that
+        activates Tx, never the command that only configures PA parameters.
+        """
+        if not self._is_tx_mode_activation_question(question):
+            return []
+        return sorted(
+            [
+                command
+                for command in self.database.commands
+                if command.command_name.casefold() == "settx"
+                and (
+                    not chip_filter
+                    or command.chip_name.upper() in chip_filter
+                )
+            ],
+            key=lambda item: (item.chip_name, item.command_name),
+        )
+
+    @staticmethod
+    def _is_tx_mode_activation_question(question: str) -> bool:
+        normalized = re.sub(r"\s+", "", question).casefold()
+        parameter_terms = (
+            "发射功率",
+            "发送功率",
+            "发射参数",
+            "发送参数",
+            "tx参数",
+            "tx功率",
+            "txpower",
+            "ramp",
+            "斜坡",
+            "pa参数",
+        )
+        if any(term in normalized for term in parameter_terms):
+            return False
+
+        targets = ("发射模式", "发送模式", "tx模式", "txmode")
+        transition_terms = (
+            "设置",
+            "设置为",
+            "设为",
+            "置为",
+            "置于",
+            "进入",
+            "切换到",
+            "切换为",
+            "启动",
+            "开启",
+            "开始",
+        )
+        if any(target in normalized for target in targets) and any(
+            term in normalized for term in transition_terms
+        ):
+            return True
+
+        if re.search(
+            r"(?:设置|设|置).{0,12}(?:为|成|到|于)"
+            r"(?:发射|发送|tx)(?:模式)?",
+            normalized,
+        ):
+            return True
+
+        if re.search(
+            r"(?:进入|切换到|切换为|启动|开启|开始).{0,12}"
+            r"(?:发射|发送|tx)(?:模式)?",
+            normalized,
+        ):
+            return True
+
+        return bool(
+            re.search(
+                r"\b(?:enter|switch(?:to)?|set(?:to)?|put(?:into)?|start)"
+                r"(?:the)?(?:radio)?(?:in|to)?tx(?:mode)?\b",
+                normalized,
+            )
         )
 
     def _format_exact_matches(
