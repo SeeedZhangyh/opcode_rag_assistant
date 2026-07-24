@@ -16,14 +16,16 @@ from opcode_rag_assistant.database.command_schema import (
 )
 
 
-OPCODE_RE = re.compile(r"^0x[0-9A-Fa-f]{4}$")
+OPCODE_RE = re.compile(r"^0x[0-9A-Fa-f]{2}(?:[0-9A-Fa-f]{2})?$")
 SECTION_RE = re.compile(
     r"^(?P<section>\d+(?:\.\d+)+)\s+"
-    r"(?P<title>[A-Za-z][A-Za-z0-9_ /()&-]+?)\s*$"
+    r"(?P<title>[A-Za-z][A-Za-z0-9_ /(),&-]+?)\s*$"
 )
 TABLE_CAPTION_RE = re.compile(r"^Table\s+\d+(?:-\d+)?\s*:", re.IGNORECASE)
 FOOTER_RE = re.compile(
-    r"^(?:LR1110|User Manual|UM\.LR1110|www\.semtech\.com|\d+\s+of\s+\d+|Semtech)$",
+    r"^(?:LR1110|SX1261/2|User Manual|Data Sheet|UM\.LR1110|"
+    r"DS\.SX1261-2\.W\.APP|Rev\s+\d+(?:\.\d+)?|Dec\s+\d{4}|"
+    r"www\.semtech\.com|\d+\s+of\s+\d+|Semtech)$",
     re.IGNORECASE,
 )
 
@@ -55,7 +57,7 @@ class LR1110PDFParser:
 
     The LR1110 command index uses shaded cells without complete ruling lines.
     Generic table extraction therefore often returns only the header.  This
-    parser anchors each logical row on its exact 16-bit opcode and uses the
+    parser anchors each logical row on its exact 8-bit or 16-bit opcode and uses the
     detected header positions to recover the four index columns.
     """
 
@@ -89,11 +91,11 @@ class LR1110PDFParser:
                 lines = self._clean_lines(text)
                 title = self._detect_page_title(lines)
                 new_category = self._detect_category(lines)
-                if new_category:
-                    category = new_category
 
                 tables = self._extract_generic_tables(page)
                 command_rows = self._extract_command_index(page, page_number, category)
+                if new_category:
+                    category = new_category
                 if command_rows:
                     index_rows.extend(command_rows)
                     tables.append(
@@ -243,11 +245,22 @@ class LR1110PDFParser:
                 else page.height - 70
             )
             header_bottom = max(item["bottom"] for item in header["words"]) + 1
+            opcode_x = header["opcode"]["x0"]
+            params_x = header["parameters"]["x0"]
+            command_right = (
+                header["command"]["x1"] + opcode_x
+            ) / 2
+            opcode_right = (
+                header["opcode"]["x1"] + params_x
+            ) / 2
             opcode_words = sorted(
                 (
                     word
                     for word in words
                     if OPCODE_RE.fullmatch(word["text"])
+                    and command_right
+                    <= (float(word["x0"]) + float(word["x1"])) / 2
+                    < opcode_right
                     and header_bottom < word["top"] < segment_end
                 ),
                 key=lambda item: (item["top"], item["x0"]),
@@ -258,16 +271,7 @@ class LR1110PDFParser:
             table_category = self._category_before_header(
                 page, header["top"], category
             )
-            opcode_x = header["opcode"]["x0"]
-            params_x = header["parameters"]["x0"]
-            description_x = header["description"]["x0"]
             left = max(0, table_left)
-            command_right = (
-                header["command"]["x1"] + opcode_x
-            ) / 2
-            opcode_right = (
-                header["opcode"]["x1"] + params_x
-            ) / 2
             params_center = (
                 header["parameters"]["x0"]
                 + header["parameters"]["x1"]
@@ -454,6 +458,9 @@ class LR1110PDFParser:
                     continue
                 title = self._normalize_command_name(match.group("title"))
                 canonical = known.get(title.lower())
+                if canonical is None and title.casefold().endswith("function"):
+                    title_without_suffix = title[: -len("Function")]
+                    canonical = known.get(title_without_suffix.lower())
                 if canonical is None:
                     continue
                 description_lines: list[str] = []
@@ -540,12 +547,13 @@ class LR1110PDFParser:
         parameters: list[Parameter] = []
         seen: set[str] = set()
         for match in re.finditer(
-            r"([A-Za-z][A-Za-z0-9_]*)"
-            r"(?:\([^)]*\)|\[[^\]]*\])?",
+            r"(?P<name>[A-Za-z][A-Za-z0-9_]*)"
+            r"(?:\([^)]*\)|\[[^\]]*\])?"
+            r"|(?P<hex>0x[0-9A-Fa-f]{2,8})",
             raw,
         ):
             token = match.group(0)
-            name = match.group(1)
+            name = match.group("name") or match.group("hex")
             if name not in seen:
                 parameters.append(Parameter(name=name, raw=token))
                 seen.add(name)
@@ -560,3 +568,19 @@ class LR20xxPDFParser(LR1110PDFParser):
     pipeline now handles both primitives; this named profile keeps automatic
     routing and future LR20xx-specific refinements explicit.
     """
+
+
+class SX126xPDFParser(LR1110PDFParser):
+    """Parser profile for the shared SX1261/SX1262 Rev. 2.2 datasheet."""
+
+    @staticmethod
+    def _detect_category(lines: list[str]) -> str:
+        category = ""
+        for line in lines:
+            match = SECTION_RE.match(line)
+            if not match:
+                continue
+            section = match.group("section")
+            if section.startswith("11.") and section.count(".") == 1:
+                category = match.group("title").strip()
+        return category

@@ -6,6 +6,7 @@
 
 - Semtech LR1110：146 条命令（User Manual Rev 2.3）
 - Semtech LR2021：139 条命令
+- Semtech SX1262：41 条命令（SX1261/2 Datasheet Rev 2.2）
 
 ## 背景
 
@@ -53,7 +54,7 @@ PDF
 - ChromaDB 增量索引。
 - 中文功能查 Command / Opcode。
 - 根据 Command 或 Opcode 反向查询功能、参数和 PDF 位置。
-- LR1110、LR2021 多芯片过滤与歧义处理。
+- LR1110、LR2021、SX1262 多芯片过滤与歧义处理。
 - 支持智谱、DeepSeek 和自定义 OpenAI-compatible 中转站。
 - 支持独立配置对话模型与 Embedding 服务。
 
@@ -83,7 +84,10 @@ rag_assistant/
             ├── lr1110/
             │   ├── raw/extracted.json
             │   └── knowledge/commands.json
-            └── lr2021/
+            ├── lr2021/
+            │   ├── raw/extracted.json
+            │   └── knowledge/commands.json
+            └── sx1262/
                 ├── raw/extracted.json
                 └── knowledge/commands.json
 ```
@@ -266,19 +270,21 @@ embedding:
 
 先 git clone 下载到本地。
 
-LR1110 和 LR2021 的结构化知识已经包含在仓库中：
+LR1110、LR2021 和 SX1262 的结构化知识已经包含在仓库中：
 
 ```text
 opcode_rag_assistant/data/chips/lr1110/knowledge/commands.json
 opcode_rag_assistant/data/chips/lr2021/knowledge/commands.json
+opcode_rag_assistant/data/chips/sx1262/knowledge/commands.json
 ```
 
-因此，从 Git 克隆后**不需要重新解析 PDF，也不需要重新执行 AI 知识增强**。
-只需完成以下一次性步骤：
+因此，从 Git 克隆后不需要重新解析这三份 PDF。LR1110、LR2021 和 SX1262
+均已包含结构化命令、PDF 引用和普通 GLM 知识增强结果，可用于精确查询和中文功能
+语义检索。
 
 1. 创建 Python 虚拟环境并安装依赖。
 2. 配置对话模型和 Embedding API Key。
-3. 为 LR1110、LR2021 各执行一次 `build-index`，在本地生成 ChromaDB。
+3. 为 LR1110、LR2021、SX1262 各执行一次 `build-index`，在本地生成 ChromaDB。
 4. 执行 `opcode_rag_assistant/main.py` 进入对话。
 
 只有以下情况才需要重新放入并解析 PDF：
@@ -292,13 +298,14 @@ ChromaDB 没有提交到 Git，是因为它与 Embedding 模型、向量维度�
 
 ## 首次构建向量索引
 
-首次克隆后，根据当前 Embedding 配置为两款芯片建立索引：
+首次克隆后，根据当前 Embedding 配置为三款芯片建立索引：
 
 ### Windows
 
 ```powershell
 .\.venv\Scripts\python.exe opcode_rag_assistant\main.py build-index --chip-name LR1110
 .\.venv\Scripts\python.exe opcode_rag_assistant\main.py build-index --chip-name LR2021
+.\.venv\Scripts\python.exe opcode_rag_assistant\main.py build-index --chip-name SX1262
 ```
 
 ### Linux / macOS
@@ -306,6 +313,7 @@ ChromaDB 没有提交到 Git，是因为它与 Embedding 模型、向量维度�
 ```bash
 ./.venv/bin/python opcode_rag_assistant/main.py build-index --chip-name LR1110
 ./.venv/bin/python opcode_rag_assistant/main.py build-index --chip-name LR2021
+./.venv/bin/python opcode_rag_assistant/main.py build-index --chip-name SX1262
 ```
 
 ## 启动对话
@@ -394,6 +402,7 @@ Opcode RAG Assistant>
 这个问题在多个芯片手册中都有相近命令。请在问题里带上芯片型号，我就能按对应手册精确回答：
 - LR1110: SetTx (0x020A)
 - LR2021: SetTx (0x020D)
+- SX1262: SetTx (0x83)
 
 You> lr2021
 
@@ -457,6 +466,15 @@ LR2021 / LR20xx：
   --parser-profile lr20xx
 ```
 
+SX1262（手册同时覆盖 SX1261/2）：
+
+```powershell
+.\.venv\Scripts\python.exe opcode_rag_assistant\main.py phase1 `
+  --pdf "opcode_rag_assistant\data\pdf\60852689.DS_SX1261_2 V2-2.pdf" `
+  --chip-name SX1262 `
+  --parser-profile sx126x
+```
+
 输出位置：
 
 ```text
@@ -501,10 +519,16 @@ data/chips/<chip>/knowledge/commands.json
 .\.venv\Scripts\python.exe -m unittest discover -s opcode_rag_assistant\tests -v
 ```
 
-双芯片真实 API 验收：
+多芯片真实 API 验收：
 
 ```powershell
-.\.venv\Scripts\python.exe opcode_rag_assistant\scripts\validate_dual_chip_queries.py
+.\.venv\Scripts\python.exe opcode_rag_assistant\scripts\validate_multi_chip_queries.py
+```
+
+只验证指定芯片、限制外发查询范围：
+
+```powershell
+.\.venv\Scripts\python.exe opcode_rag_assistant\scripts\validate_multi_chip_queries.py --chip SX1262
 ```
 
 真实 API 验收会产生模型调用费用。

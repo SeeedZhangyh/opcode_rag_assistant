@@ -1,0 +1,3067 @@
+{
+  "schema_version": "1.0",
+  "phase": "phase2_ai_enrichment",
+  "commands": [
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_00",
+      "command_name": "ResetStats",
+      "opcode": "0x00",
+      "category": "Status Commands",
+      "command_name_cn": "重置统计",
+      "description_en": "This command resets the value read by the command GetStats. To execute this command, the OpCode is 0x00 followed by 6 zeros (so 7 zeros in total).",
+      "description_cn": "此命令重置由命令GetStats读取的值。执行此命令时，OpCode为0x00后跟6个零（因此总共7个零）。",
+      "keywords": [
+        "重置统计",
+        "GetStats",
+        "状态命令",
+        "复位",
+        "数据包统计"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.6",
+        "detail_page_start": 103,
+        "detail_page_end": 103,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "OpCode",
+            "raw": "OpCode = 0x00",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "Zeros",
+            "raw": "0x00",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x00",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "GetStats"
+        ],
+        "related_concepts": [
+          "Status Commands"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_02",
+      "command_name": "ClearIrqStatus",
+      "opcode": "0x02",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "清除中断状态",
+      "description_en": "This command clears an IRQ flag in the IRQ register.",
+      "description_cn": "此命令清除IRQ寄存器中的IRQ标志。",
+      "keywords": [
+        "清除中断",
+        "IRQ标志",
+        "IRQ寄存器",
+        "中断状态",
+        "DIO控制",
+        "ClearIrqParam"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.4",
+        "detail_page_start": 86,
+        "detail_page_end": 86,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "ClearIrqParam",
+            "raw": "ClearIrqParam(15:0)",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x02",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "GetIrqStatus",
+          "SetDioIrqParams"
+        ],
+        "related_concepts": [
+          "IRQ register",
+          "DIO"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_07",
+      "command_name": "ClearDeviceErrors",
+      "opcode": "0x07",
+      "category": "Status Commands",
+      "command_name_cn": "清除设备错误",
+      "description_en": "This command clears all the errors recorded in the device. The errors can not be cleared independently.",
+      "description_cn": "此命令清除设备中记录的所有错误。错误不能被独立清除。",
+      "keywords": [
+        "清除",
+        "设备错误",
+        "错误标志",
+        "状态命令",
+        "SPI"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.6.2",
+        "detail_page_start": 104,
+        "detail_page_end": 104,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "0x00",
+            "raw": "0x00",
+            "generated_by": null
+          }
+        ],
+        "output": [
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x07 0x00",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "GetDeviceErrors"
+        ],
+        "related_concepts": [
+          "OpError",
+          "XOSC_START_ERR"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_08",
+      "command_name": "SetDioIrqParams",
+      "opcode": "0x08",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "设置DIO中断参数",
+      "description_en": "This command sets the IRQ flag.",
+      "description_cn": "该命令设置IRQ标志。",
+      "keywords": [
+        "中断",
+        "IRQ",
+        "DIO",
+        "掩码",
+        "配置",
+        "触发",
+        "标志"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.1",
+        "detail_page_start": 84,
+        "detail_page_end": 84,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "IrqMask",
+            "raw": "IrqMask[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "Dio1Mask",
+            "raw": "Dio1Mask[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "Dio2Mask",
+            "raw": "Dio2Mask[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "Dio3Mask",
+            "raw": "Dio3Mask[15:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x08 IrqMask[15:0] Dio1Mask[15:0] Dio2Mask[15:0] Dio3Mask[15:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "GetIrqStatus",
+          "ClearIrqStatus"
+        ],
+        "related_concepts": [
+          "IrqMask",
+          "DioxMask",
+          "IRQ_reg"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_0D",
+      "command_name": "WriteRegister",
+      "opcode": "0x0D",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "写寄存器",
+      "description_en": "The command WriteRegister(...) writes a block of bytes in a data memory space starting at a specific address. The address is auto incremented after each data byte so that data is stored in contiguous memory locations. The SPI data transfer is described in the following table.",
+      "description_cn": "该命令从指定地址开始，在数据存储空间中写入一块字节。每写入一个数据字节后地址自动递增，使数据存储在连续的存储位置中。",
+      "keywords": [
+        "写寄存器",
+        "数据存储空间",
+        "地址自动递增",
+        "连续存储",
+        "SPI事务",
+        "寄存器访问"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.1",
+        "detail_page_start": 83,
+        "detail_page_end": 83,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "address",
+            "raw": "address[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "data",
+            "raw": "data[0:n]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0D address[15:0] data[0:n]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "Registers and Buffer Access",
+          "SPI Transaction",
+          "auto-increment"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_0E",
+      "command_name": "WriteBuffer",
+      "opcode": "0x0E",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "写缓冲区",
+      "description_en": "This function stores data payload to be transmitted. The address is auto-incremented; when it exceeds the value of 255 it is wrapped back to 0 due to the circular nature of the data buffer. The address starts with an offset set as a parameter of the function. Table 13-26 describes the SPI data transfer.",
+      "description_cn": "该函数存储待发送的数据负载。地址自动递增；当超过255时，由于数据缓冲区的循环特性，它会回绕到0。地址以作为函数参数设置的偏移量开始。表13-26描述了SPI数据传输。",
+      "keywords": [
+        "写缓冲区",
+        "数据负载",
+        "FIFO",
+        "地址自动递增",
+        "循环缓冲",
+        "偏移量",
+        "SPI传输"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.3",
+        "detail_page_start": 83,
+        "detail_page_end": 83,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "offset",
+            "raw": "offset",
+            "generated_by": null
+          },
+          {
+            "name": "data",
+            "raw": "data[0:n]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0E offset data[0:n]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "WriteRegister",
+          "ReadBuffer"
+        ],
+        "related_concepts": [
+          "Data Buffer",
+          "FIFO"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_10",
+      "command_name": "GetStats",
+      "opcode": "0x10",
+      "category": "Status Commands",
+      "command_name_cn": "获取统计信息",
+      "description_en": "This command returns the number of informations received on a few last packets. The command is valid for all protocols.",
+      "description_cn": "该命令返回最近几个数据包接收到的信息数量。该命令适用于所有协议。",
+      "keywords": [
+        "统计",
+        "数据包",
+        "接收数量",
+        "CRC错误",
+        "长度错误",
+        "头部错误",
+        "GFSK",
+        "LoRa"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.5",
+        "detail_page_start": 103,
+        "detail_page_end": 103,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": [
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "NbPktReceived",
+            "raw": "NbPktReceived(15:0)",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "NbPktCrcError",
+            "raw": "NbPktCrcError(15:0)",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "NbPktLengthError",
+            "raw": "NbPktLengthError(15:0)",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "NbPktHeaderErr",
+            "raw": "NbPktHeaderErr(15:0)",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x10",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "ResetStats"
+        ],
+        "related_concepts": [
+          "GFSK packet type",
+          "LoRa packet type"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_11",
+      "command_name": "GetPacketType",
+      "opcode": "0x11",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "获取包类型",
+      "description_en": "The command GetPacketType() returns the current operating packet type of the radio.",
+      "description_cn": "该命令返回射频当前的运行包类型。",
+      "keywords": [
+        "包类型",
+        "获取",
+        "射频",
+        "调制解调器",
+        "协议",
+        "当前配置"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.3",
+        "detail_page_start": 89,
+        "detail_page_end": 89,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": [
+          {
+            "name": "packetType",
+            "raw": "packetType",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x11",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "SetPacketType"
+        ],
+        "related_concepts": [
+          "RFU",
+          "Status",
+          "NOP"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_12",
+      "command_name": "GetIrqStatus",
+      "opcode": "0x12",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "获取中断状态",
+      "description_en": "This command returns the value of the IRQ register.",
+      "description_cn": "该命令返回IRQ寄存器的值。",
+      "keywords": [
+        "中断状态",
+        "IRQ寄存器",
+        "DIO控制",
+        "中断源",
+        "SPI命令"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.3",
+        "detail_page_start": 85,
+        "detail_page_end": 85,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Opcode",
+            "raw": "Opcode = 0x12",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "NOP",
+            "raw": "NOP",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": [
+          {
+            "name": "RFU",
+            "raw": "RFU",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "IrqStatus",
+            "raw": "IrqStatus(15:0)",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x12",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "ClearIrqStatus",
+          "SetDioIrqParams"
+        ],
+        "related_concepts": [
+          "IRQ Registers",
+          "TxDone",
+          "RxDone",
+          "PreambleDetected",
+          "SyncWordValid",
+          "HeaderValid",
+          "HeaderErr",
+          "CrcErr",
+          "CadDone",
+          "CadDetected",
+          "Timeout",
+          "LrFhssHop"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_13",
+      "command_name": "GetRxBufferStatus",
+      "opcode": "0x13",
+      "category": "Status Commands",
+      "command_name_cn": "获取接收缓冲区状态",
+      "description_en": "This command returns the length of the last received packet (PayloadLengthRx) and the address of the first byte received (RxStartBufferPointer). It is applicable to all modems. The address is an offset relative to the first byte of the data buffer.",
+      "description_cn": "该命令返回最近接收到的数据包的长度（PayloadLengthRx）以及接收到的第一个字节的地址（RxStartBufferPointer）。它适用于所有调制解调器。该地址是相对于数据缓冲区第一个字节的偏移量。",
+      "keywords": [
+        "接收缓冲区状态",
+        "数据包长度",
+        "PayloadLengthRx",
+        "RxStartBufferPointer",
+        "接收地址偏移",
+        "SPI命令"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.2",
+        "detail_page_start": 101,
+        "detail_page_end": 101,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": [
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "PayloadLengthRx",
+            "raw": "PayloadLengthRx",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "RxStartBufferPointer",
+            "raw": "RxStartBufferPointer",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x13",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_14",
+      "command_name": "GetPacketStatus",
+      "opcode": "0x14",
+      "category": "Status Commands",
+      "command_name_cn": "获取数据包状态",
+      "description_en": "Returns RssiAvg, RssiSync, PStatus2, PStatus3, PStatus4 in FSK protocol, returns RssiPkt, SnrPkt in LoRa protocol",
+      "description_cn": "在FSK协议下返回RssiAvg、RssiSync、PStatus2、PStatus3、PStatus4，在LoRa协议下返回RssiPkt、SnrPkt",
+      "keywords": [
+        "状态",
+        "数据包",
+        "RSSI",
+        "SNR",
+        "FSK",
+        "LoRa",
+        "信号质量"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.3",
+        "detail_page_start": 101,
+        "detail_page_end": 101,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": [
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "RxStatus",
+            "raw": "RxStatus",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "RssiSync",
+            "raw": "RssiSync",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "RssiAvg",
+            "raw": "RssiAvg",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "RssiPkt",
+            "raw": "RssiPkt",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "SnrPkt",
+            "raw": "SnrPkt",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "SignalRssiPkt",
+            "raw": "SignalRssiPkt",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x14",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_15",
+      "command_name": "GetRssiInst",
+      "opcode": "0x15",
+      "category": "Status Commands",
+      "command_name_cn": "获取瞬时RSSI",
+      "description_en": "This command returns the instantaneous RSSI value during reception of the packet. The command is valid for all protocols.",
+      "description_cn": "该命令返回接收数据包期间的瞬时RSSI值。该命令适用于所有协议。",
+      "keywords": [
+        "瞬时RSSI",
+        "接收信号强度",
+        "信号功率",
+        "状态命令",
+        "GFSK",
+        "LoRa"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.4",
+        "detail_page_start": 102,
+        "detail_page_end": 102,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "NOP",
+            "raw": "NOP",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": [
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "RssiInst",
+            "raw": "RssiInst",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x15",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "Signal power indBm = –RssiInst/2 (dBm)",
+          "RSSI settling time",
+          "RSSI delay",
+          "RSSI averaging window"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_17",
+      "command_name": "GetDeviceErrors",
+      "opcode": "0x17",
+      "category": "Status Commands",
+      "command_name_cn": "获取设备错误",
+      "description_en": "This command returns possible errors flag that could occur during different chip operation as described below.",
+      "description_cn": "该命令返回芯片不同操作期间可能发生的错误标志。",
+      "keywords": [
+        "设备错误",
+        "错误标志",
+        "状态命令",
+        "OpError",
+        "校准错误",
+        "SPI事务"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.6.1",
+        "detail_page_start": 104,
+        "detail_page_end": 104,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "Opcode",
+            "raw": "Opcode = 0x17",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "NOP",
+            "raw": "NOP",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": [
+          {
+            "name": "RFU",
+            "raw": "RFU",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "OpError(15:0)",
+            "raw": "OpError(15:0)",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x17",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "OpError Bits",
+          "RC64K_CALIB_ERR",
+          "RC13M_CALIB_ERR",
+          "PLL_CALIB_ERR",
+          "ADC_CALIB_ERR",
+          "IMG_CALIB_ERR",
+          "XOSC_START_ERR",
+          "PLL_LOCK_ERR",
+          "PA_RAMP_ERR"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_1D",
+      "command_name": "ReadRegister",
+      "opcode": "0x1D",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "读寄存器",
+      "description_en": "The command ReadRegister(...) reads a block of data starting at a given address. The address is auto-incremented after each byte. The SPI data transfer is described in Table 13-25. Note: The host must send an NOP after sending the 2 bytes of address to start receiving data bytes on the next NOP sent.",
+      "description_cn": "读取从指定地址开始的数据块。每读取一个字节后地址自动递增。主机在发送2字节地址后必须发送一个NOP，才能在下一个发送的NOP上开始接收数据字节。",
+      "keywords": [
+        "读寄存器",
+        "地址自动递增",
+        "数据块",
+        "NOP",
+        "SPI",
+        "寄存器访问"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.2",
+        "detail_page_start": 83,
+        "detail_page_end": 83,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "address",
+            "raw": "address[15:0]",
+            "generated_by": null
+          }
+        ],
+        "output": [
+          {
+            "name": "data",
+            "raw": "data@address",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x1D address[15:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "WriteRegister",
+          "WriteBuffer",
+          "ReadBuffer"
+        ],
+        "related_concepts": [
+          "Register and Buffer Access Commands",
+          "auto-incremented",
+          "NOP",
+          "SPI Transaction"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_1E",
+      "command_name": "ReadBuffer",
+      "opcode": "0x1E",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "读取缓冲区",
+      "description_en": "This function reads (n-3) bytes of payload received starting at offset. Note: An NOP must be sent after sending the offset.",
+      "description_cn": "该功能从偏移量开始读取接收到的(n-3)字节有效载荷。注意：发送偏移量后必须发送一个NOP。",
+      "keywords": [
+        "读取缓冲区",
+        "FIFO",
+        "有效载荷",
+        "偏移量",
+        "NOP",
+        "数据缓冲区"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.4",
+        "detail_page_start": 84,
+        "detail_page_end": 84,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "offset",
+            "raw": "offset",
+            "generated_by": null
+          }
+        ],
+        "output": [
+          {
+            "name": "data@offset",
+            "raw": "data@offset",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "data@offset+1",
+            "raw": "data@offset+1",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "data@offset+(n-3)",
+            "raw": "data@offset+(n-3)",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0x1E offset",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "WriteBuffer",
+          "SetBufferBaseAddress"
+        ],
+        "related_concepts": [
+          "Data Buffer",
+          "RxBaseAddr",
+          "TxBaseAddr",
+          "FIFO"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_80",
+      "command_name": "SetStandby",
+      "opcode": "0x80",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置待机模式",
+      "description_en": "The command SetStandby(...) sets the device in a configuration mode which is at an intermediate level of consumption. In this mode, the chip is placed in halt mode waiting for instructions via SPI. This mode is dedicated to chip configuration using high level commands such as SetPacketType(...). By default, after battery insertion or reset operation (pin NRESET goes low), the chip enters in STDBY_RC mode running with a 13MHz RC clock.",
+      "description_cn": "该命令将设备设置为中等功耗的配置模式。在此模式下，芯片处于停机模式，等待通过SPI发送指令。该模式专用于使用SetPacketType等高级命令进行芯片配置。默认情况下，在插入电池或复位操作（NRESET引脚变为低电平）后，芯片进入使用13MHz RC时钟运行的STDBY_RC模式。",
+      "keywords": [
+        "待机模式",
+        "配置模式",
+        "停机模式",
+        "STDBY_RC",
+        "STDBY_XOSC",
+        "13MHz RC时钟",
+        "芯片配置",
+        "SPI指令"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.2",
+        "detail_page_start": 73,
+        "detail_page_end": 73,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "standbyConfig",
+            "raw": "standbyConfig",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x80 standbyConfig",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "SetPacketType",
+          "SetFs",
+          "SetSleep",
+          "SetRegulatorMode"
+        ],
+        "related_concepts": [
+          "STDBY_RC",
+          "STDBY_XOSC",
+          "RC13M",
+          "XTAL 32MHz",
+          "halt mode"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_82",
+      "command_name": "SetRx",
+      "opcode": "0x82",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置接收模式",
+      "description_en": "The command SetRx() sets the device in receiver mode.",
+      "description_cn": "该命令将设备设置为接收模式。",
+      "keywords": [
+        "接收模式",
+        "RX模式",
+        "超时",
+        "单包接收",
+        "连续接收",
+        "工作模式"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.5",
+        "detail_page_start": 75,
+        "detail_page_end": 75,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "timeout",
+            "raw": "timeout[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x82 timeout[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "SetTx",
+          "StopTimerOnPreamble",
+          "SetRxDutyCycle"
+        ],
+        "related_concepts": [
+          "STBY_RC mode",
+          "Rx Single mode",
+          "Rx Continuous mode",
+          "preamble detection",
+          "Sync Word",
+          "Header"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_83",
+      "command_name": "SetTx",
+      "opcode": "0x83",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置发送模式",
+      "description_en": "The command SetTx() sets the device in transmit mode.",
+      "description_cn": "该命令将设备设置为发送模式。",
+      "keywords": [
+        "发送模式",
+        "超时",
+        "TX_DONE",
+        "TIMEOUT",
+        "STDBY_RC",
+        "PA斜坡"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.4",
+        "detail_page_start": 74,
+        "detail_page_end": 74,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "timeout",
+            "raw": "timeout[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x83 timeout[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_84",
+      "command_name": "SetSleep",
+      "opcode": "0x84",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置睡眠模式",
+      "description_en": "The command SetSleep(...) sets the device in SLEEP mode with the lowest current consumption possible. This command can be sent only while in STDBY mode (STDBY_RC or STDBY_XOSC). After the rising edge of NSS, all blocks are switched OFF except the backup regulator if needed and the blocks specified in the parameter sleepConfig.",
+      "description_cn": "该命令将设备设置为SLEEP模式，具有最低的电流消耗。该命令只能在STDBY模式（STDBY_RC或STDBY_XOSC）下发送。在NSS的上升沿之后，除了在需要时的备份稳压器以及在参数sleepConfig中指定的模块外，所有模块都被关闭。",
+      "keywords": [
+        "睡眠模式",
+        "低功耗",
+        "STDBY模式",
+        "sleepConfig",
+        "冷启动",
+        "暖启动",
+        "配置保持"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.1",
+        "detail_page_start": 72,
+        "detail_page_end": 72,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "sleepConfig",
+            "raw": "sleepConfig",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x84 sleepConfig",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_86",
+      "command_name": "SetRfFrequency",
+      "opcode": "0x86",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置射频频率",
+      "description_en": "The command SetRfFrequency(...) sets the frequency of the RF frequency mode.",
+      "description_cn": "该命令设置射频频率模式的频率。该命令在FS、TX和RX模式下定义芯片频率。在RX模式下，所需的IF频率偏移会自动配置。",
+      "keywords": [
+        "射频频率",
+        "频率设置",
+        "PLL",
+        "FS模式",
+        "TX模式",
+        "RX模式",
+        "IF频率偏移"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.1",
+        "detail_page_start": 88,
+        "detail_page_end": 88,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "rfFreq",
+            "raw": "rfFreq[31:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x86 rfFreq[31:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_88",
+      "command_name": "SetCadParams",
+      "opcode": "0x88",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置CAD参数",
+      "description_en": "The command SetCadConfig(...) defines the number of symbols on which CAD operates.",
+      "description_cn": "该命令定义CAD操作所使用的符号数量。",
+      "keywords": [
+        "CAD",
+        "信道活动检测",
+        "LoRa",
+        "符号数",
+        "检测峰值",
+        "退出模式",
+        "超时"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.7",
+        "detail_page_start": 98,
+        "detail_page_end": 98,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "cadSymbolNum",
+            "raw": "cadSymbolNum",
+            "generated_by": null
+          },
+          {
+            "name": "cadDetPeak",
+            "raw": "cadDetPeak",
+            "generated_by": null
+          },
+          {
+            "name": "cadDetMin",
+            "raw": "cadDetMin",
+            "generated_by": null
+          },
+          {
+            "name": "cadExitMode",
+            "raw": "cadExitMode",
+            "generated_by": null
+          },
+          {
+            "name": "cadTimeout",
+            "raw": "cadTimeout",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x88 cadSymbolNum cadDetPeak cadDetMin cadExitMode cadTimeout",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "CAD_ON_1_SYMB",
+          "CAD_ON_2_SYMB",
+          "CAD_ON_4_SYMB",
+          "CAD_ON_8_SYMB",
+          "CAD_ON_16_SYMB",
+          "CAD_ONLY",
+          "CAD_RX"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_89",
+      "command_name": "Calibrate",
+      "opcode": "0x89",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "校准",
+      "description_en": "At power up the radio performs calibration of RC64k, RC13M, PLL and ADC. It is however possible to launch a calibration of one or several blocks at any time starting in STDBY_RC mode. The calibrate function starts the calibration of a block defined by calibParam.",
+      "description_cn": "在电源上电时，无线电执行RC64k、RC13M、PLL和ADC的校准。然而，可以在任何时候从STDBY_RC模式启动一个或多个模块的校准。校准功能启动由calibParam定义的模块校准。",
+      "keywords": [
+        "校准",
+        "RC64k",
+        "RC13M",
+        "PLL",
+        "ADC",
+        "STDBY_RC",
+        "calibParam"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.12",
+        "detail_page_start": 80,
+        "detail_page_end": 80,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "calibParam",
+            "raw": "calibParam",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x89 calibParam",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8A",
+      "command_name": "SetPacketType",
+      "opcode": "0x8A",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置分包类型",
+      "description_en": "The command SetPacketType(...) sets the SX1261/2 radio in LoRa, or FSK, or LR-FHSS mode. The command SetPacketType(...) must be the first of the radio configuration sequence. The parameter for this command is PacketType.",
+      "description_cn": "该命令将 SX1261/2 射频设置为 LoRa、FSK 或 LR-FHSS 模式。该命令必须是射频配置序列中的第一个命令。该命令的参数为 PacketType。使用该命令可以从一种工作模式切换到另一种。前一个模式的参数不会被内部保留。从一个分包类型切换到另一个分包类型必须在 STDBY_RC 模式下进行。",
+      "keywords": [
+        "设置分包类型",
+        "LoRa",
+        "FSK",
+        "LR-FHSS",
+        "调制模式",
+        "射频配置",
+        "STDBY_RC"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.2",
+        "detail_page_start": 88,
+        "detail_page_end": 88,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "protocol",
+            "raw": "protocol",
+            "generated_by": null
+          },
+          {
+            "name": "PacketType",
+            "raw": "PacketType",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8A protocol",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "GetPacketType"
+        ],
+        "related_concepts": [
+          "PACKET_TYPE_GFSK",
+          "PACKET_TYPE_LoRa",
+          "PACKET_TYPE_LR_FHSS",
+          "STDBY_RC"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8B",
+      "command_name": "SetModulationParams",
+      "opcode": "0x8B",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置调制参数",
+      "description_en": "The command SetModulationParams(...) configures the modulation parameters of the radio. Depending on the packet type selected prior to calling this function, the parameters is interpreted differently by the chip.",
+      "description_cn": "该命令配置射频的调制参数。根据调用此函数前选择的包类型，芯片会以不同方式解析参数。",
+      "keywords": [
+        "调制参数",
+        "LoRa",
+        "GFSK",
+        "扩频因子",
+        "带宽",
+        "编码率",
+        "比特率",
+        "频偏"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.5",
+        "detail_page_start": 90,
+        "detail_page_end": 90,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "modParam1",
+            "raw": "modParam1",
+            "generated_by": null
+          },
+          {
+            "name": "modParam2",
+            "raw": "modParam2",
+            "generated_by": null
+          },
+          {
+            "name": "modParam3",
+            "raw": "modParam3",
+            "generated_by": null
+          },
+          {
+            "name": "modParam4",
+            "raw": "ModParam4",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "modParam5",
+            "raw": "ModParam5",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "modParam6",
+            "raw": "ModParam6",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "modParam7",
+            "raw": "ModParam7",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "modParam8",
+            "raw": "ModParam8",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8B modParam1 modParam2 modParam3",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "LoRa",
+          "GFSK",
+          "Spreading Factor",
+          "Bandwidth",
+          "Coding Rate",
+          "Low Data Rate Optimization",
+          "PulseShape",
+          "br",
+          "Fdev"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8C",
+      "command_name": "SetPacketParams",
+      "opcode": "0x8C",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置数据包参数",
+      "description_en": "This command sets the parameters of the packet handling block.",
+      "description_cn": "该命令用于设置数据包处理模块的参数。",
+      "keywords": [
+        "数据包参数",
+        "包处理模块",
+        "前导码长度",
+        "前导码检测长度",
+        "GFSK",
+        "LoRa",
+        "射频配置"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.6",
+        "detail_page_start": 93,
+        "detail_page_end": 93,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "packetParam1",
+            "raw": "packetParam1",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam2",
+            "raw": "packetParam2",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam3",
+            "raw": "packetParam3",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam4",
+            "raw": "packetParam4",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam5",
+            "raw": "packetParam5",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam6",
+            "raw": "packetParam6",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam7",
+            "raw": "packetParam7",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam8",
+            "raw": "packetParam8",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam9",
+            "raw": "packetParam9",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8C packetParam1 packetParam2 packetParam3 packetParam4 packetParam5 packetParam6 packetParam7 packetParam8 packetParam9",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "PreambleLength",
+          "PreambleDetectorLength",
+          "GFSK Packet Parameters",
+          "packet handling block"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8E",
+      "command_name": "SetTxParams",
+      "opcode": "0x8E",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置发送参数",
+      "description_en": "This command sets the TX output power by using the parameter power and the TX ramping time by using the parameter RampTime. This command is available for all protocols selected.",
+      "description_cn": "该命令通过参数 power 设置 TX 输出功率，并通过参数 RampTime 设置 TX 斜坡时间。该命令适用于所有选择的协议。",
+      "keywords": [
+        "发送参数",
+        "输出功率",
+        "斜坡时间",
+        "功率放大器",
+        "射频设置",
+        "TX"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.4",
+        "detail_page_start": 89,
+        "detail_page_end": 89,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "power",
+            "raw": "power",
+            "generated_by": null
+          },
+          {
+            "name": "rampTime",
+            "raw": "rampTime",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8E power rampTime",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "SetPaConfig"
+        ],
+        "related_concepts": [
+          "low power PA",
+          "high power PA",
+          "deviceSel",
+          "SET_RAMP_10U",
+          "SET_RAMP_20U",
+          "SET_RAMP_ 40U",
+          "SET_RAMP_80U",
+          "SET_RAMP_200U",
+          "SET_RAMP_800U",
+          "SET_RAMP_1700U",
+          "SET_RAMP_3400U"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8F",
+      "command_name": "SetBufferBaseAddress",
+      "opcode": "0x8F",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置缓冲区基地址",
+      "description_en": "This command sets the base addresses in the data buffer, in all modes of operation, for the packet handing operation in TX and RX modes. The usage and definition of these parameters are described in the relevant packet type sections.",
+      "description_cn": "该命令用于在所有工作模式下设置数据缓冲区的基地址，以供TX和RX模式下的数据包处理操作使用。这些参数的用法和定义在相关的数据包类型章节中描述。",
+      "keywords": [
+        "缓冲区",
+        "基地址",
+        "数据缓冲",
+        "发送地址",
+        "接收地址",
+        "数据包处理"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.8",
+        "detail_page_start": 99,
+        "detail_page_end": 99,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "TxbaseAddr",
+            "raw": "TxbaseAddr",
+            "generated_by": null
+          },
+          {
+            "name": "RxbaseAddr",
+            "raw": "RxbaseAddr",
+            "generated_by": null
+          },
+          {
+            "name": "TX base address",
+            "raw": "TxbaseAddr",
+            "generated_by": "GLM5.2"
+          },
+          {
+            "name": "RX base address",
+            "raw": "RxbaseAddr",
+            "generated_by": "GLM5.2"
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8F TxbaseAddr RxbaseAddr",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "GLM5.2",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_93",
+      "command_name": "SetRxTxFallbackMode",
+      "opcode": "0x93",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置接收发送回退模式",
+      "description_en": "The command SetRxTxFallbackMode() defines into which mode the chip goes after a successful transmission or after a packet reception.",
+      "description_cn": "该命令定义芯片在成功发送或接收数据包后进入的模式。",
+      "keywords": [
+        "回退模式",
+        "发送后",
+        "接收后",
+        "工作模式",
+        "状态切换",
+        "FS模式",
+        "STDBY_XOSC",
+        "STDBY_RC"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.15",
+        "detail_page_start": 82,
+        "detail_page_end": 82,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "fallbackMode",
+            "raw": "fallbackMode",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x93 fallbackMode",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_94",
+      "command_name": "SetRxDutyCycle",
+      "opcode": "0x94",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置接收占空比模式",
+      "description_en": "This command sets the chip in sniff mode so that it regularly looks for new packets. This is the listen mode.",
+      "description_cn": "该命令将芯片设置为嗅探模式，使其定期寻找新数据包。此为监听模式。",
+      "keywords": [
+        "嗅探模式",
+        "监听模式",
+        "接收占空比",
+        "定期接收",
+        "睡眠周期",
+        "RX窗口",
+        "低功耗接收"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.7",
+        "detail_page_start": 77,
+        "detail_page_end": 77,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "rxPeriod",
+            "raw": "rxPeriod[23:0]",
+            "generated_by": null
+          },
+          {
+            "name": "sleepPeriod",
+            "raw": "sleepPeriod[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x94 rxPeriod[23:0] sleepPeriod[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "sniff mode",
+          "listen mode",
+          "STDBY_RC mode",
+          "SLEEP mode",
+          "RX_DONE flag",
+          "Sleep Duration = sleepPeriod * 15.625µs",
+          "Rx Duration = rxPeriod * 15.625µs"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_95",
+      "command_name": "SetPaConfig",
+      "opcode": "0x95",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置PA配置",
+      "description_en": "SetPaConfig is the command which is used to differentiate the SX1261 from the SX1262. When using this command, the user selects the PA to be used by the device as well as its configuration.",
+      "description_cn": "该命令用于区分SX1261与SX1262。使用此命令时，用户可选择设备使用的PA及其配置。",
+      "keywords": [
+        "PA配置",
+        "功率放大器",
+        "SX1261",
+        "占空比",
+        "deviceSel",
+        "OCP"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.14",
+        "detail_page_start": 81,
+        "detail_page_end": 81,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "paDutyCycle",
+            "raw": "paDutyCycle",
+            "generated_by": null
+          },
+          {
+            "name": "HpMax",
+            "raw": "HpMax",
+            "generated_by": null
+          },
+          {
+            "name": "deviceSel",
+            "raw": "deviceSel",
+            "generated_by": null
+          },
+          {
+            "name": "paLUT",
+            "raw": "paLUT",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x95 paDutyCycle HpMax deviceSel paLUT",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "paDutyCycle控制两个PA的占空比（导通角），改变它会影响谐波中的功率分布",
+          "hpMax选择SX1262的PA尺寸，有效范围为0x00至0x07，0x07为+22dBm最大值",
+          "deviceSel用于选择SX1261或SX1262",
+          "paLut保留且始终为0x01",
+          "调用SetPaConfig会自动重新配置OCP默认值"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_96",
+      "command_name": "SetRegulatorMode",
+      "opcode": "0x96",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置稳压器模式",
+      "description_en": "By default only the LDO is used. This is useful in low cost applications where the cost of the extra components needed for a DC-DC converter is prohibitive. Using only a linear regulator implies that the RX or TX current is almost doubled. This function specifies if DC-DC or LDO is used for power regulation. The regulation mode is defined by parameter regModeParam. Note: This function is clearly related to the hardware implementation of the device. The user should always use this command while knowing what has been implemented at the hardware level.",
+      "description_cn": "默认仅使用LDO。这在无法承担DC-DC转换器额外组件成本的低成本应用中非常有用。仅使用线性稳压器意味着RX或TX电流几乎翻倍。此函数指定使用DC-DC还是LDO进行功率调节。调节模式由参数regModeParam定义。注意：此函数与器件的硬件实现明确相关。用户应始终在了解硬件层面实现情况的前提下使用此命令。",
+      "keywords": [
+        "稳压器",
+        "LDO",
+        "DC-DC",
+        "电源调节",
+        "功率模式",
+        "工作模式"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.11",
+        "detail_page_start": 80,
+        "detail_page_end": 80,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "regModeParam",
+            "raw": "regModeParam",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x96 regModeParam",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_97",
+      "command_name": "SetDIO3AsTcxoCtrl",
+      "opcode": "0x97",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "设置DIO3为TCXO控制",
+      "description_en": "This command configures the chip for an external TCXO reference voltage controlled by DIO3.",
+      "description_cn": "此命令配置芯片使用由DIO3控制的外部TCXO参考电压。",
+      "keywords": [
+        "DIO3",
+        "TCXO",
+        "参考电压",
+        "外部时钟",
+        "XOSC",
+        "超时",
+        "配置"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.6",
+        "detail_page_start": 87,
+        "detail_page_end": 87,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "tcxoVoltage",
+            "raw": "tcxoVoltage",
+            "generated_by": null
+          },
+          {
+            "name": "timeout",
+            "raw": "timeout[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x97 tcxoVoltage timeout[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_98",
+      "command_name": "CalibrateImage",
+      "opcode": "0x98",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "镜像校准",
+      "description_en": "The function CalibrateImage(...) allows the user to calibrate the image rejection of the device for the device operating frequency band.",
+      "description_cn": "允许用户针对器件的工作频段校准器件的镜像抑制。",
+      "keywords": [
+        "镜像校准",
+        "镜像抑制",
+        "工作频段",
+        "频率校准",
+        "频段校准"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.13",
+        "detail_page_start": 81,
+        "detail_page_end": 81,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "freq1",
+            "raw": "freq1",
+            "generated_by": null
+          },
+          {
+            "name": "freq2",
+            "raw": "freq2",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x98 freq1 freq2",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": [
+          "Image Calibration for Specific Frequency Bands"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_9D",
+      "command_name": "SetDIO2AsRfSwitchCtrl",
+      "opcode": "0x9D",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "设置DIO2为射频开关控制",
+      "description_en": "This command is used to configure DIO2 so that it can be used to control an external RF switch.",
+      "description_cn": "此命令用于配置DIO2，以便其可用于控制外部射频开关。",
+      "keywords": [
+        "DIO2",
+        "射频开关",
+        "外部开关控制",
+        "配置",
+        "PA",
+        "TX模式",
+        "IRQ"
+      ],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.5",
+        "detail_page_start": 86,
+        "detail_page_end": 86,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "enable",
+            "raw": "enable",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x9D enable",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_9F",
+      "command_name": "StopTimerOnPreamble",
+      "opcode": "0x9F",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "前导码停止定时器",
+      "description_en": "The command StopTimerOnPreamble(...) allows the user to select if the timer is stopped upon preamble detection of Sync Word / header detection.",
+      "description_cn": "允许用户选择在检测到前导码或同步字/头部检测时是否停止定时器。",
+      "keywords": [
+        "停止定时器",
+        "前导码检测",
+        "同步字检测",
+        "头部检测",
+        "接收模式",
+        "超时控制"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.6",
+        "detail_page_start": 76,
+        "detail_page_end": 76,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "StopOnPreambleParam",
+            "raw": "StopOnPreambleParam",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x9F StopOnPreambleParam",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "SetRx"
+        ],
+        "related_concepts": [
+          "preamble detection",
+          "Sync Word",
+          "Header detection",
+          "timeout"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_A0",
+      "command_name": "SetLoRaSymbNumTimeout",
+      "opcode": "0xA0",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "设置LoRa符号数超时",
+      "description_en": "This command sets the number of symbols used by the modem to validate a successful reception.",
+      "description_cn": "该命令设置调制解调器用于验证成功接收的符号数。",
+      "keywords": [
+        "LoRa",
+        "符号数",
+        "超时",
+        "接收验证",
+        "调制解调器",
+        "RxTimeout"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.9",
+        "detail_page_start": 99,
+        "detail_page_end": 99,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "SymbNum",
+            "raw": "SymbNum",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xA0 SymbNum",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_C0",
+      "command_name": "GetStatus",
+      "opcode": "0xC0",
+      "category": "Status Commands",
+      "command_name_cn": "获取状态",
+      "description_en": "The host can retrieve chip status directly through the command GetStatus(): this command can be issued at any time and the device returns the status of the device. The command GetStatus() is not strictly necessary since device returns status information also on command bytes. The status byte returned is described in Table 13-76.",
+      "description_cn": "主机可以通过命令 GetStatus() 直接获取芯片状态：该命令可以在任何时候发出，设备返回其状态。该命令并非严格必需，因为设备在命令字节上也会返回状态信息。返回的状态字节在表 13-76 中描述。",
+      "keywords": [
+        "状态",
+        "芯片状态",
+        "状态字节",
+        "通信状态",
+        "命令状态",
+        "芯片模式"
+      ],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.1",
+        "detail_page_start": 100,
+        "detail_page_end": 100,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": [
+          {
+            "name": "Status",
+            "raw": "Status",
+            "generated_by": "GLM5.2"
+          }
+        ]
+      },
+      "spi_transaction": {
+        "request": "0xC0",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2",
+        "parameters.output": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_C1",
+      "command_name": "SetFs",
+      "opcode": "0xC1",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置频率合成模式",
+      "description_en": "The command SetFs() sets the device in the frequency synthesis mode where the PLL is locked to the carrier frequency. This mode is used for test purposes of the PLL and can be considered as an intermediate mode. It is automatically reached when going from STDBY_RC mode to TX mode or RX mode.",
+      "description_cn": "该命令将器件设置为频率合成模式，此时PLL锁定到载波频率。此模式用于PLL的测试目的，可视为一种中间模式。当从STDBY_RC模式进入TX模式或RX模式时会自动到达此模式。",
+      "keywords": [
+        "频率合成模式",
+        "PLL锁定",
+        "载波频率",
+        "FS模式",
+        "中间模式",
+        "测试",
+        "STDBY_RC"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.3",
+        "detail_page_start": 73,
+        "detail_page_end": 73,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xC1",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "SetRfFrequency"
+        ],
+        "related_concepts": [
+          "Frequency Synthesis (FS) Mode",
+          "PLL",
+          "STDBY_RC mode"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_C5",
+      "command_name": "SetCad",
+      "opcode": "0xC5",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置信道活动检测",
+      "description_en": "The command SetCAD() can only be used in LoRa packet types. The Channel Activity Detection is a LoRa specific mode of operation where the device searches for the presence of a LoRa preamble signal. After the search has completed, the device returns in STDBY_RC mode. The length of the search is configured via the command SetCadParams(...). At the end of the search period, the device triggers the IRQ CADdone if it has been enabled. If a valid signal has been detected it also generates the IRQ CadDetected.",
+      "description_cn": "该命令只能用于LoRa包类型。信道活动检测是LoRa特有的操作模式，设备在该模式下搜索是否存在LoRa前导信号。搜索完成后，设备返回STDBY_RC模式。搜索时长通过命令SetCadParams(...)配置。在搜索周期结束时，如果已启用，设备会触发IRQ CADdone。如果检测到有效信号，还会生成IRQ CadDetected。",
+      "keywords": [
+        "信道活动检测",
+        "CAD",
+        "LoRa",
+        "前导信号",
+        "STDBY_RC",
+        "CADdone",
+        "CadDetected"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.8",
+        "detail_page_start": 79,
+        "detail_page_end": 79,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xC5",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [
+          "SetCadParams"
+        ],
+        "related_concepts": [
+          "CADdone",
+          "CadDetected",
+          "STDBY_RC"
+        ]
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_D1",
+      "command_name": "SetTxContinuousWave",
+      "opcode": "0xD1",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置连续波发送",
+      "description_en": "SetTxContinuousWave() is a test command for all packet types to generate a continuous wave (RF tone) at selected frequency and output power. The device stays in TX continuous wave until the host sends a mode configuration command.",
+      "description_cn": "用于所有包类型的测试命令，在选定频率和输出功率下产生连续波（RF音调）。设备保持连续波发送状态，直到主机发送模式配置命令。",
+      "keywords": [
+        "连续波",
+        "发送模式",
+        "测试命令",
+        "射频音调",
+        "输出功率",
+        "操作模式"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.9",
+        "detail_page_start": 79,
+        "detail_page_end": 79,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xD1",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_D2",
+      "command_name": "SetTxInfinitePreamble",
+      "opcode": "0xD2",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "设置发送无限前导码",
+      "description_en": "SetTxInfinitePreamble() is a test command that generates an infinite sequence of alternating zeros and ones in FSK modulation. In LoRa, the radio constantly modulates LoRa preamble symbols. The device remains in TX infinite preamble until the host sends a mode configuration command. While this command has no real use case in real life, it can provide valuable help to the developer to check and monitor the performances of the radio while modulating in Tx mode.",
+      "description_cn": "SetTxInfinitePreamble() 是一个测试命令，在 FSK 调制下生成无限交替的 0 和 1 序列。在 LoRa 模式下，射频会持续调制 LoRa 前导码符号。设备将保持在 TX 无限前导码状态，直到主机发送模式配置命令。虽然此命令在实际中没有真正的用例，但它可以为开发人员检查和监视射频在 Tx 模式下调制时的性能提供有价值的帮助。但是，使用此功能时无法定义设备发送的任何数据。在 LoRa 模式下，射频只能不断调制 LoRa 前导码符号；在 FSK 模式下，射频只能生成 FSK 前导码（0x55）。不过，最终用户可以轻松监视其调制参数对频谱的影响。",
+      "keywords": [
+        "测试命令",
+        "无限前导码",
+        "FSK调制",
+        "LoRa前导码",
+        "TX模式",
+        "调制参数",
+        "频谱监视"
+      ],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.10",
+        "detail_page_start": 79,
+        "detail_page_end": 79,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xD2",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": "GLM5.2",
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser",
+        "command_name_cn": "GLM5.2",
+        "description_cn": "GLM5.2",
+        "keywords": "GLM5.2",
+        "relations": "GLM5.2"
+      }
+    }
+  ]
+}

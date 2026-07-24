@@ -1,0 +1,2148 @@
+{
+  "schema_version": "1.0",
+  "phase": "phase1_pdf_extraction",
+  "commands": [
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_00",
+      "command_name": "ResetStats",
+      "opcode": "0x00",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "This command resets the value read by the command GetStats. To execute this command, the OpCode is 0x00 followed by 6 zeros (so 7 zeros in total).",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.6",
+        "detail_page_start": 103,
+        "detail_page_end": 103,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x00",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_02",
+      "command_name": "ClearIrqStatus",
+      "opcode": "0x02",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "",
+      "description_en": "This command clears an IRQ flag in the IRQ register.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.4",
+        "detail_page_start": 86,
+        "detail_page_end": 86,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x02",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_07",
+      "command_name": "ClearDeviceErrors",
+      "opcode": "0x07",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "This command clears all the errors recorded in the device. The errors can not be cleared independently.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.6.2",
+        "detail_page_start": 104,
+        "detail_page_end": 104,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "0x00",
+            "raw": "0x00",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x07 0x00",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_08",
+      "command_name": "SetDioIrqParams",
+      "opcode": "0x08",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "",
+      "description_en": "This command sets the IRQ flag.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.1",
+        "detail_page_start": 84,
+        "detail_page_end": 84,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "IrqMask",
+            "raw": "IrqMask[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "Dio1Mask",
+            "raw": "Dio1Mask[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "Dio2Mask",
+            "raw": "Dio2Mask[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "Dio3Mask",
+            "raw": "Dio3Mask[15:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x08 IrqMask[15:0] Dio1Mask[15:0] Dio2Mask[15:0] Dio3Mask[15:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_0D",
+      "command_name": "WriteRegister",
+      "opcode": "0x0D",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "",
+      "description_en": "The command WriteRegister(...) writes a block of bytes in a data memory space starting at a specific address. The address is auto incremented after each data byte so that data is stored in contiguous memory locations. The SPI data transfer is described in the following table.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.1",
+        "detail_page_start": 83,
+        "detail_page_end": 83,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "address",
+            "raw": "address[15:0]",
+            "generated_by": null
+          },
+          {
+            "name": "data",
+            "raw": "data[0:n]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0D address[15:0] data[0:n]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_0E",
+      "command_name": "WriteBuffer",
+      "opcode": "0x0E",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "",
+      "description_en": "This function stores data payload to be transmitted. The address is auto-incremented; when it exceeds the value of 255 it is wrapped back to 0 due to the circular nature of the data buffer. The address starts with an offset set as a parameter of the function. Table 13-26 describes the SPI data transfer.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.3",
+        "detail_page_start": 83,
+        "detail_page_end": 83,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "offset",
+            "raw": "offset",
+            "generated_by": null
+          },
+          {
+            "name": "data",
+            "raw": "data[0:n]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x0E offset data[0:n]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_10",
+      "command_name": "GetStats",
+      "opcode": "0x10",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "This command returns the number of informations received on a few last packets. The command is valid for all protocols.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.5",
+        "detail_page_start": 103,
+        "detail_page_end": 103,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x10",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_11",
+      "command_name": "GetPacketType",
+      "opcode": "0x11",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "The command GetPacketType() returns the current operating packet type of the radio.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.3",
+        "detail_page_start": 89,
+        "detail_page_end": 89,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x11",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_12",
+      "command_name": "GetIrqStatus",
+      "opcode": "0x12",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "",
+      "description_en": "This command returns the value of the IRQ register.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.3",
+        "detail_page_start": 85,
+        "detail_page_end": 85,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x12",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_13",
+      "command_name": "GetRxBufferStatus",
+      "opcode": "0x13",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "This command returns the length of the last received packet (PayloadLengthRx) and the address of the first byte received (RxStartBufferPointer). It is applicable to all modems. The address is an offset relative to the first byte of the data buffer.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.2",
+        "detail_page_start": 101,
+        "detail_page_end": 101,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x13",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_14",
+      "command_name": "GetPacketStatus",
+      "opcode": "0x14",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "Returns RssiAvg, RssiSync, PStatus2, PStatus3, PStatus4 in FSK protocol, returns RssiPkt, SnrPkt in LoRa protocol",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.3",
+        "detail_page_start": 101,
+        "detail_page_end": 101,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x14",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_15",
+      "command_name": "GetRssiInst",
+      "opcode": "0x15",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "This command returns the instantaneous RSSI value during reception of the packet. The command is valid for all protocols.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.4",
+        "detail_page_start": 102,
+        "detail_page_end": 102,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x15",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_17",
+      "command_name": "GetDeviceErrors",
+      "opcode": "0x17",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "This command returns possible errors flag that could occur during different chip operation as described below.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.6.1",
+        "detail_page_start": 104,
+        "detail_page_end": 104,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x17",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_1D",
+      "command_name": "ReadRegister",
+      "opcode": "0x1D",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "",
+      "description_en": "The command ReadRegister(...) reads a block of data starting at a given address. The address is auto-incremented after each byte. The SPI data transfer is described in Table 13-25. Note: The host must send an NOP after sending the 2 bytes of address to start receiving data bytes on the next NOP sent.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.2",
+        "detail_page_start": 83,
+        "detail_page_end": 83,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "address",
+            "raw": "address[15:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x1D address[15:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_1E",
+      "command_name": "ReadBuffer",
+      "opcode": "0x1E",
+      "category": "Register and Buffer Access Commands",
+      "command_name_cn": "",
+      "description_en": "This function reads (n-3) bytes of payload received starting at offset. Note: An NOP must be sent after sending the offset.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.2.4",
+        "detail_page_start": 84,
+        "detail_page_end": 84,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "offset",
+            "raw": "offset",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x1E offset",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_80",
+      "command_name": "SetStandby",
+      "opcode": "0x80",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetStandby(...) sets the device in a configuration mode which is at an intermediate level of consumption. In this mode, the chip is placed in halt mode waiting for instructions via SPI. This mode is dedicated to chip configuration using high level commands such as SetPacketType(...). By default, after battery insertion or reset operation (pin NRESET goes low), the chip enters in STDBY_RC mode running with a 13MHz RC clock.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.2",
+        "detail_page_start": 73,
+        "detail_page_end": 73,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "standbyConfig",
+            "raw": "standbyConfig",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x80 standbyConfig",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_82",
+      "command_name": "SetRx",
+      "opcode": "0x82",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetRx() sets the device in receiver mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.5",
+        "detail_page_start": 75,
+        "detail_page_end": 75,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "timeout",
+            "raw": "timeout[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x82 timeout[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_83",
+      "command_name": "SetTx",
+      "opcode": "0x83",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetTx() sets the device in transmit mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.4",
+        "detail_page_start": 74,
+        "detail_page_end": 74,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "timeout",
+            "raw": "timeout[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x83 timeout[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_84",
+      "command_name": "SetSleep",
+      "opcode": "0x84",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetSleep(...) sets the device in SLEEP mode with the lowest current consumption possible. This command can be sent only while in STDBY mode (STDBY_RC or STDBY_XOSC). After the rising edge of NSS, all blocks are switched OFF except the backup regulator if needed and the blocks specified in the parameter sleepConfig.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.1",
+        "detail_page_start": 72,
+        "detail_page_end": 72,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "sleepConfig",
+            "raw": "sleepConfig",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x84 sleepConfig",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_86",
+      "command_name": "SetRfFrequency",
+      "opcode": "0x86",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetRfFrequency(...) sets the frequency of the RF frequency mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.1",
+        "detail_page_start": 88,
+        "detail_page_end": 88,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "rfFreq",
+            "raw": "rfFreq[31:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x86 rfFreq[31:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_88",
+      "command_name": "SetCadParams",
+      "opcode": "0x88",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetCadConfig(...) defines the number of symbols on which CAD operates.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.7",
+        "detail_page_start": 98,
+        "detail_page_end": 98,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "cadSymbolNum",
+            "raw": "cadSymbolNum",
+            "generated_by": null
+          },
+          {
+            "name": "cadDetPeak",
+            "raw": "cadDetPeak",
+            "generated_by": null
+          },
+          {
+            "name": "cadDetMin",
+            "raw": "cadDetMin",
+            "generated_by": null
+          },
+          {
+            "name": "cadExitMode",
+            "raw": "cadExitMode",
+            "generated_by": null
+          },
+          {
+            "name": "cadTimeout",
+            "raw": "cadTimeout",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x88 cadSymbolNum cadDetPeak cadDetMin cadExitMode cadTimeout",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_89",
+      "command_name": "Calibrate",
+      "opcode": "0x89",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "At power up the radio performs calibration of RC64k, RC13M, PLL and ADC. It is however possible to launch a calibration of one or several blocks at any time starting in STDBY_RC mode. The calibrate function starts the calibration of a block defined by calibParam.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.12",
+        "detail_page_start": 80,
+        "detail_page_end": 80,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "calibParam",
+            "raw": "calibParam",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x89 calibParam",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8A",
+      "command_name": "SetPacketType",
+      "opcode": "0x8A",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetPacketType(...) sets the SX1261/2 radio in LoRa, or FSK, or LR-FHSS mode. The command SetPacketType(...) must be the first of the radio configuration sequence. The parameter for this command is PacketType.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.2",
+        "detail_page_start": 88,
+        "detail_page_end": 88,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "protocol",
+            "raw": "protocol",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8A protocol",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8B",
+      "command_name": "SetModulationParams",
+      "opcode": "0x8B",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetModulationParams(...) configures the modulation parameters of the radio. Depending on the packet type selected prior to calling this function, the parameters is interpreted differently by the chip.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.5",
+        "detail_page_start": 90,
+        "detail_page_end": 90,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "modParam1",
+            "raw": "modParam1",
+            "generated_by": null
+          },
+          {
+            "name": "modParam2",
+            "raw": "modParam2",
+            "generated_by": null
+          },
+          {
+            "name": "modParam3",
+            "raw": "modParam3",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8B modParam1 modParam2 modParam3",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8C",
+      "command_name": "SetPacketParams",
+      "opcode": "0x8C",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "This command sets the parameters of the packet handling block.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.6",
+        "detail_page_start": 93,
+        "detail_page_end": 93,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "packetParam1",
+            "raw": "packetParam1",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam2",
+            "raw": "packetParam2",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam3",
+            "raw": "packetParam3",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam4",
+            "raw": "packetParam4",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam5",
+            "raw": "packetParam5",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam6",
+            "raw": "packetParam6",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam7",
+            "raw": "packetParam7",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam8",
+            "raw": "packetParam8",
+            "generated_by": null
+          },
+          {
+            "name": "packetParam9",
+            "raw": "packetParam9",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8C packetParam1 packetParam2 packetParam3 packetParam4 packetParam5 packetParam6 packetParam7 packetParam8 packetParam9",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8E",
+      "command_name": "SetTxParams",
+      "opcode": "0x8E",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "This command sets the TX output power by using the parameter power and the TX ramping time by using the parameter RampTime. This command is available for all protocols selected.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.4.4",
+        "detail_page_start": 89,
+        "detail_page_end": 89,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "power",
+            "raw": "power",
+            "generated_by": null
+          },
+          {
+            "name": "rampTime",
+            "raw": "rampTime",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8E power rampTime",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_8F",
+      "command_name": "SetBufferBaseAddress",
+      "opcode": "0x8F",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "This command sets the base addresses in the data buffer, in all modes of operation, for the packet handing operation in TX and RX modes. The usage and definition of these parameters are described in the relevant packet type sections.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.8",
+        "detail_page_start": 99,
+        "detail_page_end": 99,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "TxbaseAddr",
+            "raw": "TxbaseAddr",
+            "generated_by": null
+          },
+          {
+            "name": "RxbaseAddr",
+            "raw": "RxbaseAddr",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x8F TxbaseAddr RxbaseAddr",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_93",
+      "command_name": "SetRxTxFallbackMode",
+      "opcode": "0x93",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetRxTxFallbackMode() defines into which mode the chip goes after a successful transmission or after a packet reception.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.15",
+        "detail_page_start": 82,
+        "detail_page_end": 82,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "fallbackMode",
+            "raw": "fallbackMode",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x93 fallbackMode",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_94",
+      "command_name": "SetRxDutyCycle",
+      "opcode": "0x94",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "This command sets the chip in sniff mode so that it regularly looks for new packets. This is the listen mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.7",
+        "detail_page_start": 77,
+        "detail_page_end": 77,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "rxPeriod",
+            "raw": "rxPeriod[23:0]",
+            "generated_by": null
+          },
+          {
+            "name": "sleepPeriod",
+            "raw": "sleepPeriod[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x94 rxPeriod[23:0] sleepPeriod[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_95",
+      "command_name": "SetPaConfig",
+      "opcode": "0x95",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "SetPaConfig is the command which is used to differentiate the SX1261 from the SX1262. When using this command, the user selects the PA to be used by the device as well as its configuration.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.14",
+        "detail_page_start": 81,
+        "detail_page_end": 81,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "paDutyCycle",
+            "raw": "paDutyCycle",
+            "generated_by": null
+          },
+          {
+            "name": "HpMax",
+            "raw": "HpMax",
+            "generated_by": null
+          },
+          {
+            "name": "deviceSel",
+            "raw": "deviceSel",
+            "generated_by": null
+          },
+          {
+            "name": "paLUT",
+            "raw": "paLUT",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x95 paDutyCycle HpMax deviceSel paLUT",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_96",
+      "command_name": "SetRegulatorMode",
+      "opcode": "0x96",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "By default only the LDO is used. This is useful in low cost applications where the cost of the extra components needed for a DC-DC converter is prohibitive. Using only a linear regulator implies that the RX or TX current is almost doubled. This function specifies if DC-DC or LDO is used for power regulation. The regulation mode is defined by parameter regModeParam. Note: This function is clearly related to the hardware implementation of the device. The user should always use this command while knowing what has been implemented at the hardware level.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.11",
+        "detail_page_start": 80,
+        "detail_page_end": 80,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "regModeParam",
+            "raw": "regModeParam",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x96 regModeParam",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_97",
+      "command_name": "SetDIO3AsTcxoCtrl",
+      "opcode": "0x97",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "",
+      "description_en": "This command configures the chip for an external TCXO reference voltage controlled by DIO3.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.6",
+        "detail_page_start": 87,
+        "detail_page_end": 87,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "tcxoVoltage",
+            "raw": "tcxoVoltage",
+            "generated_by": null
+          },
+          {
+            "name": "timeout",
+            "raw": "timeout[23:0]",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x97 tcxoVoltage timeout[23:0]",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_98",
+      "command_name": "CalibrateImage",
+      "opcode": "0x98",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The function CalibrateImage(...) allows the user to calibrate the image rejection of the device for the device operating frequency band.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.13",
+        "detail_page_start": 81,
+        "detail_page_end": 81,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "freq1",
+            "raw": "freq1",
+            "generated_by": null
+          },
+          {
+            "name": "freq2",
+            "raw": "freq2",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x98 freq1 freq2",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_9D",
+      "command_name": "SetDIO2AsRfSwitchCtrl",
+      "opcode": "0x9D",
+      "category": "DIO and IRQ Control",
+      "command_name_cn": "",
+      "description_en": "This command is used to configure DIO2 so that it can be used to control an external RF switch.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 67,
+        "detail_section": "13.3.5",
+        "detail_page_start": 86,
+        "detail_page_end": 86,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "enable",
+            "raw": "enable",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x9D enable",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_9F",
+      "command_name": "StopTimerOnPreamble",
+      "opcode": "0x9F",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command StopTimerOnPreamble(...) allows the user to select if the timer is stopped upon preamble detection of Sync Word / header detection.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.6",
+        "detail_page_start": 76,
+        "detail_page_end": 76,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "StopOnPreambleParam",
+            "raw": "StopOnPreambleParam",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0x9F StopOnPreambleParam",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_A0",
+      "command_name": "SetLoRaSymbNumTimeout",
+      "opcode": "0xA0",
+      "category": "RF, Modulation and Packet Commands",
+      "command_name_cn": "",
+      "description_en": "This command sets the number of symbols used by the modem to validate a successful reception.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.4.9",
+        "detail_page_start": 99,
+        "detail_page_end": 99,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [
+          {
+            "name": "SymbNum",
+            "raw": "SymbNum",
+            "generated_by": null
+          }
+        ],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xA0 SymbNum",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_C0",
+      "command_name": "GetStatus",
+      "opcode": "0xC0",
+      "category": "Status Commands",
+      "command_name_cn": "",
+      "description_en": "The host can retrieve chip status directly through the command GetStatus(): this command can be issued at any time and the device returns the status of the device. The command GetStatus() is not strictly necessary since device returns status information also on command bytes. The status byte returned is described in Table 13-76.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 68,
+        "detail_section": "13.5.1",
+        "detail_page_start": 100,
+        "detail_page_end": 100,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xC0",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_C1",
+      "command_name": "SetFs",
+      "opcode": "0xC1",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetFs() sets the device in the frequency synthesis mode where the PLL is locked to the carrier frequency. This mode is used for test purposes of the PLL and can be considered as an intermediate mode. It is automatically reached when going from STDBY_RC mode to TX mode or RX mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.3",
+        "detail_page_start": 73,
+        "detail_page_end": 73,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xC1",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_C5",
+      "command_name": "SetCad",
+      "opcode": "0xC5",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "The command SetCAD() can only be used in LoRa packet types. The Channel Activity Detection is a LoRa specific mode of operation where the device searches for the presence of a LoRa preamble signal. After the search has completed, the device returns in STDBY_RC mode. The length of the search is configured via the command SetCadParams(...). At the end of the search period, the device triggers the IRQ CADdone if it has been enabled. If a valid signal has been detected it also generates the IRQ CadDetected.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.8",
+        "detail_page_start": 79,
+        "detail_page_end": 79,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xC5",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_D1",
+      "command_name": "SetTxContinuousWave",
+      "opcode": "0xD1",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "SetTxContinuousWave() is a test command for all packet types to generate a continuous wave (RF tone) at selected frequency and output power. The device stays in TX continuous wave until the host sends a mode configuration command.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.9",
+        "detail_page_start": 79,
+        "detail_page_end": 79,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xD1",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    },
+    {
+      "chip_name": "SX1262",
+      "vendor": "Semtech",
+      "command_id": "SX1262_CMD_D2",
+      "command_name": "SetTxInfinitePreamble",
+      "opcode": "0xD2",
+      "category": "Operational Modes Commands",
+      "command_name_cn": "",
+      "description_en": "SetTxInfinitePreamble() is a test command that generates an infinite sequence of alternating zeros and ones in FSK modulation. In LoRa, the radio constantly modulates LoRa preamble symbols. The device remains in TX infinite preamble until the host sends a mode configuration command. While this command has no real use case in real life, it can provide valuable help to the developer to check and monitor the performances of the radio while modulating in Tx mode.",
+      "description_cn": "",
+      "keywords": [],
+      "document_reference": {
+        "index_page": 66,
+        "detail_section": "13.1.10",
+        "detail_page_start": 79,
+        "detail_page_end": 79,
+        "page_numbering": "pdf_1_based",
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf"
+      },
+      "parameters": {
+        "input": [],
+        "output": []
+      },
+      "spi_transaction": {
+        "request": "0xD2",
+        "response": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "related_concepts": []
+      },
+      "source": {
+        "pdf_file": "60852689.DS_SX1261_2 V2-2.pdf",
+        "pdf_sha256": "6d783125dbef567954ce53095ad068d0950b2a8de52f95bb2cfde4146c4306c2"
+      },
+      "generated_by": null,
+      "field_provenance": {
+        "command_name": "pdf_parser",
+        "opcode": "pdf_parser_exact",
+        "category": "pdf_parser",
+        "description_en": "pdf_parser",
+        "document_reference": "pdf_parser",
+        "parameters.input": "pdf_parser"
+      }
+    }
+  ]
+}

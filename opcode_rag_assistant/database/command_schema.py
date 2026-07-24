@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 
-OPCODE_PATTERN = re.compile(r"^0x[0-9A-Fa-f]{4}$")
+OPCODE_PATTERN = re.compile(r"^0x[0-9A-Fa-f]{2}(?:[0-9A-Fa-f]{2})?$")
 
 
 @dataclass(slots=True)
@@ -72,7 +72,8 @@ class CommandKnowledge:
             raise ValueError("command_name cannot be empty")
         if not OPCODE_PATTERN.fullmatch(self.opcode):
             raise ValueError(
-                f"Invalid opcode {self.opcode!r}; expected the exact PDF form 0xNNNN"
+                f"Invalid opcode {self.opcode!r}; expected the exact PDF form "
+                "0xNN or 0xNNNN"
             )
         expected_id = f"{self.chip_name}_CMD_{self.opcode[2:].upper()}"
         if self.command_id != expected_id:

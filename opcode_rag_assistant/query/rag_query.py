@@ -702,7 +702,7 @@ class RAGQueryEngine:
         if not digits:
             return False
         remainder = re.sub(
-            rf"(?i)(?<![a-z0-9])(?:lr|lora)?\s*[-_]?\s*"
+            rf"(?i)(?<![a-z0-9])(?:lr|lora|sx)?\s*[-_]?\s*"
             rf"{re.escape(digits)}(?![a-z0-9])",
             "",
             question,
@@ -738,7 +738,7 @@ class RAGQueryEngine:
         self,
         question: str,
     ) -> tuple[str, str] | None:
-        if re.search(r"(?i)(?:lr|lora)\s*[-_]?\s*\d+", question):
+        if re.search(r"(?i)(?:lr|lora|sx)\s*[-_]?\s*\d+", question):
             return None
         normalized = re.sub(r"\s+", "", question).casefold()
         reverse_lookup_terms = (
@@ -798,11 +798,14 @@ class RAGQueryEngine:
                 found.append(chip)
 
         for match in re.finditer(
-            r"(?i)(?<![a-z0-9])(?:lr|lora)\s*[-_]?\s*(\d{3,5})"
+            r"(?i)(?<![a-z0-9])(?P<prefix>lr|lora|sx)\s*[-_]?\s*"
+            r"(?P<digits>\d{3,5})"
             r"(?![a-z0-9])",
             question,
         ):
-            chip = f"LR{match.group(1)}"
+            prefix = match.group("prefix").casefold()
+            family = "SX" if prefix == "sx" else "LR"
+            chip = f"{family}{match.group('digits')}"
             if chip not in found:
                 found.append(chip)
         return found
@@ -813,7 +816,8 @@ class RAGQueryEngine:
         opcodes = {
             opcode.upper()
             for opcode in re.findall(
-                r"(?i)(?<![0-9a-f])0x[0-9a-f]{4}(?![0-9a-f])",
+                r"(?i)(?<![0-9a-f])0x[0-9a-f]{2}(?:[0-9a-f]{2})?"
+                r"(?![0-9a-f])",
                 question,
             )
         }

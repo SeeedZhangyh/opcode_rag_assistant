@@ -157,7 +157,7 @@ def _add_phase1_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--vendor", help="Override vendor")
     parser.add_argument(
         "--parser-profile",
-        choices=["auto", "lr1110", "lr20xx"],
+        choices=["auto", "lr1110", "lr20xx", "sx126x"],
         help="PDF parser profile; auto selects from the chip name",
     )
     parser.add_argument("--raw-output", type=Path, help="Override raw JSON output")
@@ -305,6 +305,7 @@ def run_phase1(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, An
     from opcode_rag_assistant.parser.pdf_parser import (
         LR1110PDFParser,
         LR20xxPDFParser,
+        SX126xPDFParser,
     )
 
     chip = config.get("chip", {})
@@ -326,14 +327,16 @@ def run_phase1(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, An
         or parser_config.get("profile", "auto")
     ).casefold()
     if profile == "auto":
-        profile = (
-            "lr20xx"
-            if re.fullmatch(r"LR(?:20(?:12|21|22))", chip_name)
-            else "lr1110"
-        )
+        if re.fullmatch(r"LR(?:20(?:12|21|22))", chip_name):
+            profile = "lr20xx"
+        elif re.fullmatch(r"SX126[12]", chip_name):
+            profile = "sx126x"
+        else:
+            profile = "lr1110"
     parser_class = {
         "lr1110": LR1110PDFParser,
         "lr20xx": LR20xxPDFParser,
+        "sx126x": SX126xPDFParser,
     }[profile]
     result = parser_class(
         pdf_path=pdf_path,
