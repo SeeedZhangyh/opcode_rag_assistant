@@ -120,6 +120,14 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r opcode_rag_assistant\requirements.txt
 Copy-Item opcode_rag_assistant\.env.example opcode_rag_assistant\.env
 ```
+### Windows CMD
+
+```cmd
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r opcode_rag_assistant\requirements.txt
+copy /y opcode_rag_assistant\.env.example opcode_rag_assistant\.env
+```
 
 编辑 `opcode_rag_assistant/.env`，填写实际使用的 API Key。不要把 `.env` 提交到 Git。
 
